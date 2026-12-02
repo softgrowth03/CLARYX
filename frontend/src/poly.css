@@ -1027,6 +1027,11 @@
     place-items: center;
   }
 
+  .hero {
+    min-height: clamp(560px, 76svh, 700px);
+    padding-inline: 0;
+  }
+
   .intro-section,
   .design-layout,
   .progressive-row,
@@ -1156,35 +1161,99 @@
   }
 
   .hero {
-    padding-top: 84px;
-    justify-content: flex-end;
+    padding-top: 66px;
+    padding-inline: 0;
+    min-height: auto;
+    justify-content: flex-start;
+  }
+
+  .hero-image {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(220px, 58vw, 310px);
+    flex-shrink: 0;
+  }
+
+  .hero-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 21, 35, 0.16) 0%,
+      rgba(8, 21, 35, 0) 32%,
+      rgba(8, 21, 35, 0.55) 74%,
+      #081523 100%
+    );
+  }
+
+  .hero-slide {
+    background-position: center center;
+    background-size: cover;
+  }
+
+  .hero-shade {
+    display: none;
   }
 
   .hero-inner {
-    padding-block: 18px;
+    flex: 0 0 auto;
+    padding-block: 16px 22px;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-title-ghost {
+    margin: 10px 0 12px;
   }
 
   .hero-title-ghost,
   .hero-title-stage h1 {
-    font-size: clamp(36px, 10.5vw, 52px);
-    line-height: 1.05;
+    font-size: clamp(32px, 9.2vw, 44px);
+    line-height: 1.06;
   }
 
   .hero-subtitle {
-    font-size: 14px;
-    margin-bottom: 20px;
+    font-size: 13.5px;
+    line-height: 1.58;
+    margin-bottom: 18px;
+  }
+
+  .hero-ctas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .hero-ctas .button {
+    width: 100%;
+    justify-content: space-between;
+    padding: 12px 18px;
+  }
+
+  .hero-bottom-bar {
+    width: 100%;
+    background: #071320;
+    backdrop-filter: none;
   }
 
   .hero-bottom-grid {
     flex-direction: column;
     align-items: stretch;
-    gap: 14px;
+    gap: 12px;
+    padding-block: 14px 16px;
   }
 
   .hero-pillars-strip {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px 16px;
+    gap: 10px 14px;
   }
 
   .hero-controls {
