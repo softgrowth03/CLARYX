@@ -285,3 +285,303 @@ export const glossary = [
   ['Semi-finished blank','A lens blank with one optical surface prepared, intended for prescription surfacing.'],
   ['Transmission','The proportion of light passing through a lens across a wavelength range.']
 ];
+
+export const manufacturingSteps = [
+  {
+    num: '01',
+    id: 'rx-review',
+    stage: 'prep',
+    stageLabel: 'Order & Blank Prep',
+    title: 'Order & Rx Verification',
+    shortTitle: 'Order & Rx review',
+    shortDesc: 'Verify prescription, design, index, coating, frame & fitting data',
+    description:
+      'Every order starts with digital prescription validation, frame-shape tracing, pupillary distance (PD), fitting height, vertex distance, pantoscopic tilt, and wrap angle verification before blank calculation begins.',
+    img: '/images/mfg-step-01.jpg',
+    alt: 'Optical verification workstation with traced eyeglass frame, precision caliper, trial lenses, and wireframe surface mapping',
+    equipment: '3D Frame Tracer & LMS Software',
+    inputs: 'Sphere, cylinder, axis, add power, monocular PD & box dimensions',
+    checkpoint: 'Confirmed Rx feasibility, minimum edge/centre thickness & decentration map',
+    tolerance: '±0.5 mm decentration & PD alignment',
+    mechanism:
+      'Lab Management Software (LMS) translates the practitioner’s prescription and optical tracer coordinates (A-box, B-box, DBL, and effective diameter) into a mathematical 3D target lens profile.',
+    opticalImpact:
+      'Prevents induced horizontal or vertical prism errors, ensures the progressive corridor aligns cleanly with the wearer’s pupil, and optimizes blank diameter so lenses remain as thin as possible.',
+    processControl:
+      'Automated rule checks flag incompatible base curves, insufficient minimum edge thickness on rimless/grooved mounts, or missing monocular fitting parameters before machining is authorized.',
+    controls: [
+      '3D mechanical or optical groove tracing of the chosen eyewear frame',
+      'Position-of-wear compensation (vertex distance, pantoscopic tilt, wrap)',
+      'Minimum centre and edge thickness simulation per substrate index'
+    ],
+    checks: [
+      'Verified R/L meridian transposition and cylinder axis convention',
+      'Confirmed progressive corridor height fits inside frame B-measurement',
+      'Assigned unique job tray barcode & blank SKU allocation'
+    ]
+  },
+  {
+    num: '02',
+    id: 'blank-selection',
+    stage: 'prep',
+    stageLabel: 'Order & Blank Prep',
+    title: 'Optical Blank Selection',
+    shortTitle: 'Blank selection',
+    shortDesc: 'Select finished or semi-finished blank matching curve & diameter',
+    description:
+      'Finished stock blanks come with both optical surfaces pre-formed, while custom Rx orders pull a semi-finished blank matching the required substrate index (CR-39, Trivex, 1.59 Polycarbonate, MR-8, 1.67, or 1.74), front base curve, and effective diameter.',
+    img: '/images/mfg-step-02.jpg',
+    alt: 'Crystal-clear circular optical lens blanks arranged in ascending edge thickness on an anodized laboratory tray',
+    equipment: 'Automated Blank Inventory & Base-Curve Selector',
+    inputs: 'Material index, front base curve, blank diameter & lot batch code',
+    checkpoint: 'Verified substrate clarity, zero internal bubbles, and clean lot traceability',
+    tolerance: 'Base curve matched within ±0.12 D',
+    mechanism:
+      'Semi-finished blanks already feature an optically smooth, pre-moulded or cast front convex curve (base curve) paired with excess back thickness waiting to be sculpted to the exact prescription.',
+    opticalImpact:
+      'Selecting the optimal front base curve keeps oblique astigmatism low across off-axis gaze angles, minimizes distracting magnification or minification, and balances lens thickness with frame wrap.',
+    processControl:
+      'Barcode verification links every lens puck back to its upstream polymer casting or injection-moulding batch, verifying refractive index grade, photochromic catalyst dye lot, and UV additive integrity.',
+    controls: [
+      'Ocular base curve chart matching Rx sphere-plus-cylinder sum',
+      'Crib diameter calculation with safety margin for nasal decentration',
+      'Substrate lot verification before pulling from climate-controlled racks'
+    ],
+    checks: [
+      'Zero internal inclusions, bubbles, striae, or edge delamination',
+      'Verified front surface radius against LMS calculation ticket',
+      'Full raw-material batch number logged to wearer order ID'
+    ]
+  },
+  {
+    num: '03',
+    id: 'blocking',
+    stage: 'prep',
+    stageLabel: 'Order & Blank Prep',
+    title: 'Precision Optical Blocking',
+    shortTitle: 'Blocking',
+    shortDesc: 'Secure the blank for accurate optical alignment and surfacing',
+    description:
+      'A removable protective tape shields the finished front convex surface while a calibrated alloy or UV-curable block is bonded accurately onto the front geometry, referencing optical centre and prism orientation for CNC clamping.',
+    img: '/images/mfg-step-03.jpg',
+    alt: 'Clear lens blank secured inside an anodized optical blocking chuck with protective blue surface film and alloy centre block',
+    equipment: 'Automated Optical Blocker & Protective Taping Unit',
+    inputs: 'Prism reference axis, optical centre coordinates & chuck taper torque',
+    checkpoint: 'Coaxial front-curve alignment checked before generator transfer',
+    tolerance: 'Runout < 10 µm · Axis registration ±0.5°',
+    mechanism:
+      'After applying uniform electrostatic blue surface film to guard against tool scratches, the blocker injects low-melting metal alloy (or UV wax) into a precision ring adapter anchored concentrically to the front curve.',
+    opticalImpact:
+      'Even a slight tilt or decentering during blocking translates directly into unwanted prismatic error or wrong cylinder axis during CNC cutting—precise blocking locks front and back optical axes together.',
+    processControl:
+      'Temperature-monitored alloy or UV curing prevents thermal stress/warpage on thin or thermoplastic polycarbonate blanks while guaranteeing zero slip under high-torque CNC turning forces.',
+    controls: [
+      'Bubble-free protective adhesive film applied over front convex curve',
+      'Optical alignment camera locking block centre to prism reference point',
+      'Controlled alloy/wax cooling dwell prior to machine chucking'
+    ],
+    checks: [
+      'Firm mechanical bond passing automated wobble and coaxiality test',
+      'Clean tape edge integrity with zero particulate trapped underneath',
+      'Laser chuck orientation notch verified before loading into generator'
+    ]
+  },
+  {
+    num: '04',
+    id: 'surfacing',
+    stage: 'surfacing',
+    stageLabel: 'Surfacing & Polish',
+    title: 'Freeform CNC Surfacing',
+    shortTitle: 'Surfacing / freeform',
+    shortDesc: 'Generate required back-surface prescription geometry',
+    description:
+      'Multi-axis CNC diamond-point generators mill and turn the back surface to micron tolerances—sculpting sphere, cylinder, progressive corridor, aspheric, or atoric point-cloud geometry directly onto the blocked blank.',
+    img: '/images/mfg-step-04.jpg',
+    alt: 'Inside a CNC freeform optical generator with a diamond-point spindle machining concentric lens surfaces under fine coolant mist',
+    equipment: '3-Axis CNC Freeform Diamond-Point Generator',
+    inputs: 'Digital back-surface SDF point cloud & cribbed blank diameter',
+    checkpoint: 'Back-surface sagitta geometry and centre thickness verified within tolerance',
+    tolerance: 'Surface accuracy ±1–2 µm (1–2 nanometres Ra target post-polish)',
+    mechanism:
+      'First a carbide/PCD milling cutter cribs the blank diameter and removes bulk stock; then a single-crystal natural or synthetic diamond fast-tool servo oscillates thousands of times per minute synchronized with spindle rotation.',
+    opticalImpact:
+      'Places complex, asymmetric progressive or atoric power gradients right on the back surface closest to the eye—widening the corridor field of view and reducing peripheral swim distortion.',
+    processControl:
+      'Continuous closed-loop coolant temperature control prevents heat buildup that would smear soft polymers (like Polycarbonate) or micro-fracture brittle high-index resins during diamond turning.',
+    controls: [
+      'High-density SDF point cloud calculated to 0.01 D back-vertex increment',
+      'Precision diamond-tip wear tracking with automated cutter compensation',
+      'Closed-loop filtered coolant temperature & swarf evacuation spray'
+    ],
+    checks: [
+      'Automated tactile probe checks actual centre thickness post-cut',
+      'Smooth spiral turning toolpaths without chatter steps or tears',
+      'Immediate digital surface profile match against Rx ticket'
+    ]
+  },
+  {
+    num: '05',
+    id: 'polishing',
+    stage: 'surfacing',
+    stageLabel: 'Surfacing & Polish',
+    title: 'Wet Fining & Optical Polishing',
+    shortTitle: 'Fining & polishing',
+    shortDesc: 'Refine surfaced optics to clear optical finish',
+    description:
+      'Compliant soft-lap polishing heads paired with temperature-controlled optical polishing slurry remove microscopic machining marks from the freeform surface, restoring crystalline transmission without altering prescription power.',
+    img: '/images/mfg-step-05.jpg',
+    alt: 'Articulated soft polishing pads applying milky optical polishing slurry onto a wet transparent lens inside a stainless lab station',
+    equipment: 'CNC Soft-Lap Orbiter & Slurry Circulation System',
+    inputs: 'Pad compliance, slurry Baume concentration, dwell pressure & cycle time',
+    checkpoint: 'Defect-free specular polish free of haze, orange peel, or swirl marks',
+    tolerance: 'Sub-2 nm RMS micro-roughness · Zero optical power drift',
+    mechanism:
+      'Unlike rigid cast-iron laps used in older conventional Rx labs, freeform polishers use pneumatically cushioned flexible foam/polyurethane petals engineered to conform dynamically to non-spherical progressive contours.',
+    opticalImpact:
+      'Transforms the finely matte diamond-turned surface into mirror-clear optical transmission; uniform material removal preserves subtle corridor micro-curves and eliminates scatter glare at night.',
+    processControl:
+      'Slurry specific gravity (Baume), pH, chilled temperature, and pad replacement intervals are strictly regulated—along with substrate-tailored pressure curves for Polycarbonate vs. thermoset CR-39 and MR-8.',
+    controls: [
+      'Dual-stage compliant pad geometry matched to concave radius curvature',
+      'Recirculated temperature-chilled alumina or colloidal silica slurry',
+      'Pressure modulation profile across optical centre vs. thin periphery'
+    ],
+    checks: [
+      'Bright-light oblique reflection check for complete machining mark removal',
+      'De-blocking followed by protective film peel with zero thermal stress rings',
+      'Thickness re-measurement confirming exact micron stock removal'
+    ]
+  },
+  {
+    num: '06',
+    id: 'coating',
+    stage: 'finishing',
+    stageLabel: 'Coating & Quality QC',
+    title: 'Cleaning & Multi-Layer Coating',
+    shortTitle: 'Cleaning & coating',
+    shortDesc: 'Apply compatible hard coat, AR & topcoat layers',
+    description:
+      'Surfaced lenses undergo multi-bath ultrasonic deionized cleaning and thermal curing before dip/spin abrasion-resistant hard coating and high-vacuum thin-film PVD deposition of anti-reflective, UV, and hydrophobic/oleophobic topcoats.',
+    img: '/images/mfg-step-06.jpg',
+    alt: 'Cleanroom vacuum thin-film coating deposition chambers used for optical anti-reflective multilayer stacks',
+    equipment: 'Ultrasonic Line, Dip Hard-Coater & High-Vacuum PVD Chamber',
+    inputs: 'Substrate primer compatibility, curing profile & nanometre layer stack thickness',
+    checkpoint: 'Cross-hatch adhesion, Bayer abrasion & residual reflection spectrum verified',
+    tolerance: 'Thin-film layer uniformity ±1–2 nm across lens dome',
+    mechanism:
+      'First an index-matched polysiloxane hard coat (with flexibility primer where required on Polycarbonate) protects against scratches. Inside high-vacuum chambers, alternating low/high refractive metal oxides evaporate onto rotating domes to cancel glare via destructive interference.',
+    opticalImpact:
+      'Elevates visible light transmission from ~90–92% up toward 99%, removes distracting ghost reflections during night driving, and creates a slick surface energy barrier against water and oil smudges.',
+    processControl:
+      'Strict cleanroom filtration, ion-beam plasma surface activation before PVD cycles, and substrate-tuned UV/thermal ovens prevent coating craze lines caused by CTE mismatch.',
+    controls: [
+      'Multi-tank ultrasonic surfactant & deionized rinse sequence with zero water spotting',
+      'Index-matched thermal/UV curable hard coat with cleanroom laminar flow',
+      'Quartz-crystal thickness monitoring during electron-beam PVD deposition'
+    ],
+    checks: [
+      'Spectrophotometer verification of residual AR hue and UV cutoff curves',
+      'Standardized Bayer abrasion & cross-hatch tape adhesion witness testing',
+      'Contact-angle goniometry confirming hydrophobic and oleophobic beading'
+    ]
+  },
+  {
+    num: '07',
+    id: 'verification',
+    stage: 'finishing',
+    stageLabel: 'Coating & Quality QC',
+    title: 'Laser Marking & Focimetry Check',
+    shortTitle: 'Marking & verification',
+    shortDesc: 'Check power, cylinder/axis, layout & cosmetic quality',
+    description:
+      'Coated uncut lenses are inspected under automated lensometers (focimeters) and dark-field illumination to confirm vertex power, cylinder axis, progressive fitting cross, subtle laser micro-engravings, and zero surface blemishes.',
+    img: '/images/mfg-step-07.jpg',
+    alt: 'Precision optical focimeter instrument used to verify sphere, cylinder, axis, and optical alignment on finished lenses',
+    equipment: 'Automated Mapper / Focimeter & Polariscope',
+    inputs: 'ISO 8980 vertex power tolerance, axis tolerance & fitting cross position',
+    checkpoint: 'Verified optical power & layout ink-marked accurately for frame glazing',
+    tolerance: 'ISO 8980-1 / 8980-2 (±0.12 D power · ±2°–7° axis)',
+    mechanism:
+      'Multi-beam automated wavefront mappers sample dozens of grid points across distance, intermediate, and near zones simultaneously—while cold-laser etching places permanent semi-visible alignment engravings (17 mm left/right of prism reference).',
+    opticalImpact:
+      'Guarantees that the prescription reaching the wearer matches the doctor’s refraction and locks optical centration stamps cleanly so edging machines never twist a cylinder axis.',
+    processControl:
+      'Any lens showing micro-pits, coating orange peel, internal birefringence stress patterns, or out-of-spec add power is quarantined before costly precision edging takes place.',
+    controls: [
+      'High-intensity halogen & dark-field booth cosmetic inspection',
+      'Automated focimetry across Distance Reference Point (DRP) & Near zone',
+      'Pad-printed progressive fitting cross aligned to micro-engraved axes'
+    ],
+    checks: [
+      'Sphere, cylinder, axis, add power, and prism inside ISO 8980 pass windows',
+      'Sharp micro-engraving legibility showing corridor length & index code',
+      'Crossed-polarizer check confirming balanced internal stress distribution'
+    ]
+  },
+  {
+    num: '08',
+    id: 'edging',
+    stage: 'finishing',
+    stageLabel: 'Coating & Quality QC',
+    title: 'Precision Edging & Glazing',
+    shortTitle: 'Edging & fitting',
+    shortDesc: 'Trace and edge lens to frame shape, bevel/groove & mount',
+    description:
+      'Using the 3D frame trace, multi-wheel diamond optical edgers profile the lens contour and mill the custom V-bevel, step-bevel, or nylor groove required before opticians glaze and tighten the lenses safely into the frame.',
+    img: '/images/mfg-step-08.jpg',
+    alt: 'Optical technician beside a water-cooled lens edger inspecting newly beveled eyeglasses during frame glazing',
+    equipment: 'CNC Multi-Wheel Patternless Edger & Glazing Bench',
+    inputs: 'Frame 3D groove trace, base-curve bevel placement & edge polish mode',
+    checkpoint: 'Balanced tensionless fit inside full-rim, semi-rimless, or rimless chassis',
+    tolerance: 'Contour accuracy ±0.05 mm · Pin bevel smooth chamfer',
+    mechanism:
+      'A sticky hydrophobic-safe edging chuck holds the coated lens without twisting slick AR layers; diamond roughing, finishing, V-bevel/grooving, and buffing wheels profile the exact frame outline with continuous coolant flushing.',
+    opticalImpact:
+      'Preserves cylinder axis alignment down to the degree while positioning the frame bevel forward or back along thicker edges so aesthetics stay sleek and lenses never distort frame bridge geometry.',
+    processControl:
+      'Specially formulated anti-slip edging pads prevent axis rotation on slippery oleophobic topcoats, while substrate-matched grinding feeds eliminate edge chipping on high-index or delicate rimless drill mounts.',
+    controls: [
+      'Hydrophobic grip chuck pad preventing AR twisting torque marks',
+      'Base-curve / front-edge-guided bevel profile optimization',
+      'Micro-safety bevel chamfering & controlled semi-rimless nylor grooving'
+    ],
+    checks: [
+      'Zero frame eyewire stress or warping when screws/nylor line sit flush',
+      'Crisp, chip-free rim polish & snug corner seating in acetate or metal',
+      'Final mounted pupil heights verified against alignment grid chart'
+    ]
+  },
+  {
+    num: '09',
+    id: 'dispatch',
+    stage: 'finishing',
+    stageLabel: 'Coating & Quality QC',
+    title: 'Final Inspection & Dispatch',
+    shortTitle: 'Final inspection & dispatch',
+    shortDesc: 'Verify matched pair, lot traceability & packaging',
+    description:
+      'Finished eyewear pairs undergo cleanroom final alignment, hinge/nose-pad symmetry verification, stress polariscopy check, matched-pair focimetry confirmation, and barcode batch traceability sealing prior to safe dispatch.',
+    img: '/images/mfg-step-09.jpg',
+    alt: 'Cleanroom optical quality engineers performing final inspection of finished precision optics before dispatch',
+    equipment: 'Inspections Booth, Ultrasonic Finisher & Batch Barcode System',
+    inputs: 'Matched R/L prescription validation, four-point frame bench alignment & lot ID',
+    checkpoint: 'Final release sign-off with full lot & order traceability record',
+    tolerance: 'Zero cosmetic defects at 40 cm inspection distance',
+    mechanism:
+      'Trained opticians remove fitting alignment stamps cleanly, balance temple symmetry on a four-point bench plate, re-check final vertex Rx inside the mounted frame, and archive optical batch lot logs.',
+    opticalImpact:
+      'Confirms the entire optical system—lens power, axis stability, hinge tilt, nosepad splay, and coating clarity—delivers effortless comfortable vision straight out of the protective pouch.',
+    processControl:
+      'Clean lint-free microfiber wrapping, rigid protective sleeves, and serialized order packets protect coated optics from thermal swings and abrasion throughout shipping.',
+    controls: [
+      'Final mounted focimetry check of Right and Left lenses in frame',
+      'Four-point table bench alignment of frame front, temples, and bridge',
+      'Serialized batch traceability label linking raw blank through coating run'
+    ],
+    checks: [
+      'Spotless hydrophobic surface free of residues or assembly micro-scratches',
+      'Correct accessory kit, coating authenticity card & digital Rx verification report',
+      'Approved sign-off before protective sealed packaging dispatch'
+    ]
+  }
+];

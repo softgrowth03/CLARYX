@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 
 const revealTargets = [
-  '.intro-mark', '.intro-copy', '.section-intro', '.tech-card', '.material-card',
-  '.compare-panel', '.design-image', '.design-item', '.progressive-row',
+  '.about-pillar-card', '.intro-copy', '.section-intro', '.lens-range-card', '.tech-card', '.material-card',
+  '.compare-panel', '.design-image', '.design-item', '.progressive-row', '.coating-visual-card',
   '.coating-explorer', '.feature-content', '.process-step', '.manufacturing-notes',
   '.poly-flow-card', '.polymer-routes article', '.poly-panel', '.poly-lower > *',
-  '.quality-copy', '.quality-check', '.special-card', '.retail-partner-grid > *',
+  '.quality-copy', '.quality-check', '.pro-banner-grid > *',
   '.knowledge-feature', '.glossary', '.faq-grid > *'
 ].join(',');
 

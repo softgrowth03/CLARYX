@@ -1,17 +1,44 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Menu, X, Search, Plus, Minus, Eye, Layers3, ScanLine, ShieldCheck, Aperture, Download, Check, Play, ChevronLeft, ChevronRight, Video, Image as ImageIcon } from 'lucide-react';
-import { materials, designs, coatings, glossary } from './data.js';
+import React, { useEffect, useId, useMemo, useState } from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Menu,
+  X,
+  Search,
+  Plus,
+  Minus,
+  Eye,
+  Layers3,
+  ScanLine,
+  ShieldCheck,
+  Aperture,
+  Download,
+  Check,
+  Play,
+  ChevronLeft,
+  ChevronRight,
+  Video,
+  Image as ImageIcon,
+  Gem,
+  Feather,
+  Users,
+  FileText,
+  Handshake,
+  Headphones
+} from 'lucide-react';
+import { materials, designs, glossary, manufacturingSteps } from './data.js';
+import ManufacturingPage from './ManufacturingPage.jsx';
 
 const image = (id, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=82`;
 
 const heroSlides = [
-  { 
+  {
     src: image('photo-1447968954315-3f0c44f7313c', 1800),
     eyebrow: 'OPTICAL TECHNOLOGY, CONSIDERED',
     kicker: 'See beyond the surface.',
     title: 'Clarity is',
     em: 'engineered.',
-    copy: 'Explore optical lens materials, prescription designs, surface coatings, and inspection standards built for everyday vision and accessible value.'
+    copy: 'Advanced lens materials, prescription geometry, and precision coatings for clearer vision and everyday comfort.'
   },
   {
     src: image('photo-1483412468200-72182dbbc544', 1800),
@@ -84,9 +111,9 @@ function SafeImage({ src, alt, className = '', eager = false }) {
   );
 }
 
-function Logo() {
+function Logo({ onClick }) {
   return (
-    <a className="brand" href="#home" aria-label="CLARYX — see the world with us">
+    <a className="brand" href="/" onClick={onClick} aria-label="CLARYX — see the world with us">
       <svg className="brand-logo" viewBox="0 0 296 100" role="img" aria-labelledby="claryx-logo-title">
         <title id="claryx-logo-title">CLARYX — see the world with us</title>
         <defs>
@@ -204,16 +231,7 @@ function IntroAnimation() {
   );
 }
 
-function ValueHighlights({ className = '' }) {
-  return (
-    <div className={`value-highlights ${className}`} aria-label="CLARYX core commitments">
-      <span className="value-pill value-price"><Check size={12} />Accessible Value</span>
-      <span className="value-pill value-quality"><ShieldCheck size={12} />Quality Verified</span>
-    </div>
-  );
-}
-
-function Nav() {
+function Nav({ currentPage = 'home', onNavigate }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('');
@@ -224,6 +242,7 @@ function Nav() {
     ['Materials', '#materials'],
     ['Lens design', '#designs'],
     ['Coatings', '#coatings'],
+    ['Manufacturing', '/manufacturing'],
     ['Quality', '#quality'],
     ['Partners', '#retail-partners'],
     ['Knowledge', '#knowledge']
@@ -233,6 +252,10 @@ function Nav() {
     const sectionIds = ['about', 'technology', 'materials', 'designs', 'coatings', 'quality', 'retail-partners', 'knowledge'];
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
+      if (currentPage === 'manufacturing') {
+        setActiveId('manufacturing');
+        return;
+      }
       if (window.scrollY < 120) {
         setActiveId('');
         return;
@@ -249,31 +272,77 @@ function Nav() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [currentPage]);
+
+  const handleLinkClick = (event, url) => {
+    setOpen(false);
+    if (!onNavigate) return;
+    if (url === '/manufacturing') {
+      event.preventDefault();
+      onNavigate('manufacturing', 0);
+      return;
+    }
+    if (currentPage !== 'home') {
+      event.preventDefault();
+      onNavigate('home', url);
+    }
+  };
 
   return (
     <header className={`nav-wrap ${scrolled ? 'is-scrolled' : ''}`}>
       <nav className="nav shell" aria-label="Primary navigation">
         <div className="nav-brand-group">
-          <Logo />
+          <Logo
+            onClick={event => {
+              setOpen(false);
+              if (onNavigate) {
+                event.preventDefault();
+                onNavigate('home', '#home');
+              }
+            }}
+          />
         </div>
         <div id="primary-navigation" className={`nav-links ${open ? 'is-open' : ''}`}>
           {links.map(([label, url]) => {
-            const id = url.slice(1);
+            const isMfg = url === '/manufacturing';
+            const id = isMfg ? 'manufacturing' : url.slice(1);
+            const isActive = isMfg ? currentPage === 'manufacturing' : currentPage === 'home' && activeId === id;
             return (
               <a
                 key={label}
                 href={url}
-                className={activeId === id ? 'is-active' : undefined}
-                aria-current={activeId === id ? 'location' : undefined}
-                onClick={() => setOpen(false)}
+                className={isActive ? 'is-active' : undefined}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={event => handleLinkClick(event, url)}
               >
                 {label}
               </a>
             );
           })}
+          <a
+            className="nav-mobile-cta"
+            href="#retail-partners"
+            onClick={event => handleLinkClick(event, '#retail-partners')}
+          >
+            Partner Information <ArrowRight size={15} />
+          </a>
         </div>
         <div className="nav-actions">
+          <a
+            className="nav-search-btn"
+            href="#materials"
+            onClick={event => handleLinkClick(event, '#materials')}
+            aria-label="Search lens materials"
+          >
+            <Search size={17} />
+          </a>
+          <a
+            className="nav-spectrum-cta"
+            href="#retail-partners"
+            onClick={event => handleLinkClick(event, '#retail-partners')}
+          >
+            Partner Info <ArrowRight size={15} />
+          </a>
           <button
             type="button"
             className="menu-toggle"
@@ -294,23 +363,47 @@ function SectionIntro({ eyebrow, title, copy, action, href = '#materials' }) {
   return (
     <div className="section-intro">
       <div>
-        <span className="eyebrow"><i /> {eyebrow}</span>
+        <span className="eyebrow spectrum-eyebrow">{eyebrow}<i className="spectrum-line" aria-hidden="true" /></span>
         <h2>{title}</h2>
+        {copy && <p className="intro-subcopy">{copy}</p>}
       </div>
-      <div className="intro-side">
-        <p>{copy}</p>
-        {action && <a className="text-link" href={href}>{action}<ArrowUpRight size={16} /></a>}
-      </div>
+      {action && (
+        <div className="intro-side">
+          <a className="text-link" href={href}>{action}<ArrowRight size={16} /></a>
+        </div>
+      )}
     </div>
   );
 }
 
-function Footer() {
+function Footer({ currentPage = 'home', onNavigate }) {
+  const handleFooterLink = (event, url) => {
+    if (!onNavigate) return;
+    if (url === '/manufacturing') {
+      event.preventDefault();
+      onNavigate('manufacturing', 0);
+      return;
+    }
+    if (currentPage !== 'home') {
+      event.preventDefault();
+      onNavigate('home', url);
+    }
+  };
+
   return (
     <footer className="footer">
       <div className="shell footer-top">
         <div className="footer-brand-col">
-          <div className="footer-brand-row"><Logo /></div>
+          <div className="footer-brand-row">
+            <Logo
+              onClick={event => {
+                if (onNavigate) {
+                  event.preventDefault();
+                  onNavigate('home', '#home');
+                }
+              }}
+            />
+          </div>
           <p className="footer-copy">
             Precision optics, made clearer. Educational reference for optical lens materials, designs, surface coatings, and verification practices.
           </p>
@@ -318,23 +411,23 @@ function Footer() {
         <div className="footer-links">
           <div>
             <b>Explore</b>
-            <a href="#technology">Technology</a>
-            <a href="#materials">Materials</a>
-            <a href="#designs">Lens design</a>
-            <a href="#coatings">Coatings</a>
-            <a href="#quality">Quality</a>
+            <a href="#technology" onClick={e => handleFooterLink(e, '#technology')}>Technology</a>
+            <a href="#materials" onClick={e => handleFooterLink(e, '#materials')}>Materials</a>
+            <a href="#designs" onClick={e => handleFooterLink(e, '#designs')}>Lens design</a>
+            <a href="#coatings" onClick={e => handleFooterLink(e, '#coatings')}>Coatings</a>
+            <a href="#quality" onClick={e => handleFooterLink(e, '#quality')}>Quality</a>
           </div>
           <div>
             <b>Discover</b>
-            <a href="#manufacturing">Lab workflow</a>
-            <a href="#retail-partners">Retail partners</a>
-            <a href="#knowledge">Knowledge centre</a>
-            <a href="#about">About CLARYX</a>
+            <a href="/manufacturing" onClick={e => handleFooterLink(e, '/manufacturing')}>Manufacturing process</a>
+            <a href="#retail-partners" onClick={e => handleFooterLink(e, '#retail-partners')}>Retail partners</a>
+            <a href="#knowledge" onClick={e => handleFooterLink(e, '#knowledge')}>Knowledge centre</a>
+            <a href="#about" onClick={e => handleFooterLink(e, '#about')}>About CLARYX</a>
           </div>
           <div>
             <b>Enquiries &amp; Documentation</b>
-            <a href="#retail-partners">Partner network overview</a>
-            <a href="#knowledge">Technical reference PDFs</a>
+            <a href="#retail-partners" onClick={e => handleFooterLink(e, '#retail-partners')}>Partner network overview</a>
+            <a href="#knowledge" onClick={e => handleFooterLink(e, '#knowledge')}>Technical reference PDFs</a>
             <small className="address-note">Verified business address, contact details, and product datasheets will be published once confirmed.</small>
           </div>
         </div>
@@ -342,9 +435,128 @@ function Footer() {
       <div className="shell footer-bottom">
         <span>© {new Date().getFullYear()} CLARYX. See the world with us.</span>
         <span>Technical figures shown are indicative material-category values unless verified in an approved product datasheet.</span>
-        <a href="#home">Back to top ↑</a>
+        <a
+          href={currentPage === 'manufacturing' ? '#manufacturing-page' : '#home'}
+          onClick={event => {
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
+          Back to top ↑
+        </a>
       </div>
     </footer>
+  );
+}
+
+function LensProfileSvg({ numericIndex, materialId }) {
+  const uid = useId().replace(/:/g, '');
+  const clamped = Math.min(1.74, Math.max(1.49, numericIndex));
+  const t = (clamped - 1.49) / (1.74 - 1.49);
+
+  const cx = 48;
+  const cy = 53;
+  const ry = +(44 - 5.5 * t).toFixed(2);
+  const rx = +(18.5 - 5.2 * t).toFixed(2);
+  const halfThick = +(8.4 - 6.1 * t).toFixed(2);
+  const tilt = +(-(13.5 - 6.5 * t)).toFixed(2);
+
+  const backCx = +(cx - halfThick).toFixed(2);
+  const frontCx = +(cx + halfThick).toFixed(2);
+  const midCx = +((backCx + frontCx) / 2).toFixed(2);
+
+  // Full 3D glass disc silhouette (back-left arc -> front-right arc)
+  const shellPath = `M ${frontCx} ${cy - ry} L ${backCx} ${cy - ry} A ${rx} ${ry} 0 0 0 ${backCx} ${cy + ry} L ${frontCx} ${cy + ry} A ${rx} ${ry} 0 0 0 ${frontCx} ${cy - ry} Z`;
+  // Side bevel wall visible on the left edge between the back and front lens faces
+  const bevelBandPath = `M ${frontCx} ${cy - ry} L ${backCx} ${cy - ry} A ${rx} ${ry} 0 0 0 ${backCx} ${cy + ry} L ${frontCx} ${cy + ry} A ${rx} ${ry} 0 0 1 ${frontCx} ${cy - ry} Z`;
+  // Polished bevel facet ridge + bright sapphire-ice outer edge arc
+  const facetArc = `M ${midCx} ${cy - ry + 0.8} A ${rx} ${ry - 0.8} 0 0 0 ${midCx} ${cy + ry - 0.8}`;
+  const outerRimArc = `M ${backCx + 0.7} ${cy - ry + 1.2} A ${rx - 0.4} ${ry - 1.2} 0 0 0 ${backCx + 0.7} ${cy + ry - 1.2}`;
+
+  const isCoolSlate = materialId === 'poly';
+  const rimStart = isCoolSlate ? '#6983a3' : '#1f64c4';
+  const rimMid = isCoolSlate ? '#b6c7db' : '#6cb2f2';
+  const rimEnd = isCoolSlate ? '#4e6682' : '#3574bf';
+  const bevelTop = isCoolSlate ? '#8ba2bd' : '#4283d4';
+  const bevelBottom = isCoolSlate ? '#9bb0c9' : '#689ee0';
+
+  return (
+    <svg className="lens-profile-svg" viewBox="0 0 94 114" aria-hidden="true">
+      <defs>
+        <radialGradient id={`${uid}-shadow`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="rgba(16, 40, 72, 0.22)" />
+          <stop offset="55%" stopColor="rgba(16, 40, 72, 0.08)" />
+          <stop offset="100%" stopColor="rgba(16, 40, 72, 0)" />
+        </radialGradient>
+        <linearGradient id={`${uid}-shell`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#d9ebfb" stopOpacity="0.88" />
+          <stop offset="48%" stopColor="#f7fbff" stopOpacity="0.96" />
+          <stop offset="100%" stopColor="#c4dcf4" stopOpacity="0.86" />
+        </linearGradient>
+        <linearGradient id={`${uid}-bevel`} x1="15%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stopColor={bevelTop} stopOpacity="0.9" />
+          <stop offset="28%" stopColor="#cce4fb" stopOpacity="0.92" />
+          <stop offset="58%" stopColor="#f5faff" stopOpacity="0.86" />
+          <stop offset="84%" stopColor={bevelBottom} stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#b9cee6" stopOpacity="0.88" />
+        </linearGradient>
+        <linearGradient id={`${uid}-rim`} x1="0%" y1="4%" x2="25%" y2="96%">
+          <stop offset="0%" stopColor={rimStart} />
+          <stop offset="46%" stopColor={rimMid} />
+          <stop offset="100%" stopColor={rimEnd} />
+        </linearGradient>
+        <linearGradient id={`${uid}-face`} x1="12%" y1="8%" x2="92%" y2="92%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
+          <stop offset="42%" stopColor="#edf5fd" stopOpacity="0.62" />
+          <stop offset="78%" stopColor="#d1e5fa" stopOpacity="0.46" />
+          <stop offset="100%" stopColor="#a7c7ea" stopOpacity="0.72" />
+        </linearGradient>
+        <linearGradient id={`${uid}-sheen`} x1="0%" y1="0%" x2="100%" y2="80%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.88" />
+          <stop offset="55%" stopColor="#ffffff" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#85b8ec" stopOpacity="0" />
+        </linearGradient>
+        <clipPath id={`${uid}-face-clip`}>
+          <ellipse cx={frontCx} cy={cy} rx={Math.max(2, rx - 0.6)} ry={Math.max(4, ry - 0.6)} />
+        </clipPath>
+      </defs>
+
+      <ellipse cx={cx + 2} cy={cy + ry + 6} rx={+(15 + halfThick * 0.55).toFixed(1)} ry="4.4" fill={`url(#${uid}-shadow)`} />
+
+      <g transform={`rotate(${tilt} ${cx} ${cy})`}>
+        <path d={shellPath} fill={`url(#${uid}-shell)`} stroke="#88a8c9" strokeWidth="0.9" />
+        <path d={bevelBandPath} fill={`url(#${uid}-bevel)`} />
+        <path d={facetArc} fill="none" stroke="rgba(255, 255, 255, 0.85)" strokeWidth="1" />
+        <path d={outerRimArc} fill="none" stroke={`url(#${uid}-rim)`} strokeWidth={t > 0.8 ? 1.5 : 2.1} strokeLinecap="round" />
+
+        <ellipse cx={frontCx} cy={cy} rx={rx} ry={ry} fill={`url(#${uid}-face)`} stroke="#9fbcd9" strokeWidth="0.9" />
+        <g clipPath={`url(#${uid}-face-clip)`}>
+          <ellipse
+            cx={frontCx - rx * 0.18}
+            cy={cy - ry * 0.16}
+            rx={rx * 0.72}
+            ry={ry * 0.62}
+            fill={`url(#${uid}-sheen)`}
+          />
+          <path
+            d={`M ${frontCx - rx * 0.3} ${cy - ry * 0.78} Q ${frontCx + rx * 0.62} ${cy - ry * 0.2} ${frontCx + rx * 0.36} ${cy + ry * 0.68}`}
+            fill="none"
+            stroke="rgba(255, 255, 255, 0.72)"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+        </g>
+        <ellipse
+          cx={frontCx}
+          cy={cy}
+          rx={Math.max(1.5, rx - 0.9)}
+          ry={Math.max(3, ry - 0.9)}
+          fill="none"
+          stroke="rgba(255, 255, 255, 0.82)"
+          strokeWidth="0.7"
+        />
+      </g>
+    </svg>
   );
 }
 
@@ -399,18 +611,15 @@ function LensSimulation({ material }) {
         </defs>
         <line x1="16" y1="110" x2="344" y2="110" stroke="rgba(255,255,255,0.22)" strokeDasharray="4 4" />
         <path d={lensPath} fill="url(#lens-sim-glass)" stroke="#b7dde8" strokeWidth="1.6" />
-        {/* Incoming parallel rays */}
         {[66, 88, 132, 154].map(y => (
           <line key={`in-${y}`} x1="18" y1={y} x2="152" y2={y} stroke="#78c4e8" strokeWidth="1.8" className="sim-ray" />
         ))}
-        {/* Refracted rays */}
         {rxType === 'minus' ? (
           <>
             <line x1="166" y1="66" x2="338" y2={42 - dispersionSpread * 0.4} stroke="#9ed8f2" strokeWidth="1.8" className="sim-ray" />
             <line x1="166" y1="88" x2="338" y2="76" stroke="#9ed8f2" strokeWidth="1.8" className="sim-ray" />
             <line x1="166" y1="132" x2="338" y2="144" stroke="#9ed8f2" strokeWidth="1.8" className="sim-ray" />
             <line x1="166" y1="154" x2="338" y2={178 + dispersionSpread * 0.4} stroke="#9ed8f2" strokeWidth="1.8" className="sim-ray" />
-            {/* Chromatic dispersion fringe preview on outer ray */}
             <line x1="166" y1="66" x2="338" y2={42 - dispersionSpread * 1.15} stroke="rgba(110,168,255,0.75)" strokeWidth="1.1" />
             <line x1="166" y1="66" x2="338" y2={42 + dispersionSpread * 0.5} stroke="rgba(255,140,105,0.75)" strokeWidth="1.1" />
           </>
@@ -478,7 +687,7 @@ function MaterialDetailModal({ material, onClose, isCompared, onToggleCompare, o
       >
         <div className="material-modal-top">
           <div>
-            <span className="eyebrow"><i /> {material.family} · INDEX {material.index}</span>
+            <span className="eyebrow spectrum-eyebrow">{material.family} · INDEX {material.index}<i className="spectrum-line" aria-hidden="true" /></span>
             <h3 id={`modal-title-${material.id}`}>{material.name}</h3>
             <p className="modal-subtitle">{material.tag} — {material.copy}</p>
           </div>
@@ -688,7 +897,7 @@ function MaterialExplorer() {
             }}
           >
             <div className="mat-top">
-              <span className="mat-number">0{i + 1}</span>
+              <span className="mat-number">0{i + 1} · {m.tag}</span>
               <button
                 type="button"
                 className="select-mat"
@@ -701,19 +910,19 @@ function MaterialExplorer() {
                 {selected.includes(m.id) ? <Check size={16} /> : <Plus size={16} />}
               </button>
             </div>
-            <div className="material-orb">
-              <div className="orb-shine" />
-              <span>{m.index}</span>
+            <div className="mat-index-row">
+              <div className="mat-index-text">
+                <strong className="mat-index-num">{m.index}</strong>
+                <h3>{m.name}</h3>
+              </div>
+              <LensProfileSvg numericIndex={m.numericIndex} materialId={m.id} />
             </div>
-            <div>
-              <small className="mat-tag">{m.tag}</small>
-              <h3>{m.name}</h3>
-              <p>{m.copy}</p>
-            </div>
-            <div className="mat-meta">
-              <span>{m.family}</span>
-              <b>Index {m.index}</b>
-            </div>
+            <p className="mat-copy">{m.copy}</p>
+            <ul className="mat-bullets">
+              <li>Abbe {m.abbe}</li>
+              <li>Density {m.density}</li>
+              <li>{m.family}</li>
+            </ul>
             <div className="mat-action-hint">
               <span>View full guide &amp; lens working</span>
               <ArrowUpRight size={14} />
@@ -734,7 +943,7 @@ function MaterialExplorer() {
       <div className="compare-panel">
         <div className="compare-head">
           <div>
-            <span className="eyebrow"><i /> MATERIAL COMPARISON</span>
+            <span className="eyebrow spectrum-eyebrow">MATERIAL COMPARISON<i className="spectrum-line" aria-hidden="true" /></span>
             <h3>Compare optical substrates</h3>
             <p>Select up to three material families above to compare indicative physical and optical properties.</p>
           </div>
@@ -818,36 +1027,184 @@ function LensDiagram() {
   );
 }
 
-function CoatingExplorer() {
-  const [active, setActive] = useState(1);
+function CoatingCardIcon({ index }) {
+  if (index === 0) {
+    return (
+      <svg className="coat-card-svg" viewBox="0 0 80 56" aria-hidden="true">
+        <ellipse cx="32" cy="28" rx="18" ry="22" fill="#e6f2fa" stroke="#5d94c4" strokeWidth="1.5" />
+        <line x1="8" y1="22" x2="26" y2="26" stroke="#1b69c7" strokeWidth="1.6" />
+        <line x1="8" y1="32" x2="26" y2="30" stroke="#33b957" strokeWidth="1.6" />
+        <line x1="48" y1="22" x2="72" y2="16" stroke="#ef2929" strokeWidth="1.5" />
+        <line x1="48" y1="28" x2="72" y2="28" stroke="#f5c600" strokeWidth="1.5" />
+        <line x1="48" y1="34" x2="72" y2="40" stroke="#1b69c7" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+  if (index === 1) {
+    return (
+      <svg className="coat-card-svg" viewBox="0 0 80 56" aria-hidden="true">
+        <line x1="20" y1="44" x2="54" y2="12" stroke="#1f3448" strokeWidth="2.2" strokeLinecap="round" />
+        <line x1="34" y1="44" x2="62" y2="18" stroke="#47637c" strokeWidth="1.8" strokeLinecap="round" />
+        <line x1="16" y1="32" x2="40" y2="10" stroke="#7d95aa" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (index === 2 || index === 3) {
+    return (
+      <svg className="coat-card-svg" viewBox="0 0 80 56" aria-hidden="true">
+        <path d="M40 10C40 10 30 22 30 29a10 10 0 0 0 20 0c0-7-10-19-10-19Z" fill="#d9eefc" stroke="#2c84c8" strokeWidth="1.6" />
+        <path d="M22 22C22 22 17 29 17 33a5 5 0 0 0 10 0c0-4-5-11-5-11Z" fill="#e7f4fd" stroke="#4898d4" strokeWidth="1.4" />
+        <path d="M58 24C58 24 53 31 53 35a5 5 0 0 0 10 0c0-4-5-11-5-11Z" fill="#e7f4fd" stroke="#4898d4" strokeWidth="1.4" />
+      </svg>
+    );
+  }
+  if (index === 4) {
+    return (
+      <svg className="coat-card-svg" viewBox="0 0 80 56" aria-hidden="true">
+        <circle cx="40" cy="28" r="10" fill="#fff0d1" stroke="#e58e26" strokeWidth="1.8" />
+        {[0, 45, 90, 135, 180, 225, 270, 315].map(deg => (
+          <line key={deg} x1="40" y1="11" x2="40" y2="5" stroke="#e58e26" strokeWidth="1.8" strokeLinecap="round" transform={`rotate(${deg} 40 28)`} />
+        ))}
+      </svg>
+    );
+  }
+  if (index === 5) {
+    return (
+      <svg className="coat-card-svg" viewBox="0 0 80 56" aria-hidden="true">
+        <rect x="18" y="12" width="44" height="28" rx="4" fill="#e3f1fc" stroke="#2c7ec4" strokeWidth="1.8" />
+        <rect x="24" y="17" width="32" height="18" rx="2" fill="#82c4f8" opacity="0.55" />
+        <line x1="32" y1="45" x2="48" y2="45" stroke="#2c7ec4" strokeWidth="2.2" strokeLinecap="round" />
+      </svg>
+    );
+  }
   return (
-    <div className="coating-explorer">
-      <div className="stack-card">
-        <div className="stack-label">LENS CROSS-SECTION <span>SCHEMATIC</span></div>
-        <div className="stack-visual">
-          <div className="stack-rays" />
-          <div className="stack-layers">
-            {['Hydrophobic / oleophobic topcoat', 'AR multilayer', 'Hard coat', 'Primer / adhesion layer', 'Optical lens substrate'].map((l, i) => (
-              <button type="button" key={l} className={`layer layer-${i} ${active === i ? 'active' : ''}`} onClick={() => setActive(i)}>
-                <span>{l}</span>
-                <i />
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="stack-caption">Schematic representation — coating architecture and availability vary by lens material and supplier package.</div>
-      </div>
-      <div className="coat-list">
-        {coatings.map(([name, copy, note], i) => (
-          <button type="button" key={name} onClick={() => setActive(i % 5)} className={`coat-item ${active === i % 5 ? 'active' : ''}`}>
-            <span className="coat-index">0{i + 1}</span>
-            <span>
-              <b>{name}</b>
-              <small>{active === i % 5 ? copy : note}</small>
-            </span>
-            <ArrowUpRight size={17} />
+    <svg className="coat-card-svg" viewBox="0 0 80 56" aria-hidden="true">
+      <circle cx="24" cy="28" r="13" fill="#eef4f9" stroke="#7c93a6" strokeWidth="1.4" />
+      <circle cx="40" cy="28" r="13" fill="#9fb2c2" stroke="#536b80" strokeWidth="1.4" />
+      <circle cx="56" cy="28" r="13" fill="#2c3e50" stroke="#182736" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+function CoatingExplorer() {
+  const [selectedIdx, setSelectedIdx] = useState(0);
+
+  const layerStack = [
+    { label: 'Hydrophobic / oleophobic topcoat', position: 'Outer air interface' },
+    { label: 'AR multilayer', position: 'Interference optical stack' },
+    { label: 'Hard coat', position: 'Abrasion shield layer' },
+    { label: 'Primer / adhesion layer', position: 'Impact & bond bridge' },
+    { label: 'Optical lens substrate', position: 'Base refractive resin' }
+  ];
+
+  const coatingCards = [
+    {
+      title: 'Anti-Reflective (AR)',
+      summary: 'Reduces surface reflections for clearer vision and cleaner appearance.',
+      iconIdx: 0,
+      layerIdx: 1,
+      detail: 'Sub-wavelength metal-oxide vapour deposition layers cancel incoming front and back glare through destructive light interference, lifting visible light transmission.',
+      note: 'Performance depends on the full multilayer stack and spectral reflectance verification data.'
+    },
+    {
+      title: 'Scratch-Resistant Hard Coat',
+      summary: 'Helps protect resin surfaces from everyday abrasion.',
+      iconIdx: 1,
+      layerIdx: 2,
+      detail: 'An index-matched polysiloxane dip or spin-cured protective shell bonds directly above the primer or substrate to resist everyday micro-scratches from wiping and dust.',
+      note: 'Scratch-resistant, never scratch-proof; proper microfibre cleaning remains essential.'
+    },
+    {
+      title: 'Hydrophobic & Oleophobic',
+      summary: 'Repels water, smudges, and oils for easier lens cleaning.',
+      iconIdx: 2,
+      layerIdx: 0,
+      detail: 'A fluorine-based ultra-thin outer sealing layer increases water contact angle and lowers surface energy so droplets, fingerprints, and skin oils bead away easily.',
+      note: 'Makes wiping faster and cleaner; does not make a lens self-cleaning.'
+    },
+    {
+      title: 'UV Protection',
+      summary: 'Helps reduce ultraviolet transmission across specified wavelengths.',
+      iconIdx: 3,
+      layerIdx: 3,
+      detail: 'UV absorbers blended into the optical substrate matrix and primer interface combine with back-surface AR tuning to limit transmitted and reflected ultraviolet rays.',
+      note: 'Effective UV cut-off depends on both the base resin chemistry and product-specific spectral testing.'
+    },
+    {
+      title: 'Blue-Violet Filtering',
+      summary: 'Selectively attenuates portions of visible blue-violet light.',
+      iconIdx: 5,
+      layerIdx: 1,
+      detail: 'Engineered using selective in-mass monomers or tuned optical interference layers to attenuate portions of short-wavelength visible light across digital and indoor lighting.',
+      note: 'Requires measured 380–780 nm spectral transmission curves rather than tint impression alone.'
+    },
+    {
+      title: 'Photochromic Overview',
+      summary: 'Adapts transmission smoothly when exposed to UV daylight.',
+      iconIdx: 6,
+      layerIdx: 4,
+      detail: 'UV-responsive photochromic molecules dispersed near or imbibed into the front optical substrate transition rapidly between clear indoor states and darkened outdoor tint.',
+      note: 'Darkening speed and maximum tint depth vary with ambient UV intensity and temperature.'
+    }
+  ];
+
+  const activeCard = coatingCards[selectedIdx] || coatingCards[0];
+  const activeLayer = layerStack[activeCard.layerIdx];
+
+  return (
+    <div className="coatings-showcase">
+      <div className="coating-cards-grid">
+        {coatingCards.map((card, i) => (
+          <button
+            type="button"
+            key={card.title}
+            aria-pressed={selectedIdx === i}
+            className={`coating-visual-card ${selectedIdx === i ? 'is-active' : ''}`}
+            onClick={() => setSelectedIdx(i)}
+          >
+            <div className="coating-visual-icon"><CoatingCardIcon index={card.iconIdx} /></div>
+            <b>{card.title}</b>
+            <p>{card.summary}</p>
           </button>
         ))}
+      </div>
+
+      <div className="coating-explorer">
+        <div className="stack-card">
+          <div className="stack-label">LENS CROSS-SECTION <span>SCHEMATIC</span></div>
+          <div className="stack-visual">
+            <div className="stack-rays" />
+            <div className="stack-layers" role="img" aria-label={`Highlighted layer: ${activeLayer.label}`}>
+              {layerStack.map((layer, i) => (
+                <div
+                  key={layer.label}
+                  className={`layer layer-${i} ${activeCard.layerIdx === i ? 'active' : ''}`}
+                >
+                  <span>{layer.label}</span>
+                  <i />
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="stack-caption">Schematic representation — coating architecture and availability vary by lens material and supplier package.</div>
+        </div>
+
+        <aside className="coat-detail-panel" aria-live="polite">
+          <div className="coat-detail-icon">
+            <CoatingCardIcon index={activeCard.iconIdx} />
+          </div>
+          <span className="eyebrow spectrum-eyebrow">
+            LAYER 0{activeCard.layerIdx + 1} · {activeLayer.position.toUpperCase()}
+            <i className="spectrum-line" aria-hidden="true" />
+          </span>
+          <h3>{activeCard.title}</h3>
+          <p className="coat-detail-copy">{activeCard.detail}</p>
+          <div className="coat-detail-layer-tag">
+            <span>Highlighted schematic layer</span>
+            <b>{activeLayer.label}</b>
+          </div>
+          <p className="coat-detail-note">{activeCard.note}</p>
+        </aside>
       </div>
     </div>
   );
@@ -879,6 +1236,15 @@ function FAQ() {
 }
 
 function App() {
+  const getInitialPage = () => {
+    const path = window.location.pathname.replace(/\/+$/, '');
+    return path === '/manufacturing' || window.location.hash === '#/manufacturing'
+      ? 'manufacturing'
+      : 'home';
+  };
+
+  const [page, setPage] = useState(getInitialPage);
+  const [mfgInitialStep, setMfgInitialStep] = useState(0);
   const [query, setQuery] = useState('');
   const [heroSlide, setHeroSlide] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
@@ -886,6 +1252,60 @@ function App() {
   const [showPolymerNotes, setShowPolymerNotes] = useState(false);
   const heroRef = React.useRef(null);
   const dragRef = React.useRef({ active: false, dragging: false, startX: 0, startY: 0, pointerId: null });
+
+  const navigate = React.useCallback((targetPage, hashOrStep = '') => {
+    if (targetPage === 'manufacturing') {
+      const stepIdx = typeof hashOrStep === 'number' ? hashOrStep : 0;
+      setMfgInitialStep(stepIdx);
+      setPage('manufacturing');
+      if (window.location.pathname !== '/manufacturing') {
+        window.history.pushState({ page: 'manufacturing' }, '', '/manufacturing');
+      }
+      document.title = 'Lens Manufacturing Process | CLARYX';
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
+    const hash = typeof hashOrStep === 'string' && hashOrStep.startsWith('#') ? hashOrStep : '';
+    const nextUrl = hash && hash !== '#home' ? `/${hash}` : '/';
+    if (`${window.location.pathname}${window.location.hash}` !== nextUrl) {
+      window.history.pushState({ page: 'home', hash }, '', nextUrl);
+    }
+    setPage('home');
+    document.title = 'CLARYX — Optical Lens Materials, Designs & Surface Technology';
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        if (hash && hash !== '#home') {
+          const targetEl = document.getElementById(hash.slice(1));
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      });
+    });
+  }, []);
+
+  useEffect(() => {
+    document.title =
+      page === 'manufacturing'
+        ? 'Lens Manufacturing Process | CLARYX'
+        : 'CLARYX — Optical Lens Materials, Designs & Surface Technology';
+  }, [page]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = getInitialPage();
+      setPage(next);
+      if (next === 'manufacturing') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const filteredGlossary = useMemo(
     () => glossary.filter(([term, def]) => `${term} ${def}`.toLowerCase().includes(query.toLowerCase())),
@@ -978,47 +1398,83 @@ function App() {
   const techLayers = [
     {
       step: '01 / FOUNDATION',
-      short: '01 · Base material',
       title: 'Base material',
       desc: 'The substrate sets the foundation: refractive index, weight, Abbe dispersion, and impact behaviour.',
       action: 'Explore materials',
       href: '#materials',
-      detail: 'Controls lens thickness, weight, intrinsic UV absorption, and shatter resistance.',
       icon: <Layers3 size={20} />,
       illustration: <div className="tech-illustration material-illustration"><div className="lens-disc" /><div className="lens-disc back" /></div>
     },
     {
       step: '02 / VISION',
-      short: '02 · Optical design',
       title: 'Optical design',
       desc: 'Prescription and viewing tasks shape lens power zones — from single vision to progressive geometries.',
       action: 'Explore lens design',
       href: '#designs',
-      detail: 'Determines distance, intermediate corridor, near reading zones, and peripheral distortion control.',
       icon: <Eye size={20} />,
       illustration: <div className="tech-illustration vision-illustration"><div className="vision-rings" /><div className="vision-dot" /></div>
     },
     {
       step: '03 / PRECISION',
-      short: '03 · Lab surfacing',
       title: 'Lab surfacing & finishing',
       desc: 'Prescription surfacing, polishing, and edging translate blank geometry to the wearer’s frame.',
-      action: 'See lab workflow',
-      href: '#manufacturing',
-      detail: 'Turns finished or semi-finished blanks into accurately centred, frame-fitted prescription lenses.',
+      action: 'Open step-by-step guide',
+      href: '/manufacturing',
+      isManufacturing: true,
       icon: <ScanLine size={20} />,
       illustration: <div className="tech-illustration surface-illustration"><div className="surface-wave" /><div className="surface-wave two" /></div>
     },
     {
       step: '04 / PROTECTION',
-      short: '04 · Surface treatment',
       title: 'Surface treatment',
       desc: 'Coating stacks add abrasion resistance, manage surface reflections, and make daily cleaning easier.',
       action: 'Explore coatings',
       href: '#coatings',
-      detail: 'Combines hard coat, anti-reflective multilayers, and hydrophobic/oleophobic topcoats.',
       icon: <ShieldCheck size={20} />,
       illustration: <div className="tech-illustration coat-illustration"><div className="coat-ring" /><div className="coat-rays" /></div>
+    }
+  ];
+
+  const lensRangeCards = [
+    {
+      title: 'BLUE-FILTER OPTICS',
+      accent: '#1a68c4',
+      desc: 'Spectral filtering overview for connected digital environments.',
+      img: '/images/range-blue.jpg',
+      alt: 'Woman smiling softly in warm natural light wearing clear prescription eyeglasses',
+      href: '#coatings'
+    },
+    {
+      title: 'DIGITAL / OFFICE',
+      accent: '#233b6e',
+      desc: 'Near and intermediate focused design for desk and screen tasks.',
+      img: '/images/range-digital.jpg',
+      alt: 'Man in office with blue screen light reflecting on clear prescription glasses',
+      href: '#designs'
+    },
+    {
+      title: 'PROGRESSIVE',
+      accent: '#d96c1f',
+      desc: 'Gradual distance, corridor, and near focus without segment lines.',
+      img: '/images/range-progressive.jpg',
+      alt: 'Mature man wearing rectangular progressive eyeglasses',
+      href: '#designs'
+    },
+    {
+      title: 'PHOTOCHROMIC',
+      accent: '#188868',
+      desc: 'Adaptive transmission in changing UV and daylight conditions.',
+      img: '/images/range-photochromic.jpg',
+      alt: 'Woman smiling outdoors in sunlight wearing dark photochromic sunglasses',
+      href: '#specialty-concepts'
+    },
+    {
+      title: 'SINGLE VISION',
+      accent: '#18344e',
+      desc: 'Focused prescription clarity for one primary viewing distance.',
+      img: '/images/range-single-vision.jpg',
+      alt: 'Boy wearing classic round dark single-vision prescription eyeglasses',
+      href: '#materials'
     }
   ];
 
@@ -1039,7 +1495,13 @@ function App() {
   return (
     <>
       <IntroAnimation />
-      <Nav />
+      <Nav currentPage={page} onNavigate={navigate} />
+      {page === 'manufacturing' ? (
+        <ManufacturingPage
+          initialStep={mfgInitialStep}
+          onNavigateHome={hash => navigate('home', hash)}
+        />
+      ) : (
       <main id="home">
         <section
           ref={heroRef}
@@ -1078,38 +1540,58 @@ function App() {
             })}
           </div>
           <div className="hero-shade" />
-          <div className="hero-content">
-            <div className="hero-slide-copy">
-              <TypewriterTitle title={activeSlide.title} em={activeSlide.em} slideKey={heroSlide} />
-            </div>
-            <div className="hero-ctas">
-              <a className="button button-light" href="#materials">Explore lens materials <ArrowUpRight size={17} /></a>
-              <a className="button button-ghost" href="#retail-partners">Partner information <ArrowRight size={16} /></a>
+
+          <div className="hero-inner shell">
+            <div className="hero-content">
+              <span className="eyebrow light spectrum-eyebrow">{activeSlide.eyebrow}<i className="spectrum-line" aria-hidden="true" /></span>
+              <div className="hero-slide-copy">
+                <TypewriterTitle title={activeSlide.title} em={activeSlide.em} slideKey={heroSlide} />
+              </div>
+              <p className="hero-subtitle">{activeSlide.copy}</p>
+              <div className="hero-ctas">
+                <a className="button button-light" href="#materials">Explore Our Lenses <ArrowRight size={16} /></a>
+                <a className="button button-ghost" href="#about">About Claryx</a>
+              </div>
             </div>
           </div>
-          <div className="hero-controls">
-            <button type="button" onClick={() => changeHeroSlide(-1)} aria-label="Previous hero image">‹</button>
-            <div className="hero-dots">
-              {heroSlides.map((_, index) => (
-                <button
-                  type="button"
-                  key={index}
-                  className={index === heroSlide ? 'active' : ''}
-                  onClick={() => setHeroSlide(index)}
-                  aria-label={`Show hero image ${index + 1}`}
-                  aria-current={index === heroSlide ? 'true' : undefined}
-                />
-              ))}
+
+          <div className="hero-bottom-bar">
+            <div className="shell hero-bottom-grid">
+              <div className="hero-pillars-strip">
+                <span><Eye size={18} /><span><b>CLEARER</b><small>VISION</small></span></span>
+                <span><Feather size={18} /><span><b>GREATER</b><small>COMFORT</small></span></span>
+                <span><ShieldCheck size={18} /><span><b>RELIABLE</b><small>PERFORMANCE</small></span></span>
+                <span><Users size={18} /><span><b>BUILT FOR</b><small>EVERYDAY WEAR</small></span></span>
+              </div>
+              <div className="hero-controls">
+                <button type="button" onClick={() => changeHeroSlide(-1)} aria-label="Previous hero image">‹</button>
+                <div className="hero-dots">
+                  {heroSlides.map((_, index) => (
+                    <button
+                      type="button"
+                      key={index}
+                      className={index === heroSlide ? 'active' : ''}
+                      onClick={() => setHeroSlide(index)}
+                      aria-label={`Show hero image ${index + 1}`}
+                      aria-current={index === heroSlide ? 'true' : undefined}
+                    />
+                  ))}
+                </div>
+                <button type="button" onClick={() => changeHeroSlide(1)} aria-label="Next hero image">›</button>
+              </div>
             </div>
-            <button type="button" onClick={() => changeHeroSlide(1)} aria-label="Next hero image">›</button>
           </div>
         </section>
 
         <section className="intro-section shell section-pad" id="about">
-          <div className="intro-summary-col">
-            <span className="eyebrow"><i /> ABOUT CLARYX</span>
-            <p className="intro-lead">
-              An optical lens brand and knowledge platform connecting substrate science, lens design, surface treatments, and practical inspection standards.
+          <div className="intro-copy">
+            <span className="eyebrow spectrum-eyebrow">ABOUT CLARYX<i className="spectrum-line" aria-hidden="true" /></span>
+            <h2>We make the science<br />of sight <em>feel clear.</em></h2>
+            <p>
+              CLARYX brings together optical materials, prescription lens geometry, surface technology, and verification thinking for eye care professionals, retail partners, and lens wearers.
+            </p>
+            <p>
+              We combine material research, optical design clarity, and verification transparency so wearers and partners can make confident lens choices.
             </p>
             <div className="intro-quick-links">
               <a href="#materials">Compare materials <ArrowUpRight size={14} /></a>
@@ -1118,13 +1600,53 @@ function App() {
               <a href="#quality">See QC checkpoints <ArrowUpRight size={14} /></a>
             </div>
           </div>
-          <div className="intro-copy">
-            <h2>We make the science<br />of sight <em>feel clear.</em></h2>
-            <div className="intro-bottom">
-              <p>
-                CLARYX brings together optical materials, prescription lens geometry, surface technology, and verification thinking for eye care professionals, retail partners, and lens wearers — pairing dependable optical standards with accessible everyday value.
-              </p>
-              <a className="text-link" href="#technology">Explore the four lens layers <ArrowUpRight size={16} /></a>
+
+          <div className="about-pillars-grid">
+            <article className="about-pillar-card">
+              <span className="pillar-icon blue"><Gem size={20} /></span>
+              <h3>Precision Engineered</h3>
+              <p>Designed around optical substrate physics and clear prescription geometry.</p>
+            </article>
+            <article className="about-pillar-card">
+              <span className="pillar-icon green"><Eye size={20} /></span>
+              <h3>Everyday Comfort</h3>
+              <p>Visual solutions tailored for desk work, reading, driving, and outdoor light.</p>
+            </article>
+            <article className="about-pillar-card">
+              <span className="pillar-icon amber"><ShieldCheck size={20} /></span>
+              <h3>Quality Verified</h3>
+              <p>Structured inspection checkpoints across power, coatings, and batch traceability.</p>
+            </article>
+            <article className="about-pillar-card">
+              <span className="pillar-icon slate"><Users size={20} /></span>
+              <h3>Accessible Value</h3>
+              <p>Transparent optical education supporting partners and everyday wearers.</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="lens-range-section section-pad" id="specialty-concepts">
+          <div className="shell">
+            <SectionIntro
+              eyebrow="OUR LENS RANGE"
+              title={<>Solutions for Every Vision Need</>}
+              copy="Overview of optical lens categories and specialty treatments across everyday and active environments."
+              action="Explore Lens Designs"
+              href="#designs"
+            />
+            <div className="lens-range-grid">
+              {lensRangeCards.map(card => (
+                <a className="lens-range-card" href={card.href} key={card.title}>
+                  <div className="lens-range-img">
+                    <SafeImage src={card.img} alt={card.alt} />
+                  </div>
+                  <div className="lens-range-body">
+                    <b style={{ color: card.accent }}>{card.title}</b>
+                    <p>{card.desc}</p>
+                    <span className="lens-range-link">Explore <ArrowRight size={13} /></span>
+                  </div>
+                </a>
+              ))}
             </div>
           </div>
         </section>
@@ -1138,7 +1660,19 @@ function App() {
             />
             <div className="tech-grid">
               {techLayers.map(layer => (
-                <a key={layer.step} href={layer.href} className="tech-card">
+                <a
+                  key={layer.step}
+                  href={layer.href}
+                  className="tech-card"
+                  onClick={
+                    layer.isManufacturing
+                      ? event => {
+                          event.preventDefault();
+                          navigate('manufacturing', 0);
+                        }
+                      : undefined
+                  }
+                >
                   <div className="tech-card-top">
                     <span>{layer.step}</span>
                     {layer.icon}
@@ -1159,9 +1693,9 @@ function App() {
         <section className="materials-section section-pad" id="materials">
           <div className="shell">
             <SectionIntro
-              eyebrow="MATERIAL LIBRARY"
-              title={<>Find the right<br /><em>starting point.</em></>}
-              copy="Explore optical substrate families in plain terms and compare indicative material properties. Exact specifications depend on the confirmed grade and supplier datasheet."
+              eyebrow="LENS INDEX GUIDE"
+              title={<>Different Needs. Different Indexes.</>}
+              copy="Choose the right starting point from our optical substrate library. Click any card for full details, photos, and light-refraction simulation."
             />
             <MaterialExplorer />
           </div>
@@ -1200,7 +1734,7 @@ function App() {
             </div>
             <div className="progressive-row">
               <div>
-                <span className="eyebrow"><i /> A CLOSER LOOK / PROGRESSIVE</span>
+                <span className="eyebrow spectrum-eyebrow">A CLOSER LOOK / PROGRESSIVE<i className="spectrum-line" aria-hidden="true" /></span>
                 <h3>One lens, a gradual<br /><em>journey through focus.</em></h3>
                 <p>
                   Power progresses from distance (top) through an intermediate corridor to near (bottom). Fitting cross placement, monocular PD, fitting height, and frame geometry are essential considerations; side peripheral zones inherently contain unwanted astigmatism that varies by design.
@@ -1215,9 +1749,11 @@ function App() {
         <section className="coatings-section section-pad" id="coatings">
           <div className="shell">
             <SectionIntro
-              eyebrow="SURFACE TECHNOLOGY"
-              title={<>Layers of care.<br /><em>Made to work together.</em></>}
-              copy="Each coating layer performs a specific role — from abrasion resistance to reflection management and easy cleaning. Select a layer in the schematic to inspect its purpose."
+              eyebrow="COATINGS & TREATMENTS"
+              title={<>Advanced Coatings for Clearer, Longer Lasting Vision</>}
+              copy="Each coating layer performs a specific role — from abrasion resistance to reflection management and easy cleaning. Select any coating card below to inspect its layer in the lens cross-section."
+              action="Learn More"
+              href="#polycarbonate"
             />
             <CoatingExplorer />
           </div>
@@ -1231,7 +1767,7 @@ function App() {
             />
           </div>
           <div className="feature-content">
-            <span className="eyebrow light"><i /> MATERIAL DEEP DIVE / 01</span>
+            <span className="eyebrow light spectrum-eyebrow">MATERIAL DEEP DIVE / 01<i className="spectrum-line" aria-hidden="true" /></span>
             <span className="feature-index">1.586</span>
             <h2>Polycarbonate,<br /><em>in focus.</em></h2>
             <p>
@@ -1284,17 +1820,17 @@ function App() {
                 </div>
                 <div className="polymer-routes">
                   <article>
-                    <span className="eyebrow"><i /> RESIN ORIGIN</span>
+                    <span className="eyebrow spectrum-eyebrow">RESIN ORIGIN<i className="spectrum-line" aria-hidden="true" /></span>
                     <h3>Upstream polymer<br /><em>production.</em></h3>
                     <p>Optical-grade BPA polycarbonate is produced by chemical resin manufacturers via interfacial polymerisation or melt transesterification. This is an educational summary of upstream material origin, not an operating specification.</p>
                   </article>
                   <article>
-                    <span className="eyebrow"><i /> BLUE-FILTER VALIDATION</span>
+                    <span className="eyebrow spectrum-eyebrow">BLUE-FILTER VALIDATION<i className="spectrum-line" aria-hidden="true" /></span>
                     <h3>Ask for the curve,<br /><em>not just the colour.</em></h3>
                     <p>For blue-violet filtering lenses, review measured spectral transmission across 380–780 nm, attenuation band percentage, visible light transmission, residual reflection hue, and durability across the full hard coat and AR stack.</p>
                   </article>
                   <article>
-                    <span className="eyebrow"><i /> PROGRESSIVE FITTING</span>
+                    <span className="eyebrow spectrum-eyebrow">PROGRESSIVE FITTING<i className="spectrum-line" aria-hidden="true" /></span>
                     <h3>Design and coating<br /><em>are separate choices.</em></h3>
                     <p>A progressive lens combines distance, corridor, and near zones. Freeform designs may require monocular PD, fitting height, vertex distance, pantoscopic tilt, and face-form wrap — confirmed independently of the coating package.</p>
                   </article>
@@ -1304,7 +1840,7 @@ function App() {
 
             <div className="poly-panels">
               <article className="poly-panel">
-                <span className="eyebrow"><i /> TWO BLANK TYPES</span>
+                <span className="eyebrow spectrum-eyebrow">TWO BLANK TYPES<i className="spectrum-line" aria-hidden="true" /></span>
                 <h3>Finished or<br /><em>semi-finished?</em></h3>
                 <div className="blank-compare">
                   <div><div className="blank-shape finished" /><b>Finished blank</b><p>Both optical surfaces are pre-formed to standard spherical or aspheric powers for edging.</p></div>
@@ -1313,7 +1849,7 @@ function App() {
                 <small>Illustrative cross-section; actual blank geometry varies by supplier.</small>
               </article>
               <article className="poly-panel poly-coat-panel">
-                <span className="eyebrow"><i /> SURFACE ARCHITECTURE</span>
+                <span className="eyebrow spectrum-eyebrow">SURFACE ARCHITECTURE<i className="spectrum-line" aria-hidden="true" /></span>
                 <h3>Protection in<br /><em>purposeful layers.</em></h3>
                 <div className="mini-stack">
                   {['Hydrophobic / oleophobic topcoat', 'Anti-reflective multilayer', 'Hard coat', 'Primer (where specified)', 'Polycarbonate substrate'].map((x, i) => (
@@ -1326,7 +1862,7 @@ function App() {
 
             <div className="poly-lower">
               <div className="poly-checks">
-                <span className="eyebrow"><i /> VERIFICATION POINTS</span>
+                <span className="eyebrow spectrum-eyebrow">VERIFICATION POINTS<i className="spectrum-line" aria-hidden="true" /></span>
                 <h3>Quality checks that<br />make performance <em>visible.</em></h3>
                 <div className="qc-pills">
                   {['Lensometry / focimeter', 'Progressive layout', 'Spectral transmission', 'Reflectance', 'Coating adhesion', 'Abrasion resistance', 'Humidity exposure', 'Visual inspection', 'Stress / birefringence'].map(x => (
@@ -1335,7 +1871,7 @@ function App() {
                 </div>
               </div>
               <div className="poly-compare">
-                <span className="eyebrow"><i /> MATERIAL CONTEXT / INDICATIVE</span>
+                <span className="eyebrow spectrum-eyebrow">MATERIAL CONTEXT / INDICATIVE<i className="spectrum-line" aria-hidden="true" /></span>
                 <h3>CR-39, polycarbonate<br />&amp; Trivex</h3>
                 <div className="table-scroll desktop-compare-table">
                   <table className="compare-table">
@@ -1374,37 +1910,57 @@ function App() {
 
         <section className="manufacturing-section section-pad" id="manufacturing">
           <div className="shell">
-            <SectionIntro
-              eyebrow="PRESCRIPTION LAB WORKFLOW"
-              title={<>How a prescription<br /><em>lens is made.</em></>}
-              copy="Prescription lenses are typically fabricated from pre-manufactured finished or semi-finished blanks through surfacing, polishing, coating, and edging — outlined here as an educational industry workflow."
-            />
+            <div className="mfg-home-head">
+              <SectionIntro
+                eyebrow="PRESCRIPTION LAB WORKFLOW"
+                title={<>How a prescription<br /><em>lens is made.</em></>}
+                copy="Prescription lenses are typically fabricated from pre-manufactured finished or semi-finished blanks through surfacing, polishing, coating, and edging — click any stage to inspect its full step-by-step guide and images."
+              />
+              <a
+                href="/manufacturing"
+                className="button button-navy mfg-home-cta"
+                onClick={event => {
+                  event.preventDefault();
+                  navigate('manufacturing', 0);
+                }}
+              >
+                Open Dedicated Process Page <ArrowRight size={16} />
+              </a>
+            </div>
             <div className="process-track">
-              {[
-                ['01', 'Order & Rx review', 'Verify prescription, design, index, coating, frame & fitting data'],
-                ['02', 'Blank selection', 'Select finished or semi-finished blank matching curve & diameter'],
-                ['03', 'Blocking', 'Secure the blank for accurate optical alignment and surfacing'],
-                ['04', 'Surfacing / freeform', 'Generate required back-surface prescription geometry'],
-                ['05', 'Fining & polishing', 'Refine surfaced optics to clear optical finish'],
-                ['06', 'Cleaning & coating', 'Apply compatible hard coat, AR & topcoat layers'],
-                ['07', 'Marking & verification', 'Check power, cylinder/axis, layout & cosmetic quality'],
-                ['08', 'Edging & fitting', 'Trace and edge lens to frame shape, bevel/groove & mount'],
-                ['09', 'Final inspection & dispatch', 'Verify matched pair, lot traceability & packaging']
-              ].map(([n, title, desc]) => (
-                <div className="process-step" key={n}>
-                  <span>{n}</span>
+              {manufacturingSteps.map((step, idx) => (
+                <button
+                  type="button"
+                  className="process-step process-step-btn"
+                  key={step.num}
+                  onClick={() => navigate('manufacturing', idx)}
+                  aria-label={`Inspect step ${step.num}: ${step.shortTitle}`}
+                >
+                  <span>{step.num}</span>
                   <i className="process-node" />
-                  <b>{title}</b>
-                  <small>{desc}</small>
-                </div>
+                  <div className="process-thumb">
+                    <img src={step.img} alt={step.alt} loading="lazy" />
+                  </div>
+                  <b>{step.shortTitle}</b>
+                  <small>{step.shortDesc}</small>
+                </button>
               ))}
             </div>
             <div className="manufacturing-notes">
-              <div><span className="eyebrow"><i /> TRANSPARENCY NOTE</span><h3>Blank sourcing vs.<br />lab finishing.</h3></div>
+              <div><span className="eyebrow spectrum-eyebrow">TRANSPARENCY NOTE<i className="spectrum-line" aria-hidden="true" /></span><h3>Blank sourcing vs.<br />lab finishing.</h3></div>
               <p>
                 Polycarbonate blanks are typically injection-moulded by upstream blank producers, while conventional CR-39 and high-index blanks are cast-polymerised. Prescription laboratories then surface, coat, edge, and verify each order. Specific supplier capabilities and lab documentation are published per confirmed product.
               </p>
-              <a href="#quality" className="text-link">See verification checkpoints <ArrowUpRight size={16} /></a>
+              <a
+                href="/manufacturing"
+                className="text-link"
+                onClick={event => {
+                  event.preventDefault();
+                  navigate('manufacturing', 0);
+                }}
+              >
+                Explore all 9 stages with images <ArrowUpRight size={16} />
+              </a>
             </div>
           </div>
         </section>
@@ -1412,7 +1968,7 @@ function App() {
         <section className="quality-section section-pad" id="quality">
           <div className="shell quality-grid">
             <div className="quality-copy">
-              <span className="eyebrow light"><i /> QUALITY, MADE VISIBLE</span>
+              <span className="eyebrow light spectrum-eyebrow">QUALITY, MADE VISIBLE<i className="spectrum-line" aria-hidden="true" /></span>
               <h2>Trust is built<br />into <em>the checks.</em></h2>
               <p>
                 Optical quality is evaluated across power accuracy, surface condition, coating durability, spectral transmission, and batch traceability. Relevant industry standards should be supported by valid test reports for each confirmed product.
@@ -1438,60 +1994,50 @@ function App() {
           </div>
         </section>
 
-        <section className="special-section section-pad">
-          <div className="shell">
-            <SectionIntro
-              eyebrow="SPECIALTY LENS CONCEPTS · EDUCATIONAL"
-              title={<>Technology for<br /><em>different ways of seeing.</em></>}
-              copy="Overview of specialty optical categories used across changing light environments and visual needs. Confirmed SKUs and exact specifications will be listed once published."
+        <section className="retail-partners pro-banner" id="retail-partners">
+          <div className="pro-banner-bg">
+            <SafeImage
+              src={image('photo-1500530855697-b586d89ba3ee', 1600)}
+              alt="Open mountain horizon representing clarity and partnership"
             />
-            <div className="special-grid">
-              {[
-                ['Photochromic', 'Adapts light transmission in response to UV and visible light; activation speed and behind-windshield darkening depend on the exact product.', 'photo-1504198453319-5ce911bafcde', 'Sunglasses and photochromic optical lenses reacting to daylight'],
-                ['Polarized', 'A polarizing filter reduces reflected glare from horizontal surfaces such as roads and water — distinct from a standard cosmetic tint.', 'photo-1500530855697-b586d89ba3ee', 'Bright road and sunlight glare landscape representing polarized optics'],
-                ['Driving lenses', 'Optical treatments and tints can be selected for daytime or low-light driving comfort, subject to road-use transmission standards.', 'photo-1449965408869-eaa3f722e40d', 'Driver perspective on road illustrating driving lens visibility'],
-                ['Myopia management', 'Specialised optical designs studied for myopia control require clinical guidance and verified product-specific documentation.', 'photo-1517841905240-472988babdf9', 'Wearer wearing clear prescription eyeglasses']
-              ].map(([name, desc, img, altText], i) => (
-                <article className="special-card" key={name}>
-                  <div className="special-img">
-                    <SafeImage src={image(img, 700)} alt={altText} />
-                    <span>0{i + 1}</span>
-                  </div>
-                  <div className="special-text">
-                    <h3>{name}</h3>
-                    <p>{desc}</p>
-                    <span className="availability">EDUCATIONAL TECHNOLOGY OVERVIEW</span>
-                  </div>
-                </article>
-              ))}
-            </div>
           </div>
-        </section>
-
-        <section className="retail-partners section-pad" id="retail-partners">
-          <div className="shell retail-partner-grid">
-            <div>
-              <span className="eyebrow"><i /> OUR RETAIL NETWORK</span>
-              <h2>CLARYX lenses,<br /><em>closer to you.</em></h2>
+          <div className="pro-banner-shade" />
+          <div className="shell pro-banner-grid">
+            <div className="pro-banner-copy">
+              <span className="eyebrow light spectrum-eyebrow">FOR EYE CARE PROFESSIONALS<i className="spectrum-line" aria-hidden="true" /></span>
+              <h2>CLARYX lenses, closer to you.</h2>
               <p>
-                CLARYX is structured to support optical retail partners and eye care professionals with transparent lens education, accessible pricing, and documented verification standards.
+                Partner with CLARYX for clear lens education, transparent substrate guidance, and consistent verification standards across every optical collection.
               </p>
-              <span className="retail-label">ACCESSIBLE VALUE · QUALITY VERIFIED</span>
             </div>
-            <div className="retail-logo-card">
-              <div className="retail-brand-header"><Logo /><ValueHighlights className="retail-values" /></div>
-              <div className="value-pillars">
-                <article className="value-pillar">
-                  <span className="pillar-tag">01 / ACCESSIBILITY</span>
-                  <h3>Transparent Value</h3>
-                  <p>Clear positioning across standard and specialised optical substrates without inflating everyday prescription costs.</p>
-                </article>
-                <article className="value-pillar">
-                  <span className="pillar-tag">02 / PRECISION</span>
-                  <h3>Verified Quality</h3>
-                  <p>Structured inspection checkpoints across optical power, surface integrity, coating durability, and batch traceability.</p>
-                </article>
-              </div>
+            <div className="pro-banner-actions">
+              <a className="pro-action-col" href="#materials">
+                <Users size={24} />
+                <b>SUBSTRATE LIBRARY</b>
+                <ArrowRight size={15} />
+              </a>
+              <a className="pro-action-col" href="#knowledge">
+                <FileText size={24} />
+                <b>TECHNICAL MANUALS</b>
+                <ArrowRight size={15} />
+              </a>
+              <a
+                className="pro-action-col"
+                href="/manufacturing"
+                onClick={event => {
+                  event.preventDefault();
+                  navigate('manufacturing', 0);
+                }}
+              >
+                <Handshake size={24} />
+                <b>LAB WORKFLOW</b>
+                <ArrowRight size={15} />
+              </a>
+              <a className="pro-action-col" href="#quality">
+                <Headphones size={24} />
+                <b>QUALITY CHECKS</b>
+                <ArrowRight size={15} />
+              </a>
             </div>
           </div>
         </section>
@@ -1507,7 +2053,7 @@ function App() {
               <div className="knowledge-feature">
                 <div className="knowledge-visual"><div className="knowledge-lens" /><span>OPTICAL<br />KNOWLEDGE</span><ArrowUpRight size={22} /></div>
                 <div className="knowledge-feature-copy">
-                  <span className="eyebrow"><i /> FIELD GUIDE / 01</span>
+                  <span className="eyebrow spectrum-eyebrow">FIELD GUIDE / 01<i className="spectrum-line" aria-hidden="true" /></span>
                   <h3>A practical guide<br />to lens materials.</h3>
                   <p>Start with the factors behind material selection — refractive index, Abbe dispersion, weight, and frame fit.</p>
                   <a href="#materials" className="text-link">Explore material library <ArrowRight size={16} /></a>
@@ -1516,7 +2062,7 @@ function App() {
               <div className="glossary">
                 <div className="glossary-head">
                   <div>
-                    <span className="eyebrow"><i /> THE GLOSSARY</span>
+                    <span className="eyebrow spectrum-eyebrow">THE GLOSSARY<i className="spectrum-line" aria-hidden="true" /></span>
                     <h3>Optics, in plain words.</h3>
                   </div>
                   <label className="glossary-search">
@@ -1553,7 +2099,7 @@ function App() {
         <section className="faq-section section-pad">
           <div className="shell faq-grid">
             <div>
-              <span className="eyebrow"><i /> GOOD TO KNOW</span>
+              <span className="eyebrow spectrum-eyebrow">GOOD TO KNOW<i className="spectrum-line" aria-hidden="true" /></span>
               <h2>Clear answers.<br /><em>Better vision.</em></h2>
               <p>Browse the materials, lens designs, and coatings sections for more optical guidance.</p>
             </div>
@@ -1561,7 +2107,8 @@ function App() {
           </div>
         </section>
       </main>
-      <Footer />
+      )}
+      <Footer currentPage={page} onNavigate={navigate} />
     </>
   );
 }
