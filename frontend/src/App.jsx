@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Menu, X, Search, Plus, Minus, Eye, Layers3, ScanLine, ShieldCheck, Aperture, Download, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, X, Search, Plus, Minus, Eye, Layers3, ScanLine, ShieldCheck, Aperture, Download, Check, Play, ChevronLeft, ChevronRight, Video, Image as ImageIcon } from 'lucide-react';
 import { materials, designs, coatings, glossary } from './data.js';
 
 const image = (id, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=82`;
@@ -348,9 +348,301 @@ function Footer() {
   );
 }
 
+function LensSimulation({ material }) {
+  const [rxType, setRxType] = useState('minus');
+  const ratio = (1.498 - 1) / Math.max(0.45, material.numericIndex - 1);
+  const slimPercent = Math.round((1 - ratio) * 100);
+  const edgeThickness = Math.max(8, Math.round(28 * ratio));
+  const centerThickness = rxType === 'minus' ? Math.max(5, Math.round(9 * ratio)) : edgeThickness;
+  const outerEdge = rxType === 'minus' ? edgeThickness : 7;
+  const dispersionSpread = Math.max(2, Math.round((62 - material.numericAbbe) * 0.45));
+
+  const clarityLabel =
+    material.numericAbbe >= 50
+      ? `Very low dispersion (${material.abbe})`
+      : material.numericAbbe >= 39
+        ? `Balanced clarity (${material.abbe})`
+        : `Higher peripheral dispersion (${material.abbe})`;
+
+  const thicknessLabel =
+    slimPercent > 2
+      ? `~${slimPercent}% thinner profile vs 1.498`
+      : slimPercent < -2
+        ? `Slightly thicker vs 1.50 baseline`
+        : `Standard baseline thickness`;
+
+  const lensPath =
+    rxType === 'minus'
+      ? `M ${160 - centerThickness} 50 Q ${160 - outerEdge * 0.35} 110 ${160 - outerEdge} 170 L ${160 + outerEdge} 170 Q ${160 + outerEdge * 0.35} 110 ${160 + centerThickness} 50 Z`
+      : `M ${160 - outerEdge} 50 Q ${160 + centerThickness * 0.9} 110 ${160 - outerEdge} 170 L ${160 + outerEdge} 170 Q ${160 + centerThickness * 1.45} 110 ${160 + outerEdge} 50 Z`;
+
+  return (
+    <div className="lens-sim">
+      <div className="lens-sim-head">
+        <span>HOW {material.name.toUpperCase()} BENDS LIGHT</span>
+        <div className="lens-rx-toggle" role="group" aria-label="Prescription lens shape">
+          <button type="button" className={rxType === 'minus' ? 'is-active' : ''} onClick={() => setRxType('minus')}>
+            Myopia (−4.00 D)
+          </button>
+          <button type="button" className={rxType === 'plus' ? 'is-active' : ''} onClick={() => setRxType('plus')}>
+            Hyperopia (+4.00 D)
+          </button>
+        </div>
+      </div>
+      <svg className="lens-sim-svg" viewBox="0 0 360 220" role="img" aria-label={`Interactive optical refraction diagram for ${material.name}`}>
+        <defs>
+          <linearGradient id="lens-sim-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="rgba(167,214,230,0.68)" />
+            <stop offset="50%" stopColor="rgba(232,247,252,0.85)" />
+            <stop offset="100%" stopColor="rgba(96,154,186,0.6)" />
+          </linearGradient>
+        </defs>
+        <line x1="16" y1="110" x2="344" y2="110" stroke="rgba(255,255,255,0.22)" strokeDasharray="4 4" />
+        <path d={lensPath} fill="url(#lens-sim-glass)" stroke="#b7dde8" strokeWidth="1.6" />
+        {/* Incoming parallel rays */}
+        {[66, 88, 132, 154].map(y => (
+          <line key={`in-${y}`} x1="18" y1={y} x2="152" y2={y} stroke="#78c4e8" strokeWidth="1.8" className="sim-ray" />
+        ))}
+        {/* Refracted rays */}
+        {rxType === 'minus' ? (
+          <>
+            <line x1="166" y1="66" x2="338" y2={42 - dispersionSpread * 0.4} stroke="#9ed8f2" strokeWidth="1.8" className="sim-ray" />
+            <line x1="166" y1="88" x2="338" y2="76" stroke="#9ed8f2" strokeWidth="1.8" className="sim-ray" />
+            <line x1="166" y1="132" x2="338" y2="144" stroke="#9ed8f2" strokeWidth="1.8" className="sim-ray" />
+            <line x1="166" y1="154" x2="338" y2={178 + dispersionSpread * 0.4} stroke="#9ed8f2" strokeWidth="1.8" className="sim-ray" />
+            {/* Chromatic dispersion fringe preview on outer ray */}
+            <line x1="166" y1="66" x2="338" y2={42 - dispersionSpread * 1.15} stroke="rgba(110,168,255,0.75)" strokeWidth="1.1" />
+            <line x1="166" y1="66" x2="338" y2={42 + dispersionSpread * 0.5} stroke="rgba(255,140,105,0.75)" strokeWidth="1.1" />
+          </>
+        ) : (
+          <>
+            <line x1="166" y1="66" x2="314" y2={110 - dispersionSpread * 0.4} stroke="#9ed8f2" strokeWidth="1.8" className="sim-ray" />
+            <line x1="166" y1="88" x2="314" y2="110" stroke="#9ed8f2" strokeWidth="1.8" className="sim-ray" />
+            <line x1="166" y1="132" x2="314" y2="110" stroke="#9ed8f2" strokeWidth="1.8" className="sim-ray" />
+            <line x1="166" y1="154" x2="314" y2={110 + dispersionSpread * 0.4} stroke="#9ed8f2" strokeWidth="1.8" className="sim-ray" />
+            <line x1="166" y1="66" x2="314" y2={110 - dispersionSpread * 1.15} stroke="rgba(110,168,255,0.75)" strokeWidth="1.1" />
+            <line x1="166" y1="66" x2="314" y2={110 + dispersionSpread * 0.5} stroke="rgba(255,140,105,0.75)" strokeWidth="1.1" />
+            <circle cx="314" cy="110" r="4" fill="#ffd97d" />
+          </>
+        )}
+        <text x="20" y="24" fill="#c7dae4" fontSize="9" fontWeight="600" letterSpacing="1">INDEX {material.index}</text>
+        <text x="235" y="24" fill="#c7dae4" fontSize="9" fontWeight="600" letterSpacing="1">ABBE {material.abbe}</text>
+      </svg>
+      <div className="lens-sim-metrics">
+        <div><span>Profile thickness</span><b>{thicknessLabel}</b></div>
+        <div><span>Optical clarity</span><b>{clarityLabel}</b></div>
+        <div><span>Material density</span><b>{material.density}</b></div>
+      </div>
+    </div>
+  );
+}
+
+function MaterialDetailModal({ material, onClose, isCompared, onToggleCompare, onPrev, onNext }) {
+  const [stageMode, setStageMode] = useState('sim');
+  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
+  const [videoFailed, setVideoFailed] = useState(false);
+
+  useEffect(() => {
+    setActivePhotoIdx(0);
+    setVideoFailed(false);
+    if (!material.video?.src && stageMode === 'video') {
+      setStageMode('sim');
+    }
+  }, [material.id, material.video, stageMode]);
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = e => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') onPrev();
+      if (e.key === 'ArrowRight') onNext();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [onClose, onPrev, onNext]);
+
+  const activePhoto = material.images?.[activePhotoIdx] || material.images?.[0];
+
+  return (
+    <div className="material-modal-backdrop" role="presentation" onClick={onClose}>
+      <div
+        className="material-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`modal-title-${material.id}`}
+        onClick={e => e.stopPropagation()}
+      >
+        <div className="material-modal-top">
+          <div>
+            <span className="eyebrow"><i /> {material.family} · INDEX {material.index}</span>
+            <h3 id={`modal-title-${material.id}`}>{material.name}</h3>
+            <p className="modal-subtitle">{material.tag} — {material.copy}</p>
+          </div>
+          <div className="modal-top-actions">
+            <button type="button" className="modal-nav-btn" onClick={onPrev} aria-label="Previous material">
+              <ChevronLeft size={18} />
+            </button>
+            <button type="button" className="modal-nav-btn" onClick={onNext} aria-label="Next material">
+              <ChevronRight size={18} />
+            </button>
+            <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close material details">
+              <X size={20} />
+            </button>
+          </div>
+        </div>
+
+        <div className="material-modal-grid">
+          <div className="material-modal-media">
+            <div className="modal-media-tabs" role="tablist" aria-label="Material media view">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={stageMode === 'sim'}
+                className={stageMode === 'sim' ? 'is-active' : ''}
+                onClick={() => setStageMode('sim')}
+              >
+                <Eye size={14} /> Lens working
+              </button>
+              {material.video?.src && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={stageMode === 'video'}
+                  className={stageMode === 'video' ? 'is-active' : ''}
+                  onClick={() => setStageMode('video')}
+                >
+                  <Video size={14} /> Optics video
+                </button>
+              )}
+              <button
+                type="button"
+                role="tab"
+                aria-selected={stageMode === 'photo'}
+                className={stageMode === 'photo' ? 'is-active' : ''}
+                onClick={() => setStageMode('photo')}
+              >
+                <ImageIcon size={14} /> Photos
+              </button>
+            </div>
+
+            <div className="modal-media-stage">
+              {stageMode === 'sim' && <LensSimulation material={material} />}
+              {stageMode === 'video' && material.video?.src && (
+                <div className="modal-video-wrap">
+                  {!videoFailed ? (
+                    <video
+                      key={material.video.src}
+                      src={material.video.src}
+                      controls
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      onError={() => setVideoFailed(true)}
+                    />
+                  ) : (
+                    <div className="modal-video-fallback">
+                      <Play size={26} />
+                      <p>Video preview unavailable offline. Switch to the interactive Lens working simulation or Photos view.</p>
+                    </div>
+                  )}
+                  <div className="modal-media-caption">
+                    <b>{material.video.title}</b>
+                    <span>{material.video.caption}</span>
+                  </div>
+                </div>
+              )}
+              {stageMode === 'photo' && activePhoto && (
+                <div className="modal-photo-stage">
+                  <SafeImage src={image(activePhoto.id, 1000)} alt={activePhoto.alt} eager />
+                  <div className="modal-media-caption">
+                    <b>{material.name} reference view</b>
+                    <span>{activePhoto.caption}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {material.images?.length > 0 && (
+              <div className="modal-gallery-strip" aria-label={`${material.name} images`}>
+                {material.images.map((imgItem, idx) => (
+                  <button
+                    type="button"
+                    key={imgItem.id + idx}
+                    className={`modal-thumb ${stageMode === 'photo' && activePhotoIdx === idx ? 'is-active' : ''}`}
+                    onClick={() => {
+                      setActivePhotoIdx(idx);
+                      setStageMode('photo');
+                    }}
+                  >
+                    <SafeImage src={image(imgItem.id, 500)} alt={imgItem.alt} />
+                    <span>{imgItem.caption}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="material-modal-body">
+            <div className="modal-spec-strip">
+              <div><span>Refractive index</span><b>{material.index}</b></div>
+              <div><span>Abbe number</span><b>{material.abbe}</b></div>
+              <div><span>Density</span><b>{material.density}</b></div>
+              <div><span>Category</span><b>{material.family}</b></div>
+            </div>
+
+            <div className="modal-section">
+              <h4>Material overview</h4>
+              <p>{material.overview}</p>
+            </div>
+
+            <div className="modal-section">
+              <h4>How {material.name} affects lens working</h4>
+              <div className="lens-effects-list">
+                <div><b>Thickness &amp; light bending</b><p>{material.lensEffects.thickness}</p></div>
+                <div><b>Optical clarity &amp; dispersion</b><p>{material.lensEffects.clarity}</p></div>
+                <div><b>Weight &amp; wearing comfort</b><p>{material.lensEffects.weight}</p></div>
+                <div><b>Impact &amp; frame compatibility</b><p>{material.lensEffects.impact}</p></div>
+                <div><b>UV &amp; coating behaviour</b><p>{material.lensEffects.treatments}</p></div>
+              </div>
+            </div>
+
+            <div className="modal-fit-grid">
+              <div>
+                <h5>Best suited for</h5>
+                <ul>
+                  {material.bestFor.map(item => <li key={item}><Check size={13} /><span>{item}</span></li>)}
+                </ul>
+              </div>
+              <div>
+                <h5>Important considerations</h5>
+                <ul>
+                  {material.watchOuts.map(item => <li key={item}><Minus size={13} /><span>{item}</span></li>)}
+                </ul>
+              </div>
+            </div>
+
+            <div className="modal-footer-bar">
+              <button type="button" className={`modal-compare-btn ${isCompared ? 'is-selected' : ''}`} onClick={onToggleCompare}>
+                {isCompared ? <><Check size={15} /> Selected in comparison</> : <><Plus size={15} /> Add to comparison</>}
+              </button>
+              <button type="button" className="modal-done-btn" onClick={onClose}>Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function MaterialExplorer() {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(['poly', 'trivex']);
+  const [activeMaterialId, setActiveMaterialId] = useState(null);
 
   const visible = materials.filter(m =>
     `${m.name} ${m.index} ${m.abbe} ${m.density} ${m.family} ${m.tag}`.toLowerCase().includes(query.toLowerCase())
@@ -358,6 +650,8 @@ function MaterialExplorer() {
 
   const toggle = id => setSelected(s => (s.includes(id) ? s.filter(x => x !== id) : s.length < 3 ? [...s, id] : s));
   const compared = selected.map(id => materials.find(m => m.id === id)).filter(Boolean);
+  const activeMaterial = materials.find(m => m.id === activeMaterialId) || null;
+  const activeIdx = activeMaterial ? materials.findIndex(m => m.id === activeMaterial.id) : -1;
 
   const rows = [
     ['Refractive index', m => m.index],
@@ -375,17 +669,33 @@ function MaterialExplorer() {
           <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search lens materials" aria-label="Search lens materials" />
           <span>⌘ K</span>
         </label>
-        <span className="selection-count">{selected.length} / 3 selected</span>
+        <span className="selection-count">{selected.length} / 3 selected · Click any card for full details</span>
       </div>
       <div className="materials-grid">
         {visible.map((m, i) => (
-          <article className={`material-card ${selected.includes(m.id) ? 'selected' : ''}`} key={m.id}>
+          <article
+            className={`material-card ${selected.includes(m.id) ? 'selected' : ''}`}
+            key={m.id}
+            role="button"
+            tabIndex={0}
+            aria-label={`Open full details for ${m.name}`}
+            onClick={() => setActiveMaterialId(m.id)}
+            onKeyDown={e => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setActiveMaterialId(m.id);
+              }
+            }}
+          >
             <div className="mat-top">
               <span className="mat-number">0{i + 1}</span>
               <button
                 type="button"
                 className="select-mat"
-                onClick={() => toggle(m.id)}
+                onClick={e => {
+                  e.stopPropagation();
+                  toggle(m.id);
+                }}
                 aria-label={`${selected.includes(m.id) ? 'Remove' : 'Add'} ${m.name} ${selected.includes(m.id) ? 'from' : 'to'} comparison`}
               >
                 {selected.includes(m.id) ? <Check size={16} /> : <Plus size={16} />}
@@ -404,9 +714,23 @@ function MaterialExplorer() {
               <span>{m.family}</span>
               <b>Index {m.index}</b>
             </div>
+            <div className="mat-action-hint">
+              <span>View full guide &amp; lens working</span>
+              <ArrowUpRight size={14} />
+            </div>
           </article>
         ))}
       </div>
+      {activeMaterial && (
+        <MaterialDetailModal
+          material={activeMaterial}
+          onClose={() => setActiveMaterialId(null)}
+          isCompared={selected.includes(activeMaterial.id)}
+          onToggleCompare={() => toggle(activeMaterial.id)}
+          onPrev={() => setActiveMaterialId(materials[(activeIdx - 1 + materials.length) % materials.length].id)}
+          onNext={() => setActiveMaterialId(materials[(activeIdx + 1) % materials.length].id)}
+        />
+      )}
       <div className="compare-panel">
         <div className="compare-head">
           <div>
@@ -557,21 +881,146 @@ function FAQ() {
 function App() {
   const [query, setQuery] = useState('');
   const [heroSlide, setHeroSlide] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
   const [showPolymerNotes, setShowPolymerNotes] = useState(false);
+  const heroRef = React.useRef(null);
+  const dragRef = React.useRef({ active: false, dragging: false, startX: 0, startY: 0, pointerId: null });
 
   const filteredGlossary = useMemo(
     () => glossary.filter(([term, def]) => `${term} ${def}`.toLowerCase().includes(query.toLowerCase())),
     [query]
   );
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setInterval(() => setHeroSlide(current => (current + 1) % heroSlides.length), 6500);
-    return () => window.clearInterval(timer);
-  }, []);
+  const changeHeroSlide = React.useCallback(
+    direction => setHeroSlide(current => (current + direction + heroSlides.length) % heroSlides.length),
+    []
+  );
 
-  const changeHeroSlide = direction => setHeroSlide(current => (current + direction + heroSlides.length) % heroSlides.length);
+  useEffect(() => {
+    if (isDragging || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setTimeout(() => setHeroSlide(current => (current + 1) % heroSlides.length), 6500);
+    return () => window.clearTimeout(timer);
+  }, [heroSlide, isDragging]);
+
+  useEffect(() => {
+    const onKeyDown = event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (document.querySelector('.material-modal')) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        (target.closest('input, textarea, select, [contenteditable="true"], .table-scroll') ||
+          target.getAttribute('contenteditable') === 'true')
+      ) {
+        return;
+      }
+      const rect = heroRef.current?.getBoundingClientRect();
+      if (!rect || rect.bottom <= 80) return;
+      event.preventDefault();
+      changeHeroSlide(event.key === 'ArrowRight' ? 1 : -1);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [changeHeroSlide]);
+
+  const handleHeroPointerDown = event => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (event.target instanceof Element && event.target.closest('a, button')) return;
+    dragRef.current = {
+      active: true,
+      dragging: false,
+      startX: event.clientX,
+      startY: event.clientY,
+      pointerId: event.pointerId
+    };
+  };
+
+  const handleHeroPointerMove = event => {
+    const state = dragRef.current;
+    if (!state.active || state.pointerId !== event.pointerId) return;
+    const dx = event.clientX - state.startX;
+    const dy = event.clientY - state.startY;
+    if (!state.dragging) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+        state.active = false;
+        return;
+      }
+      if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy)) return;
+      state.dragging = true;
+      setIsDragging(true);
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+    }
+    setDragOffset(dx);
+  };
+
+  const endHeroDrag = event => {
+    const state = dragRef.current;
+    if (!state.active || state.pointerId !== event.pointerId) return;
+    const finalOffset = event.clientX - state.startX;
+    const wasDragging = state.dragging;
+    dragRef.current = { active: false, dragging: false, startX: 0, startY: 0, pointerId: null };
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    setIsDragging(false);
+    setDragOffset(0);
+    if (wasDragging && Math.abs(finalOffset) > 60) {
+      changeHeroSlide(finalOffset < 0 ? 1 : -1);
+    }
+  };
+
   const activeSlide = heroSlides[heroSlide];
+  const prevIndex = (heroSlide - 1 + heroSlides.length) % heroSlides.length;
+  const nextIndex = (heroSlide + 1) % heroSlides.length;
+
+  const techLayers = [
+    {
+      step: '01 / FOUNDATION',
+      short: '01 · Base material',
+      title: 'Base material',
+      desc: 'The substrate sets the foundation: refractive index, weight, Abbe dispersion, and impact behaviour.',
+      action: 'Explore materials',
+      href: '#materials',
+      detail: 'Controls lens thickness, weight, intrinsic UV absorption, and shatter resistance.',
+      icon: <Layers3 size={20} />,
+      illustration: <div className="tech-illustration material-illustration"><div className="lens-disc" /><div className="lens-disc back" /></div>
+    },
+    {
+      step: '02 / VISION',
+      short: '02 · Optical design',
+      title: 'Optical design',
+      desc: 'Prescription and viewing tasks shape lens power zones — from single vision to progressive geometries.',
+      action: 'Explore lens design',
+      href: '#designs',
+      detail: 'Determines distance, intermediate corridor, near reading zones, and peripheral distortion control.',
+      icon: <Eye size={20} />,
+      illustration: <div className="tech-illustration vision-illustration"><div className="vision-rings" /><div className="vision-dot" /></div>
+    },
+    {
+      step: '03 / PRECISION',
+      short: '03 · Lab surfacing',
+      title: 'Lab surfacing & finishing',
+      desc: 'Prescription surfacing, polishing, and edging translate blank geometry to the wearer’s frame.',
+      action: 'See lab workflow',
+      href: '#manufacturing',
+      detail: 'Turns finished or semi-finished blanks into accurately centred, frame-fitted prescription lenses.',
+      icon: <ScanLine size={20} />,
+      illustration: <div className="tech-illustration surface-illustration"><div className="surface-wave" /><div className="surface-wave two" /></div>
+    },
+    {
+      step: '04 / PROTECTION',
+      short: '04 · Surface treatment',
+      title: 'Surface treatment',
+      desc: 'Coating stacks add abrasion resistance, manage surface reflections, and make daily cleaning easier.',
+      action: 'Explore coatings',
+      href: '#coatings',
+      detail: 'Combines hard coat, anti-reflective multilayers, and hydrophobic/oleophobic topcoats.',
+      icon: <ShieldCheck size={20} />,
+      illustration: <div className="tech-illustration coat-illustration"><div className="coat-ring" /><div className="coat-rays" /></div>
+    }
+  ];
 
   const polyComparisonRows = [
     ['Refractive index', '≈ 1.498', '≈ 1.586', '≈ 1.53'],
@@ -592,16 +1041,41 @@ function App() {
       <IntroAnimation />
       <Nav />
       <main id="home">
-        <section className="hero shell">
+        <section
+          ref={heroRef}
+          className={`hero shell${isDragging ? ' is-dragging' : ''}`}
+          onPointerDown={handleHeroPointerDown}
+          onPointerMove={handleHeroPointerMove}
+          onPointerUp={endHeroDrag}
+          onPointerCancel={endHeroDrag}
+        >
           <div className="hero-image" role="region" aria-label="CLARYX optical technology image carousel" aria-roledescription="carousel">
-            {heroSlides.map((slide, index) => (
-              <div
-                key={slide.src}
-                className={`hero-slide ${index === heroSlide ? 'is-active' : index === (heroSlide + heroSlides.length - 1) % heroSlides.length ? 'is-before' : ''}`}
-                style={{ backgroundImage: `url(${slide.src})` }}
-                aria-hidden="true"
-              />
-            ))}
+            {heroSlides.map((slide, index) => {
+              const isCurrent = index === heroSlide;
+              const isPrev = index === prevIndex;
+              const isNext = index === nextIndex;
+              const slideStyle = { backgroundImage: `url(${slide.src})` };
+              if (isDragging && dragOffset !== 0) {
+                if (isCurrent) {
+                  slideStyle.transform = `translateX(${dragOffset}px)`;
+                  slideStyle.opacity = 1;
+                } else if (dragOffset > 0 && isPrev) {
+                  slideStyle.transform = `translateX(calc(-100% + ${dragOffset}px))`;
+                  slideStyle.opacity = 1;
+                } else if (dragOffset < 0 && isNext) {
+                  slideStyle.transform = `translateX(calc(100% + ${dragOffset}px))`;
+                  slideStyle.opacity = 1;
+                }
+              }
+              return (
+                <div
+                  key={slide.src}
+                  className={`hero-slide ${isCurrent ? 'is-active' : isPrev ? 'is-before' : ''}`}
+                  style={slideStyle}
+                  aria-hidden="true"
+                />
+              );
+            })}
           </div>
           <div className="hero-shade" />
           <div className="hero-content">
@@ -663,34 +1137,21 @@ function App() {
               copy="A finished spectacle lens works as a complete system. Each layer shapes optical clarity, comfort, durability, and everyday care."
             />
             <div className="tech-grid">
-              <article className="tech-card tech-dark">
-                <div className="tech-card-top"><span>01 / FOUNDATION</span><Layers3 size={20} /></div>
-                <div className="tech-illustration material-illustration"><div className="lens-disc" /><div className="lens-disc back" /></div>
-                <h3>Base material</h3>
-                <p>The substrate sets the foundation: refractive index, weight, Abbe dispersion, and impact behaviour.</p>
-                <a href="#materials">Explore materials <ArrowUpRight size={15} /></a>
-              </article>
-              <article className="tech-card">
-                <div className="tech-card-top"><span>02 / VISION</span><Eye size={20} /></div>
-                <div className="tech-illustration vision-illustration"><div className="vision-rings" /><div className="vision-dot" /></div>
-                <h3>Optical design</h3>
-                <p>Prescription and viewing tasks shape lens power zones — from single vision to progressive geometries.</p>
-                <a href="#designs">Explore lens design <ArrowUpRight size={15} /></a>
-              </article>
-              <article className="tech-card">
-                <div className="tech-card-top"><span>03 / PRECISION</span><ScanLine size={20} /></div>
-                <div className="tech-illustration surface-illustration"><div className="surface-wave" /><div className="surface-wave two" /></div>
-                <h3>Lab surfacing &amp; finishing</h3>
-                <p>Prescription surfacing, polishing, and edging translate blank geometry to the wearer&apos;s frame.</p>
-                <a href="#manufacturing">See lab workflow <ArrowUpRight size={15} /></a>
-              </article>
-              <article className="tech-card tech-blue">
-                <div className="tech-card-top"><span>04 / PROTECTION</span><ShieldCheck size={20} /></div>
-                <div className="tech-illustration coat-illustration"><div className="coat-ring" /><div className="coat-rays" /></div>
-                <h3>Surface treatment</h3>
-                <p>Coating stacks add abrasion resistance, manage surface reflections, and make daily cleaning easier.</p>
-                <a href="#coatings">Explore coatings <ArrowUpRight size={15} /></a>
-              </article>
+              {techLayers.map(layer => (
+                <a key={layer.step} href={layer.href} className="tech-card">
+                  <div className="tech-card-top">
+                    <span>{layer.step}</span>
+                    {layer.icon}
+                  </div>
+                  {layer.illustration}
+                  <h3>{layer.title}</h3>
+                  <p>{layer.desc}</p>
+                  <span className="tech-card-btn">
+                    <span>{layer.action}</span>
+                    <ArrowUpRight size={15} />
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
         </section>
