@@ -24,9 +24,16 @@ export const materials = [
     },
     bestFor: ['Low to mild prescriptions (±0.25 D to ±2.50 D)', 'Wearers sensitive to peripheral colour fringing', 'Full-rim frames and tinted sun lenses'],
     watchOuts: ['Becomes thicker in higher prescriptions', 'Not recommended where high impact resistance or drill-mount rims are required'],
+    dimensions: {
+      blankDia: '65 / 70 / 75 mm',
+      centerMin: '1.8 mm',
+      edgeMinus4: '5.8 mm',
+      edgePlus4: '4.9 mm',
+      slimNote: 'Baseline 1.498 reference'
+    },
     images: [
-      { id: 'photo-1447968954315-3f0c44f7313c', alt: 'Classic black-framed CR-39 style reading glasses resting on an open book', caption: 'Everyday single-vision clarity with minimal peripheral colour dispersion.' },
-      { id: 'photo-1574258495973-f010dfbb5371', alt: 'Clear optical eyeglasses frame in studio light', caption: 'Full-rim frame pairing ideal for standard 1.498 CR-39 substrates.' }
+      { id: '/images/mat-cr39-1.jpg', alt: 'Classic round tortoiseshell optical eyeglasses with CR-39 resin lenses on natural linen', caption: 'Everyday single-vision clarity with minimal peripheral colour dispersion.' },
+      { id: '/images/mat-cr39-2.jpg', alt: 'Full-rim round black optical frames resting above an open reading book', caption: 'Full-rim frame pairing ideal for standard 1.498 CR-39 substrates.' }
     ],
     video: null
   },
@@ -52,9 +59,16 @@ export const materials = [
     },
     bestFor: ['Rimless drill-mount and semi-rimless frames', 'Active wearers, safety, and children’s eyewear', 'Mild to moderate prescriptions prioritising crisp optics and low weight'],
     watchOuts: ['Noticeably thicker than 1.60/1.67 in strong prescriptions above ±4.00 D'],
+    dimensions: {
+      blankDia: '65 / 70 / 75 mm',
+      centerMin: '1.3 mm',
+      edgeMinus4: '5.2 mm',
+      edgePlus4: '4.4 mm',
+      slimNote: '~10% thinner profile vs 1.498'
+    },
     images: [
-      { id: 'photo-1517841905240-472988babdf9', alt: 'Person wearing lightweight clear optical glasses', caption: 'Featherweight 1.11 g/cm³ density reduces pressure for all-day wear.' },
-      { id: 'photo-1444427169197-de497742b62d', alt: 'Lightweight eyeglasses resting on studio paper', caption: 'Balanced clarity and tensile strength suited to semi-rimless and rimless mounts.' }
+      { id: '/images/mat-trivex-1.jpg', alt: 'Featherweight titanium rimless drill-mounted Trivex eyewear floating over a clean white plinth', caption: 'Featherweight 1.11 g/cm³ density reduces pressure for all-day rimless wear.' },
+      { id: '/images/mat-trivex-2.jpg', alt: 'Rimless titanium glasses beside a stainless optical caliper on brushed anodized aluminium', caption: 'Balanced Abbe 43–45 clarity and high drill-hole tensile strength.' }
     ],
     video: null
   },
@@ -80,9 +94,16 @@ export const materials = [
     },
     bestFor: ['Everyday full-rim single vision or reading glasses', 'Low-to-moderate prescriptions seeking modest thinning over CR-39'],
     watchOuts: ['Properties differ significantly across suppliers — check exact Abbe, UV cut-off, and tensile strength on the datasheet'],
+    dimensions: {
+      blankDia: '65 / 70 / 72 mm',
+      centerMin: '1.5 mm',
+      edgeMinus4: '5.0 mm',
+      edgePlus4: '4.3 mm',
+      slimNote: '~14% thinner profile vs 1.498'
+    },
     images: [
-      { id: 'photo-1534078477103-9f6a18b3a5e2', alt: 'Assorted modern prescription eyewear frames on display', caption: 'Mid-index options fit standard full-rim everyday optical collections.' },
-      { id: 'photo-1470526446583-d0fe2363d8cb', alt: 'Precision eyewear inspection setting', caption: 'Verify formulation-specific optical and UV specifications per supplier grade.' }
+      { id: '/images/mat-156-1.jpg', alt: 'Dark acetate rectangular mid-index prescription glasses beside an aluminum case on stone', caption: 'Mid-index options fit everyday full-rim optical collections cleanly.' },
+      { id: '/images/mat-156-2.jpg', alt: 'Translucent amber full-rim acetate optical glasses on crisp white studio ground', caption: 'Verify formulation-specific optical and UV properties per supplier datasheet.' }
     ],
     video: null
   },
@@ -108,9 +129,16 @@ export const materials = [
     },
     bestFor: ['Children’s, sports, and protective eyewear', 'Moderate prescriptions needing thinner, lightweight lenses', 'Semi-rimless frames (with proper edge finishing)'],
     watchOuts: ['Requires hard coat for scratch resistance', 'Lower Abbe number (30–31) can create peripheral dispersion in high powers'],
+    dimensions: {
+      blankDia: '65 / 70 / 75 mm',
+      centerMin: '1.3 mm',
+      edgeMinus4: '4.7 mm',
+      edgePlus4: '4.1 mm',
+      slimNote: '~19% thinner profile vs 1.498'
+    },
     images: [
-      { id: 'photo-1591076482161-42ce6da69f67', alt: 'Lightweight impact-resistant polycarbonate eyewear', caption: 'Sleek, impact-ready lens profile combining 1.586 index with low density.' },
-      { id: 'photo-1696346304047-18a3202f7b74', alt: 'Precision optical lens finishing environment', caption: 'Requires compatible primer and hard-coat stack for durable everyday abrasion protection.' }
+      { id: '/images/mat-poly-1.jpg', alt: 'Clear high-impact polycarbonate wrap optical eyewear on dark slate stone', caption: 'Sleek impact-ready lens profile combining 1.586 index with low density.' },
+      { id: '/images/mat-poly-2.jpg', alt: 'Interchangeable tinted and clear shatter-resistant polycarbonate shield lenses', caption: 'High shatter resistance requiring primer and hard coat for surface durability.' }
     ],
     video: null
   },
@@ -136,9 +164,16 @@ export const materials = [
     },
     bestFor: ['Moderate to moderately high prescriptions (±3.00 D to ±6.00 D)', 'Rimless and semi-rimless designer frames', 'Wearers upgrading from polycarbonate for sharper peripheral optics'],
     watchOuts: ['Higher surface reflection than CR-39 if left uncoated — always pair with a quality AR coating'],
+    dimensions: {
+      blankDia: '65 / 70 / 75 mm',
+      centerMin: '1.3 mm',
+      edgeMinus4: '4.5 mm',
+      edgePlus4: '3.9 mm',
+      slimNote: '~22% thinner profile vs 1.498'
+    },
     images: [
-      { id: 'photo-1653355382541-999fa44231fa', alt: 'Close-up of optical eyewear and crisp eye focus', caption: 'Balanced 1.60 thinning with high-40s Abbe optical clarity.' },
-      { id: 'photo-1483412468200-72182dbbc544', alt: 'Precision lens geometry in studio lighting', caption: 'Strong tensile integrity suited to sleek rimless and minimal frames.' }
+      { id: '/images/mat-mr8-1.jpg', alt: 'Minimalist matte steel semi-rimless nylor eyeglasses with green-blue MR-8 AR reflection', caption: 'Balanced 1.60 thinning paired with clean ≈41 Abbe clarity.' },
+      { id: '/images/mat-mr8-2.jpg', alt: 'Rectangular metal optical frame casting crisp optical shadow refraction on warm surface', caption: 'Strong thiourethane tensile strength suited to sleek semi-rimless mounts.' }
     ],
     video: null
   },
@@ -164,9 +199,16 @@ export const materials = [
     },
     bestFor: ['High prescriptions (±4.00 D to ±8.00 D)', 'Reducing "coke-bottle" edge rings or magnification appearance', 'Sleek metal and acetate frames'],
     watchOuts: ['Uncoated 1.67 lenses show noticeable reflections — AR coating is essential', 'Lower Abbe requires accurate fitting'],
+    dimensions: {
+      blankDia: '65 / 70 / 75 mm',
+      centerMin: '1.2 mm',
+      edgeMinus4: '4.0 mm',
+      edgePlus4: '3.6 mm',
+      slimNote: '~31% thinner profile vs 1.498'
+    },
     images: [
-      { id: 'photo-1743842768257-e897326cd11e', alt: 'High-index optical lens precision curvature', caption: 'High 1.67 refractive bending reduces lens edge bulk in strong prescriptions.' },
-      { id: 'photo-1574258495973-f010dfbb5371', alt: 'Slim modern eyewear profile', caption: 'Pairs with anti-reflective multilayers to control higher-index surface reflectance.' }
+      { id: '/images/mat-167-1.jpg', alt: 'Macro angle of ultra-thin 1.67 high-index lens bevels mounted in brushed metal rimless frames', caption: 'High 1.67 refractive bending reduces lens edge bulk in strong prescriptions.' },
+      { id: '/images/mat-167-2.jpg', alt: 'Slim metallic double-bridge optical eyewear resting flat over technical paperwork', caption: 'Pairs with anti-reflective multilayers to control higher-index reflectance.' }
     ],
     video: null
   },
@@ -192,9 +234,16 @@ export const materials = [
     },
     bestFor: ['Very strong prescriptions (above ±6.00 D)', 'Minimising thick edges in compact full-rim frames'],
     watchOuts: ['Not lighter than 1.60 on mild prescriptions', 'Generally unsuitable for drill-mount rimless frames; AR coating is mandatory for clarity'],
+    dimensions: {
+      blankDia: '65 / 70 / 75 mm',
+      centerMin: '1.1 mm',
+      edgeMinus4: '3.6 mm',
+      edgePlus4: '3.3 mm',
+      slimNote: '~38% thinner profile vs 1.498'
+    },
     images: [
-      { id: 'photo-1791334949879-3c7ff56edbe1', alt: 'Multi-layer anti-reflective optical lens reflections', caption: 'Anti-reflective coatings are essential on 1.74 substrates to maximise light transmission.' },
-      { id: 'photo-1470526446583-d0fe2363d8cb', alt: 'Precision optical inspection', caption: 'Best paired with compact full-rim frames and accurate optical centration.' }
+      { id: '/images/mat-174-1.jpg', alt: 'Compact wire-frame eyeglasses alongside an ultra-thin bare 1.74 lens disc showing AR sheen on dark slate', caption: '1.74 refractive bending delivers maximum slimming for compact full-rim frames.' },
+      { id: '/images/mat-174-2.jpg', alt: 'Split visual comparison showing untreated reflective glass beside clear multi-layer AR coated optics', caption: 'Anti-reflective coatings are essential on 1.74 substrates to maximise light transmission.' }
     ],
     video: null
   },
@@ -220,9 +269,16 @@ export const materials = [
     },
     bestFor: ['Wearers prioritising maximum natural scratch resistance and Abbe clarity', 'High-heat or dusty environments where polymer surfaces wear rapidly'],
     watchOuts: ['Significantly heavier on the face', 'Lower impact safety than organic resins — avoid for active wear or children'],
+    dimensions: {
+      blankDia: '60 / 65 / 70 mm',
+      centerMin: '2.0 mm',
+      edgeMinus4: '5.7 mm',
+      edgePlus4: '4.8 mm',
+      slimNote: '1.523 optical crown glass'
+    },
     images: [
-      { id: 'photo-1447968954315-3f0c44f7313c', alt: 'Classic eyeglasses resting on book pages', caption: 'Classic optical clarity with an Abbe number around 59.' },
-      { id: 'photo-1696346304047-18a3202f7b74', alt: 'Optical laboratory surfacing and inspection', caption: 'Superior natural surface hardness balanced against higher 2.54 g/cm³ mass.' }
+      { id: '/images/mat-glass-1.jpg', alt: 'Heritage round tortoiseshell frames beside polished clear mineral crown glass lens blanks on travertine stone', caption: 'Classic optical clarity with ≈59 Abbe number and high natural hardness.' },
+      { id: '/images/mat-glass-2.jpg', alt: 'Precision optical crown glass prism splitting light rays cleanly across dark studio backdrop', caption: 'Exceptional refractive purity balanced against higher ≈2.54 g/cm³ glass mass.' }
     ],
     video: null
   },
@@ -248,9 +304,16 @@ export const materials = [
     },
     bestFor: ['Optical loupes, magnifiers, and specialty plano shields', 'Frame display demo lenses (non-prescription)'],
     watchOuts: ['Not a standard substitute for custom prescription ophthalmic eyewear', 'Sensitive to alcohol/acetone cleaners unless hard-coated'],
+    dimensions: {
+      blankDia: '50 / 65 / 75 mm',
+      centerMin: '2.0 mm',
+      edgeMinus4: '6.0 mm',
+      edgePlus4: '5.1 mm',
+      slimNote: 'Specialty non-Rx benchmark'
+    },
     images: [
-      { id: 'photo-1444427169197-de497742b62d', alt: 'Clear acrylic style optical frame over white paper', caption: 'High visible transmission suited to magnifiers, shields, and display optics.' },
-      { id: 'photo-1534078477103-9f6a18b3a5e2', alt: 'Display eyewear collection', caption: 'Commonly used for optical demos and specialty non-Rx optics.' }
+      { id: '/images/mat-pmma-1.jpg', alt: 'Crystal-clear cast PMMA acrylic magnifier lens alongside transparent sample blocks in cyan light', caption: 'High visible transmission suited to magnifiers, shields, and display optics.' },
+      { id: '/images/mat-pmma-2.jpg', alt: 'Precision compact optical triplet inspection loupe resting on matte studio bench', caption: 'Commonly used for optical demos, magnifiers, and specialty non-Rx optics.' }
     ],
     video: null
   }

@@ -651,9 +651,45 @@
 
 .modal-gallery-strip {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin-top: 12px;
+}
+
+.lens-dim-stage {
+  padding: 18px;
+  color: #ffffff;
+}
+
+.dim-slim-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7cc6ff;
+  background: rgba(124, 198, 255, 0.14);
+  border: 1px solid rgba(124, 198, 255, 0.34);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.lens-dim-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lens-dim-thumb {
+  width: 100%;
+  height: 96px;
+  background: #0d2136;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+}
+
+.lens-dim-svg-compact {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .modal-thumb {
@@ -1256,6 +1292,11 @@
     gap: 10px 14px;
   }
 
+  .hero-pillars-strip > span.hero-pillar-highlight {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
   .hero-controls {
     width: 100%;
     justify-content: space-between;
@@ -1303,6 +1344,10 @@
 
   .tech-illustration {
     height: 96px;
+  }
+
+  .tech-card-media {
+    height: 136px;
   }
 
   .search-box {
@@ -1422,11 +1467,11 @@
   }
 
   .mfg-page {
-    padding-top: 66px;
+    padding-top: 0;
   }
 
   .mfg-hero {
-    padding: 36px 0 48px;
+    padding: 96px 0 48px;
   }
 
   .mfg-hero-metrics {

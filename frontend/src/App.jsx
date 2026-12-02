@@ -29,7 +29,10 @@ import {
 import { materials, designs, glossary, manufacturingSteps } from './data.js';
 import ManufacturingPage from './ManufacturingPage.jsx';
 
-const image = (id, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=82`;
+const image = (id, w = 1200) =>
+  id.startsWith('/') || id.startsWith('http')
+    ? id
+    : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=82`;
 
 const heroSlides = [
   {
@@ -242,16 +245,16 @@ function Nav({ currentPage = 'home', onNavigate }) {
     ['Materials', '#materials'],
     ['Lens design', '#designs'],
     ['Coatings', '#coatings'],
-    ['Manufacturing', '/manufacturing'],
+    ['Manufacturing', '#manufacturing'],
     ['Quality', '#quality'],
     ['Partners', '#retail-partners'],
     ['Knowledge', '#knowledge']
   ];
 
   useEffect(() => {
-    const sectionIds = ['about', 'technology', 'materials', 'designs', 'coatings', 'quality', 'retail-partners', 'knowledge'];
+    const sectionIds = ['about', 'technology', 'materials', 'designs', 'coatings', 'manufacturing', 'quality', 'retail-partners', 'knowledge'];
     const onScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 24);
       if (currentPage === 'manufacturing') {
         setActiveId('manufacturing');
         return;
@@ -289,7 +292,7 @@ function Nav({ currentPage = 'home', onNavigate }) {
   };
 
   return (
-    <header className={`nav-wrap ${scrolled ? 'is-scrolled' : ''}`}>
+    <header className={`nav-wrap ${scrolled ? 'is-scrolled' : ''}${open ? ' is-menu-open' : ''}`}>
       <nav className="nav shell" aria-label="Primary navigation">
         <div className="nav-brand-group">
           <Logo
@@ -304,15 +307,16 @@ function Nav({ currentPage = 'home', onNavigate }) {
         </div>
         <div id="primary-navigation" className={`nav-links ${open ? 'is-open' : ''}`}>
           {links.map(([label, url]) => {
-            const isMfg = url === '/manufacturing';
-            const id = isMfg ? 'manufacturing' : url.slice(1);
-            const isActive = isMfg ? currentPage === 'manufacturing' : currentPage === 'home' && activeId === id;
+            const id = url.slice(1);
+            const isActive =
+              (currentPage === 'manufacturing' && id === 'manufacturing') ||
+              (currentPage === 'home' && activeId === id);
             return (
               <a
                 key={label}
                 href={url}
                 className={isActive ? 'is-active' : undefined}
-                aria-current={isActive ? 'page' : undefined}
+                aria-current={isActive ? 'location' : undefined}
                 onClick={event => handleLinkClick(event, url)}
               >
                 {label}
@@ -646,6 +650,103 @@ function LensSimulation({ material }) {
   );
 }
 
+function LensDimensionDiagram({ material, compact = false }) {
+  const uid = useId().replace(/:/g, '');
+  const dims = material.dimensions || {
+    blankDia: '65 / 70 / 75 mm',
+    centerMin: '1.5 mm',
+    edgeMinus4: '4.7 mm',
+    edgePlus4: '4.1 mm',
+    slimNote: 'Standard comparison'
+  };
+
+  const ratio = Math.min(1.06, Math.max(0.58, (1.498 - 1) / Math.max(0.45, material.numericIndex - 1)));
+  const edgeHalf = +(22 * ratio).toFixed(1);
+  const baseHalf = 22;
+
+  return (
+    <div className={compact ? 'lens-dim-thumb' : 'lens-dim-stage'}>
+      {!compact && (
+        <div className="lens-sim-head">
+          <span>{material.name.toUpperCase()} · LENS DIMENSIONS (Ø 70 MM REF.)</span>
+          <span className="dim-slim-badge">{dims.slimNote}</span>
+        </div>
+      )}
+      <svg
+        className={compact ? 'lens-dim-svg-compact' : 'lens-dim-svg'}
+        viewBox="0 0 360 198"
+        role="img"
+        aria-label={`${material.name} lens diameter, center thickness ${dims.centerMin}, and edge thickness ${dims.edgeMinus4} dimension diagram`}
+      >
+        <defs>
+          <linearGradient id={`${uid}-body`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="rgba(167,214,230,0.58)" />
+            <stop offset="50%" stopColor="rgba(232,247,252,0.82)" />
+            <stop offset="100%" stopColor="rgba(104,166,204,0.55)" />
+          </linearGradient>
+        </defs>
+
+        {/* Left: Circular Blank Diameter Callout */}
+        <line x1="28" y1="24" x2="148" y2="24" stroke="#6bb5ff" strokeWidth="1.2" />
+        <line x1="28" y1="18" x2="28" y2="30" stroke="#6bb5ff" strokeWidth="1.2" />
+        <line x1="148" y1="18" x2="148" y2="30" stroke="#6bb5ff" strokeWidth="1.2" />
+        <text x="88" y="16" textAnchor="middle" fill="#a8d5ff" fontSize="9.5" fontWeight="700">
+          Ø {dims.blankDia}
+        </text>
+
+        <circle cx="88" cy="108" r="58" fill="rgba(124, 198, 255, 0.08)" stroke="#7cc6ff" strokeWidth="1.4" />
+        <circle cx="88" cy="108" r="46" fill="none" stroke="rgba(255,255,255,0.2)" strokeDasharray="3 3" />
+        <line x1="88" y1="98" x2="88" y2="118" stroke="#7cc6ff" strokeWidth="1.1" />
+        <line x1="78" y1="108" x2="98" y2="108" stroke="#7cc6ff" strokeWidth="1.1" />
+        <text x="88" y="182" textAnchor="middle" fill="#9fb9cc" fontSize="9" fontWeight="600">
+          UNCUT BLANK PROFILE
+        </text>
+
+        {/* Right: Side Cross-Section Caliper & 1.498 Baseline Comparison */}
+        <path
+          d={`M ${244 - 7} 44 Q ${244 - baseHalf * 0.45} 108 ${244 - baseHalf} 170 L ${244 + baseHalf} 170 Q ${244 + baseHalf * 0.45} 108 ${244 + 7} 44 Z`}
+          fill="none"
+          stroke="rgba(255,255,255,0.34)"
+          strokeWidth="1.2"
+          strokeDasharray="4 3"
+        />
+        <path
+          d={`M ${244 - 5.5} 44 Q ${244 - edgeHalf * 0.4} 108 ${244 - edgeHalf} 170 L ${244 + edgeHalf} 170 Q ${244 + edgeHalf * 0.4} 108 ${244 + 5.5} 44 Z`}
+          fill={`url(#${uid}-body)`}
+          stroke="#9ed8f2"
+          strokeWidth="1.6"
+        />
+
+        {/* Centre CT Callout */}
+        <line x1="238.5" y1="30" x2="249.5" y2="30" stroke="#ffd97d" strokeWidth="1.4" />
+        <line x1="238.5" y1="25" x2="238.5" y2="35" stroke="#ffd97d" strokeWidth="1.2" />
+        <line x1="249.5" y1="25" x2="249.5" y2="35" stroke="#ffd97d" strokeWidth="1.2" />
+        <text x="244" y="18" textAnchor="middle" fill="#ffd97d" fontSize="9.5" fontWeight="700">
+          CT {dims.centerMin}
+        </text>
+
+        {/* Edge Thickness Callout */}
+        <line x1={244 - edgeHalf} y1="181" x2={244 + edgeHalf} y2="181" stroke="#6ee7b7" strokeWidth="1.5" />
+        <line x1={244 - edgeHalf} y1="175" x2={244 - edgeHalf} y2="187" stroke="#6ee7b7" strokeWidth="1.2" />
+        <line x1={244 + edgeHalf} y1="175" x2={244 + edgeHalf} y2="187" stroke="#6ee7b7" strokeWidth="1.2" />
+        <text x="244" y="195" textAnchor="middle" fill="#6ee7b7" fontSize="9.5" fontWeight="700">
+          EDGE {dims.edgeMinus4} (−4 D)
+        </text>
+
+        <text x="276" y="84" fill="#d8eaf8" fontSize="8.8" fontWeight="700">INDEX {material.index}</text>
+        <text x="276" y="100" fill="#89aec9" fontSize="8.5">Dashed: 1.498 ref</text>
+      </svg>
+      {!compact && (
+        <div className="lens-sim-metrics">
+          <div><span>Blank diameter</span><b>{dims.blankDia}</b></div>
+          <div><span>Min centre (CT)</span><b>{dims.centerMin}</b></div>
+          <div><span>Edge (−4 / +4 D)</span><b>{dims.edgeMinus4} / {dims.edgePlus4}</b></div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function MaterialDetailModal({ material, onClose, isCompared, onToggleCompare, onPrev, onNext }) {
   const [stageMode, setStageMode] = useState('sim');
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
@@ -736,10 +837,20 @@ function MaterialDetailModal({ material, onClose, isCompared, onToggleCompare, o
               >
                 <ImageIcon size={14} /> Photos
               </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={stageMode === 'dim'}
+                className={stageMode === 'dim' ? 'is-active' : ''}
+                onClick={() => setStageMode('dim')}
+              >
+                <ScanLine size={14} /> Dimensions
+              </button>
             </div>
 
             <div className="modal-media-stage">
               {stageMode === 'sim' && <LensSimulation material={material} />}
+              {stageMode === 'dim' && <LensDimensionDiagram material={material} />}
               {stageMode === 'video' && material.video?.src && (
                 <div className="modal-video-wrap">
                   {!videoFailed ? (
@@ -767,7 +878,7 @@ function MaterialDetailModal({ material, onClose, isCompared, onToggleCompare, o
               )}
               {stageMode === 'photo' && activePhoto && (
                 <div className="modal-photo-stage">
-                  <SafeImage src={image(activePhoto.id, 1000)} alt={activePhoto.alt} eager />
+                  <SafeImage key={activePhoto.id} src={image(activePhoto.id, 1000)} alt={activePhoto.alt} eager />
                   <div className="modal-media-caption">
                     <b>{material.name} reference view</b>
                     <span>{activePhoto.caption}</span>
@@ -777,7 +888,7 @@ function MaterialDetailModal({ material, onClose, isCompared, onToggleCompare, o
             </div>
 
             {material.images?.length > 0 && (
-              <div className="modal-gallery-strip" aria-label={`${material.name} images`}>
+              <div className="modal-gallery-strip" aria-label={`${material.name} images and dimensions`}>
                 {material.images.map((imgItem, idx) => (
                   <button
                     type="button"
@@ -792,6 +903,14 @@ function MaterialDetailModal({ material, onClose, isCompared, onToggleCompare, o
                     <span>{imgItem.caption}</span>
                   </button>
                 ))}
+                <button
+                  type="button"
+                  className={`modal-thumb ${stageMode === 'dim' ? 'is-active' : ''}`}
+                  onClick={() => setStageMode('dim')}
+                >
+                  <LensDimensionDiagram material={material} compact />
+                  <span>{material.name} dimensions: {material.dimensions?.blankDia} · Edge {material.dimensions?.edgeMinus4}</span>
+                </button>
               </div>
             )}
           </div>
@@ -919,8 +1038,8 @@ function MaterialExplorer() {
             </div>
             <p className="mat-copy">{m.copy}</p>
             <ul className="mat-bullets">
-              <li>Abbe {m.abbe}</li>
-              <li>Density {m.density}</li>
+              <li>Abbe {m.abbe} · Density {m.density}</li>
+              <li>Blank {m.dimensions?.blankDia} · Edge ~{m.dimensions?.edgeMinus4} (−4 D)</li>
               <li>{m.family}</li>
             </ul>
             <div className="mat-action-hint">
@@ -1028,24 +1147,26 @@ function LensDiagram() {
 }
 
 function CoatingCardIcon({ index }) {
+  const uid = useId().replace(/:/g, '');
+
   if (index === 0) {
     return (
       <svg className="coat-card-svg" viewBox="0 0 80 56" aria-hidden="true">
         <ellipse cx="32" cy="28" rx="18" ry="22" fill="#e6f2fa" stroke="#5d94c4" strokeWidth="1.5" />
-        <line x1="8" y1="22" x2="26" y2="26" stroke="#1b69c7" strokeWidth="1.6" />
+        <line className="coat-stroke-accent" x1="8" y1="22" x2="26" y2="26" stroke="#1b69c7" strokeWidth="1.6" />
         <line x1="8" y1="32" x2="26" y2="30" stroke="#33b957" strokeWidth="1.6" />
         <line x1="48" y1="22" x2="72" y2="16" stroke="#ef2929" strokeWidth="1.5" />
         <line x1="48" y1="28" x2="72" y2="28" stroke="#f5c600" strokeWidth="1.5" />
-        <line x1="48" y1="34" x2="72" y2="40" stroke="#1b69c7" strokeWidth="1.5" />
+        <line className="coat-stroke-accent" x1="48" y1="34" x2="72" y2="40" stroke="#1b69c7" strokeWidth="1.5" />
       </svg>
     );
   }
   if (index === 1) {
     return (
       <svg className="coat-card-svg" viewBox="0 0 80 56" aria-hidden="true">
-        <line x1="20" y1="44" x2="54" y2="12" stroke="#1f3448" strokeWidth="2.2" strokeLinecap="round" />
-        <line x1="34" y1="44" x2="62" y2="18" stroke="#47637c" strokeWidth="1.8" strokeLinecap="round" />
-        <line x1="16" y1="32" x2="40" y2="10" stroke="#7d95aa" strokeWidth="1.6" strokeLinecap="round" />
+        <line className="coat-stroke-primary" x1="20" y1="44" x2="54" y2="12" stroke="#1f3448" strokeWidth="2.4" strokeLinecap="round" />
+        <line className="coat-stroke-secondary" x1="34" y1="44" x2="62" y2="18" stroke="#47637c" strokeWidth="2" strokeLinecap="round" />
+        <line className="coat-stroke-muted" x1="16" y1="32" x2="40" y2="10" stroke="#7d95aa" strokeWidth="1.7" strokeLinecap="round" />
       </svg>
     );
   }
@@ -1061,9 +1182,27 @@ function CoatingCardIcon({ index }) {
   if (index === 4) {
     return (
       <svg className="coat-card-svg" viewBox="0 0 80 56" aria-hidden="true">
-        <circle cx="40" cy="28" r="10" fill="#fff0d1" stroke="#e58e26" strokeWidth="1.8" />
-        {[0, 45, 90, 135, 180, 225, 270, 315].map(deg => (
-          <line key={deg} x1="40" y1="11" x2="40" y2="5" stroke="#e58e26" strokeWidth="1.8" strokeLinecap="round" transform={`rotate(${deg} 40 28)`} />
+        <defs>
+          <radialGradient id={`${uid}-sun-core`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#fef08a" />
+            <stop offset="65%" stopColor="#fbbf24" />
+            <stop offset="100%" stopColor="#f59e0b" />
+          </radialGradient>
+        </defs>
+        <circle cx="40" cy="28" r="15" fill="rgba(251, 191, 36, 0.2)" />
+        <circle cx="40" cy="28" r="9.5" fill={`url(#${uid}-sun-core)`} stroke="#d97706" strokeWidth="1.4" />
+        {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg, idx) => (
+          <line
+            key={deg}
+            x1="40"
+            y1="14.5"
+            x2="40"
+            y2={idx % 2 === 0 ? 5.5 : 8.5}
+            stroke="#f59e0b"
+            strokeWidth={idx % 2 === 0 ? 2 : 1.5}
+            strokeLinecap="round"
+            transform={`rotate(${deg} 40 28)`}
+          />
         ))}
       </svg>
     );
@@ -1081,7 +1220,7 @@ function CoatingCardIcon({ index }) {
     <svg className="coat-card-svg" viewBox="0 0 80 56" aria-hidden="true">
       <circle cx="24" cy="28" r="13" fill="#eef4f9" stroke="#7c93a6" strokeWidth="1.4" />
       <circle cx="40" cy="28" r="13" fill="#9fb2c2" stroke="#536b80" strokeWidth="1.4" />
-      <circle cx="56" cy="28" r="13" fill="#2c3e50" stroke="#182736" strokeWidth="1.4" />
+      <circle className="coat-photo-dark" cx="56" cy="28" r="13" fill="#2c3e50" stroke="#182736" strokeWidth="1.4" />
     </svg>
   );
 }
@@ -1403,7 +1542,8 @@ function App() {
       action: 'Explore materials',
       href: '#materials',
       icon: <Layers3 size={20} />,
-      illustration: <div className="tech-illustration material-illustration"><div className="lens-disc" /><div className="lens-disc back" /></div>
+      img: '/images/mfg-step-02.jpg',
+      alt: 'Clear optical lens blanks in ascending edge thickness representing base lens materials'
     },
     {
       step: '02 / VISION',
@@ -1412,17 +1552,18 @@ function App() {
       action: 'Explore lens design',
       href: '#designs',
       icon: <Eye size={20} />,
-      illustration: <div className="tech-illustration vision-illustration"><div className="vision-rings" /><div className="vision-dot" /></div>
+      img: '/images/mfg-step-01.jpg',
+      alt: 'Optical wireframe surface mapping monitor and prescription frame-tracing workstation'
     },
     {
       step: '03 / PRECISION',
       title: 'Lab surfacing & finishing',
       desc: 'Prescription surfacing, polishing, and edging translate blank geometry to the wearer’s frame.',
-      action: 'Open step-by-step guide',
-      href: '/manufacturing',
-      isManufacturing: true,
+      action: 'See lab workflow',
+      href: '#manufacturing',
       icon: <ScanLine size={20} />,
-      illustration: <div className="tech-illustration surface-illustration"><div className="surface-wave" /><div className="surface-wave two" /></div>
+      img: '/images/mfg-step-04.jpg',
+      alt: 'CNC diamond-point surfacing spindle shaping precision optical back-surface curves'
     },
     {
       step: '04 / PROTECTION',
@@ -1431,7 +1572,8 @@ function App() {
       action: 'Explore coatings',
       href: '#coatings',
       icon: <ShieldCheck size={20} />,
-      illustration: <div className="tech-illustration coat-illustration"><div className="coat-ring" /><div className="coat-rays" /></div>
+      img: '/images/mat-174-2.jpg',
+      alt: 'Split lens reflection test comparing uncoated glass surface glare against multi-layer AR coating'
     }
   ];
 
@@ -1442,7 +1584,7 @@ function App() {
       desc: 'Spectral filtering overview for connected digital environments.',
       img: '/images/range-blue.jpg',
       alt: 'Woman smiling softly in warm natural light wearing clear prescription eyeglasses',
-      href: '#coatings'
+      href: '#designs'
     },
     {
       title: 'DIGITAL / OFFICE',
@@ -1466,7 +1608,7 @@ function App() {
       desc: 'Adaptive transmission in changing UV and daylight conditions.',
       img: '/images/range-photochromic.jpg',
       alt: 'Woman smiling outdoors in sunlight wearing dark photochromic sunglasses',
-      href: '#specialty-concepts'
+      href: '#designs'
     },
     {
       title: 'SINGLE VISION',
@@ -1474,7 +1616,7 @@ function App() {
       desc: 'Focused prescription clarity for one primary viewing distance.',
       img: '/images/range-single-vision.jpg',
       alt: 'Boy wearing classic round dark single-vision prescription eyeglasses',
-      href: '#materials'
+      href: '#designs'
     }
   ];
 
@@ -1562,6 +1704,7 @@ function App() {
                 <span><Feather size={18} /><span><b>GREATER</b><small>COMFORT</small></span></span>
                 <span><ShieldCheck size={18} /><span><b>RELIABLE</b><small>PERFORMANCE</small></span></span>
                 <span><Users size={18} /><span><b>BUILT FOR</b><small>EVERYDAY WEAR</small></span></span>
+                <span className="hero-pillar-highlight"><Gem size={18} /><span><b>LOW COST,</b><small>HIGH QUALITY</small></span></span>
               </div>
               <div className="hero-controls">
                 <button type="button" onClick={() => changeHeroSlide(-1)} aria-label="Previous hero image">‹</button>
@@ -1664,20 +1807,14 @@ function App() {
                   key={layer.step}
                   href={layer.href}
                   className="tech-card"
-                  onClick={
-                    layer.isManufacturing
-                      ? event => {
-                          event.preventDefault();
-                          navigate('manufacturing', 0);
-                        }
-                      : undefined
-                  }
                 >
                   <div className="tech-card-top">
                     <span>{layer.step}</span>
                     {layer.icon}
                   </div>
-                  {layer.illustration}
+                  <div className="tech-card-media">
+                    <SafeImage src={layer.img} alt={layer.alt} />
+                  </div>
                   <h3>{layer.title}</h3>
                   <p>{layer.desc}</p>
                   <span className="tech-card-btn">
@@ -1924,7 +2061,7 @@ function App() {
                   navigate('manufacturing', 0);
                 }}
               >
-                Open Dedicated Process Page <ArrowRight size={16} />
+                View detailed information <ArrowRight size={16} />
               </a>
             </div>
             <div className="process-track">
