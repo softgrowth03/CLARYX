@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Search, Plus, Minus, Eye, Layers3, ScanLine, ShieldCheck, Aperture, Download, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, X, Search, Plus, Minus, Eye, Layers3, ScanLine, ShieldCheck, Aperture, Download, Check } from 'lucide-react';
 import { materials, designs, coatings, glossary } from './data.js';
 
 const image = (id, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=82`;
 
 const heroSlides = [
-  {
-    src: image('photo-1518384491952-3f4731b5f9cd', 1800),
+  { 
+    src: image('photo-1447968954315-3f0c44f7313c', 1800),
     eyebrow: 'OPTICAL TECHNOLOGY, CONSIDERED',
     kicker: 'See beyond the surface.',
     title: 'Clarity is',
@@ -54,7 +54,7 @@ const heroSlides = [
     copy: 'Optical power, progressive markings, surface condition, coating adhesion, and batch traceability form the core of optical quality verification.'
   },
   {
-    src: image('photo-1551487736-29b94a8f2e30', 1800),
+    src: image('photo-1534078477103-9f6a18b3a5e2', 1800),
     eyebrow: '07 / RETAIL NETWORK',
     kicker: 'Closer to every wearer.',
     title: 'Better sight,',
@@ -105,6 +105,65 @@ function Logo() {
         <text className="brand-tagline" x="148" y="91" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="20" fontWeight="400" letterSpacing="1.25">see the world with us</text>
       </svg>
     </a>
+  );
+}
+
+function TypewriterTitle({ title, em, slideKey }) {
+  const total = title.length + em.length;
+  const isFirstMount = React.useRef(true);
+  const [count, setCount] = useState(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? total : 0
+  );
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCount(total);
+      return;
+    }
+    const startDelay = isFirstMount.current ? 1150 : 0;
+    isFirstMount.current = false;
+    setCount(0);
+    let interval;
+    const timer = window.setTimeout(() => {
+      interval = window.setInterval(() => {
+        setCount(prev => {
+          if (prev >= total) {
+            window.clearInterval(interval);
+            return prev;
+          }
+          return prev + 1;
+        });
+      }, 45);
+    }, startDelay);
+    return () => {
+      window.clearTimeout(timer);
+      if (interval) window.clearInterval(interval);
+    };
+  }, [slideKey, total]);
+
+  const typedTitle = title.slice(0, Math.min(count, title.length));
+  const typedEm = count > title.length ? em.slice(0, count - title.length) : '';
+  const onFirstLine = count <= title.length;
+
+  return (
+    <div className="hero-title-stage">
+      <div className="hero-title-ghost" aria-hidden="true">
+        {title}<br /><span>{em}</span>
+      </div>
+      <h1 aria-label={`${title} ${em}`}>
+        {typedTitle}
+        {onFirstLine && <span className="typewriter-cursor" aria-hidden="true" />}
+        {!onFirstLine && (
+          <>
+            <br />
+            <em>
+              {typedEm}
+              <span className="typewriter-cursor" aria-hidden="true" />
+            </em>
+          </>
+        )}
+      </h1>
+    </div>
   );
 }
 
@@ -545,32 +604,15 @@ function App() {
             ))}
           </div>
           <div className="hero-shade" />
-          <div className="hero-top">
-            <span className="eyebrow light" key={`eyebrow-${heroSlide}`}><i /> {activeSlide.eyebrow}</span>
-            <span className="hero-index">{String(heroSlide + 1).padStart(2, '0')} — 07<br />CLARYX</span>
-          </div>
           <div className="hero-content">
-            <div className="hero-slide-copy" key={heroSlide}>
-              <span className="hero-kicker">{activeSlide.kicker}</span>
-              <h1>{activeSlide.title}<br /><em>{activeSlide.em}</em></h1>
-              <p>{activeSlide.copy}</p>
+            <div className="hero-slide-copy">
+              <TypewriterTitle title={activeSlide.title} em={activeSlide.em} slideKey={heroSlide} />
             </div>
-            <ul className="hero-points" aria-label="CLARYX optical highlights">
-              <li><ScanLine size={13} /><span>Precision surfacing &amp; optical geometry</span></li>
-              <li><Layers3 size={13} /><span>Multi-layer surface protection</span></li>
-            </ul>
-            <ValueHighlights className="hero-values" />
             <div className="hero-ctas">
               <a className="button button-light" href="#materials">Explore lens materials <ArrowUpRight size={17} /></a>
               <a className="button button-ghost" href="#retail-partners">Partner information <ArrowRight size={16} /></a>
             </div>
           </div>
-          <div className="hero-bottom">
-            <span>OPTICS FOR EVERYDAY VISION</span>
-            <a href="#technology">SCROLL TO EXPLORE <ArrowDown size={15} /></a>
-            <span className="hero-count">{String(heroSlide + 1).padStart(2, '0')} / 07</span>
-          </div>
-          <div className="hero-seal"><Aperture size={23} /><span>MADE FOR<br />CLEARER VISION</span></div>
           <div className="hero-controls">
             <button type="button" onClick={() => changeHeroSlide(-1)} aria-label="Previous hero image">‹</button>
             <div className="hero-dots">
