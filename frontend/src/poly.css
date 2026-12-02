@@ -400,7 +400,7 @@
 .material-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 120;
+  z-index: 220;
   background: rgba(8, 20, 34, 0.72);
   backdrop-filter: blur(8px);
   display: grid;
@@ -1091,6 +1091,14 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .vision-stepper-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vision-home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .mfg-spotlight-media {
     min-height: 220px;
     aspect-ratio: 3 / 2;
@@ -1497,6 +1505,14 @@
 
   .mfg-upstream-box {
     padding: 22px 18px;
+  }
+
+  .vision-home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vision-spotlight-media-col {
+    padding: 12px;
   }
 
   .quality-check {

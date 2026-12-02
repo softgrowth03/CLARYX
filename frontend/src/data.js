@@ -648,3 +648,114 @@ export const manufacturingSteps = [
     ]
   }
 ];
+
+export const visionConditions = [
+  {
+    num: '01',
+    id: 'myopia',
+    title: 'Myopia (Nearsightedness)',
+    shortTitle: 'Myopia',
+    tag: 'Distant focus blur',
+    focalStatus: 'Light focuses IN FRONT of the retina',
+    rxSign: 'Concave (− D) diverging lens',
+    shortDesc: 'Close objects appear clear while distant signs, faces, and boards blur out.',
+    whyItOccurs:
+      'Myopia happens when the eyeball grows slightly longer front-to-back than ideal, or when the cornea and crystalline lens bend incoming light rays too steeply. As a result, parallel rays from distant objects converge to a focal point inside the vitreous cavity before reaching the retina.',
+    visualCause:
+      'Elongated axial eyeball length or excessive corneal refractive power converges distant rays early, projecting a wide blur circle onto the fovea instead of a crisp point.',
+    howLensHelps:
+      'A concave (minus-dioptre, thinner centre / thicker edge) ophthalmic lens gently diverges parallel incoming light before it enters the cornea, shifting the focal plane backward onto the retina.',
+    symptoms: [
+      'Blurry road signs, cinema screens, or classroom boards at distance',
+      'Squinting frequently to sharpen faraway details',
+      'Clear near reading vision without strain at close desk distance'
+    ],
+    opticalNotes: [
+      'Higher minus prescriptions benefit strongly from 1.60 MR-8, 1.67, or 1.74 high-index substrates to keep lens edges thin.',
+      'Aspheric geometry flattens the front surface and reduces the inward "minified eye" appearance behind thick minus frames.',
+      'Multi-layer anti-reflective (AR) coatings help prevent bright night headlight halos and stray surface glare.'
+    ],
+    recommendedOptions: ['Single vision (−)', 'Aspheric design', '1.60 / 1.67 / 1.74 High-index']
+  },
+  {
+    num: '02',
+    id: 'hypermetropia',
+    title: 'Hypermetropia / Hyperopia (Farsightedness)',
+    shortTitle: 'Hypermetropia',
+    tag: 'Near effort & strain',
+    focalStatus: 'Light aims BEHIND the retina',
+    rxSign: 'Convex (+ D) converging lens',
+    shortDesc: 'Near reading or screen work causes rapid fatigue and blur, especially over long sessions.',
+    whyItOccurs:
+      'Hypermetropia occurs when the eyeball is slightly shorter front-to-back or when the cornea has a flatter curvature than average. Incoming light rays do not bend enough by the time they reach the back wall of the eye, placing their natural focal point behind the retina.',
+    visualCause:
+      'Short axial eye geometry or weaker corneal focusing power causes rays to strike the retina while still converging toward a theoretical focal point behind the sclera.',
+    howLensHelps:
+      'A convex (plus-dioptre, fuller centre / thinner edge) lens begins converging incoming light before it reaches the cornea, pulling the focal point forward cleanly onto the retina without exhausting the eye’s ciliary muscles.',
+    symptoms: [
+      'Tired eyes, frontal headaches, or aching temples after reading or laptop work',
+      'Near text slipping in and out of sharp focus by evening',
+      'Constant unconscious focusing effort even at intermediate distances'
+    ],
+    opticalNotes: [
+      'Aspheric and atoric convex designs reduce outward peripheral magnification ("bug-eye" effect) on higher plus powers.',
+      'Lightweight mid- and high-index materials keep centre thickness sleek and trim bridge weight.',
+      'Balanced frame selection with accurate optical centration limits thick upper/inner nasal rims.'
+    ],
+    recommendedOptions: ['Single vision (+)', 'Aspheric profile', 'Trivex / 1.60 MR-8']
+  },
+  {
+    num: '03',
+    id: 'astigmatism',
+    title: 'Astigmatism (Meridian Asymmetry)',
+    shortTitle: 'Astigmatism',
+    tag: 'Dual-plane distortion',
+    focalStatus: 'Light splits into TWO focal planes',
+    rxSign: 'Toric / Atoric Cylinder (Cyl × Axis)',
+    shortDesc: 'Vertical and horizontal details stretch, ghost, or streak at both near and distance.',
+    whyItOccurs:
+      'Instead of curving uniformly like a sphere, the cornea (or internal lens) in an astigmatic eye is slightly steeper along one meridian and flatter along the perpendicular 90° meridian—similar to the side curve of a rugby ball. Because each direction bends light differently, no single focal point forms on the retina.',
+    visualCause:
+      'Unequal refractive power across perpendicular corneal meridians forces vertical rays and horizontal rays to converge at two separated depths rather than meeting at one point.',
+    howLensHelps:
+      'A toric or digital atoric lens pairs cylindrical corrective power with a custom optical axis orientation—compensating differently along each meridian so both light planes merge onto a single sharp retinal image.',
+    symptoms: [
+      'Halos, starburst streaks, or doubled outlines around traffic lights at night',
+      'Letters appearing vertically or horizontally smeared on high-contrast screens',
+      'Eye fatigue or tilting the head slightly to clarify fine lines'
+    ],
+    opticalNotes: [
+      'Digital freeform atoric surfacing tailors curvature across every oblique angle rather than just two axes.',
+      'Mid-to-high Abbe number substrates (CR-39, Trivex, 1.60 MR-8) minimize peripheral colour fringing in high-cylinder orders.',
+      'Exact axis registration during blocking and edging (within ±1–2°) is vital for distortion-free wear.'
+    ],
+    recommendedOptions: ['Atoric toric Rx', 'High-Abbe optics', 'Freeform AR coated']
+  },
+  {
+    num: '04',
+    id: 'presbyopia',
+    title: 'Presbyopia (Loss of Near Accommodation)',
+    shortTitle: 'Presbyopia',
+    tag: 'Age-related near focus shift',
+    focalStatus: 'Near rays focus BEHIND the retina',
+    rxSign: 'Progressive (+ Add) / Multifocal lens',
+    shortDesc: 'Reading small text requires holding phones or menus farther away, typically after age 40.',
+    whyItOccurs:
+      'Presbyopia is a natural biological shift rather than an eyeball shape irregularity. Starting in the early-to-mid 40s, proteins inside the internal crystalline lens gradually stiffen and lose elasticity, limiting how much the lens can bulge when focusing on diverging light rays from close objects.',
+    visualCause:
+      'Reduced flexibility of the ageing internal crystalline lens weakens close-range accommodation amplitude, leaving divergent rays from 35–40 cm objects focused behind the retinal plane.',
+    howLensHelps:
+      'Adding calibrated plus power (+ Add) in the lower viewing zone of a progressive, office/occupational, or bifocal lens provides the extra bending power the crystalline lens can no longer supply—yielding smooth focus from far to desk to near.',
+    symptoms: [
+      'Holding menus, watches, or phone screens at arm’s length to read small print',
+      'Needing noticeably brighter lamps to see fine craftwork or book text',
+      'Blurred transition when glancing from a computer monitor up toward the room'
+    ],
+    opticalNotes: [
+      'Freeform digital progressives eliminate visible bifocal lines and customize distance, intermediate corridor, and near width.',
+      'Occupational/office designs widen the mid-range monitor and desk zones for extended studio or office hours.',
+      'Precise monocular PD, fitting height, pantoscopic tilt, and vertex distance measurements optimize adaptation comfort.'
+    ],
+    recommendedOptions: ['Freeform Progressive', 'Digital / Office', 'Photochromic AR']
+  }
+];

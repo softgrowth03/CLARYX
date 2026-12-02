@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -50,7 +51,7 @@ function StepDetailModal({ step, slideDir = 'next', totalSteps, onClose, onPrev,
     };
   }, [onClose, onPrev, onNext]);
 
-  return (
+  return createPortal(
     <div className="material-modal-backdrop mfg-modal-backdrop-anim" role="presentation" onClick={onClose}>
       <div
         className="material-modal mfg-step-modal"
@@ -177,7 +178,8 @@ function StepDetailModal({ step, slideDir = 'next', totalSteps, onClose, onPrev,
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

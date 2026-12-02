@@ -26,8 +26,10 @@ import {
   Handshake,
   Headphones
 } from 'lucide-react';
-import { materials, designs, glossary, manufacturingSteps } from './data.js';
+import { materials, designs, glossary, manufacturingSteps, visionConditions } from './data.js';
 import ManufacturingPage from './ManufacturingPage.jsx';
+import VisionProblemsPage from './VisionProblemsPage.jsx';
+import EyeConditionDiagram from './EyeConditionDiagram.jsx';
 
 const image = (id, w = 1200) =>
   id.startsWith('/') || id.startsWith('http')
@@ -388,6 +390,11 @@ function Footer({ currentPage = 'home', onNavigate }) {
       onNavigate('manufacturing', 0);
       return;
     }
+    if (url === '/vision-guide') {
+      event.preventDefault();
+      onNavigate('vision', 0);
+      return;
+    }
     if (currentPage !== 'home') {
       event.preventDefault();
       onNavigate('home', url);
@@ -423,6 +430,7 @@ function Footer({ currentPage = 'home', onNavigate }) {
           </div>
           <div>
             <b>Discover</b>
+            <a href="/vision-guide" onClick={e => handleFooterLink(e, '/vision-guide')}>Eye conditions guide</a>
             <a href="/manufacturing" onClick={e => handleFooterLink(e, '/manufacturing')}>Manufacturing process</a>
             <a href="#retail-partners" onClick={e => handleFooterLink(e, '#retail-partners')}>Retail partners</a>
             <a href="#knowledge" onClick={e => handleFooterLink(e, '#knowledge')}>Knowledge centre</a>
@@ -440,7 +448,13 @@ function Footer({ currentPage = 'home', onNavigate }) {
         <span>© {new Date().getFullYear()} CLARYX. See the world with us.</span>
         <span>Technical figures shown are indicative material-category values unless verified in an approved product datasheet.</span>
         <a
-          href={currentPage === 'manufacturing' ? '#manufacturing-page' : '#home'}
+          href={
+            currentPage === 'manufacturing'
+              ? '#manufacturing-page'
+              : currentPage === 'vision'
+                ? '#vision-guide-page'
+                : '#home'
+          }
           onClick={event => {
             event.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1377,13 +1391,14 @@ function FAQ() {
 function App() {
   const getInitialPage = () => {
     const path = window.location.pathname.replace(/\/+$/, '');
-    return path === '/manufacturing' || window.location.hash === '#/manufacturing'
-      ? 'manufacturing'
-      : 'home';
+    if (path === '/manufacturing' || window.location.hash === '#/manufacturing') return 'manufacturing';
+    if (path === '/vision-guide' || window.location.hash === '#/vision-guide') return 'vision';
+    return 'home';
   };
 
   const [page, setPage] = useState(getInitialPage);
   const [mfgInitialStep, setMfgInitialStep] = useState(0);
+  const [visionInitialIdx, setVisionInitialIdx] = useState(0);
   const [query, setQuery] = useState('');
   const [heroSlide, setHeroSlide] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
@@ -1401,6 +1416,18 @@ function App() {
         window.history.pushState({ page: 'manufacturing' }, '', '/manufacturing');
       }
       document.title = 'Lens Manufacturing Process | CLARYX';
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
+    if (targetPage === 'vision') {
+      const condIdx = typeof hashOrStep === 'number' ? hashOrStep : 0;
+      setVisionInitialIdx(condIdx);
+      setPage('vision');
+      if (window.location.pathname !== '/vision-guide') {
+        window.history.pushState({ page: 'vision' }, '', '/vision-guide');
+      }
+      document.title = 'Eye Conditions & Vision Science | CLARYX';
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
@@ -1431,14 +1458,16 @@ function App() {
     document.title =
       page === 'manufacturing'
         ? 'Lens Manufacturing Process | CLARYX'
-        : 'CLARYX — Optical Lens Materials, Designs & Surface Technology';
+        : page === 'vision'
+          ? 'Eye Conditions & Vision Science | CLARYX'
+          : 'CLARYX — Optical Lens Materials, Designs & Surface Technology';
   }, [page]);
 
   useEffect(() => {
     const onPopState = () => {
       const next = getInitialPage();
       setPage(next);
-      if (next === 'manufacturing') {
+      if (next !== 'home') {
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
@@ -1643,6 +1672,11 @@ function App() {
           initialStep={mfgInitialStep}
           onNavigateHome={hash => navigate('home', hash)}
         />
+      ) : page === 'vision' ? (
+        <VisionProblemsPage
+          initialCondition={visionInitialIdx}
+          onNavigateHome={hash => navigate('home', hash)}
+        />
       ) : (
       <main id="home">
         <section
@@ -1765,6 +1799,54 @@ function App() {
               <h3>Accessible Value</h3>
               <p>Transparent optical education supporting partners and everyday wearers.</p>
             </article>
+          </div>
+        </section>
+
+        <section className="vision-conditions-section section-pad" id="vision-conditions">
+          <div className="shell">
+            <div className="mfg-home-head">
+              <SectionIntro
+                eyebrow="EYE ANATOMY & VISION SCIENCE"
+                title={<>Why common eye<br /><em>conditions occur.</em></>}
+                copy="When light rays miss the retina—focusing early in front, behind, or split across two focal planes—vision blurs. Inspect each optical ray-tracing model below or open the full detailed guide."
+              />
+              <a
+                href="/vision-guide"
+                className="button button-navy mfg-home-cta"
+                onClick={event => {
+                  event.preventDefault();
+                  navigate('vision', 0);
+                }}
+              >
+                View full vision guide <ArrowRight size={16} />
+              </a>
+            </div>
+
+            <div className="vision-home-grid">
+              {visionConditions.map((cond, idx) => (
+                <button
+                  type="button"
+                  key={cond.id}
+                  className="vision-home-card"
+                  onClick={() => navigate('vision', idx)}
+                  aria-label={`Open full explanation for ${cond.title}`}
+                >
+                  <div className="vision-home-visual">
+                    <EyeConditionDiagram conditionId={cond.id} compact />
+                    <span className="vision-card-num">{cond.num}</span>
+                  </div>
+                  <div className="vision-home-body">
+                    <span className="vision-focal-pill">{cond.focalStatus}</span>
+                    <h3>{cond.title}</h3>
+                    <p>{cond.whyItOccurs}</p>
+                    <div className="vision-home-foot">
+                      <span>{cond.rxSign}</span>
+                      <b>Full details <ArrowUpRight size={14} /></b>
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </section>
 

@@ -2872,7 +2872,7 @@ footer {
 }
 
 .mfg-page {
-  animation: mfgPageFadeIn 0.34s ease both;
+  animation: mfgPageFadeIn 0.34s ease;
 }
 
 .mfg-breadcrumb-row {
@@ -3525,4 +3525,350 @@ footer {
 .footer-bottom a {
   color: #1458bb;
   font-weight: 600;
+}
+
+/* Eye Conditions & Optical Ray-Tracing Section + Vision Guide Page */
+.vision-conditions-section {
+  background: #f6f8fb;
+}
+
+.vision-home-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 34px;
+}
+
+.vision-home-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.vision-home-card:hover {
+  transform: translateY(-4px);
+  border-color: #8ab4e1;
+  box-shadow: 0 16px 36px rgba(14, 34, 56, 0.09);
+}
+
+.vision-home-visual {
+  position: relative;
+  background: #0a1b2d;
+  border-bottom: 1px solid #16304c;
+  width: 100%;
+}
+
+.vision-card-num {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(8, 20, 36, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #7cc6ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.vision-home-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.vision-focal-pill {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #fff5e5;
+  border: 1px solid #f7d9a7;
+  color: #9a5204;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.vision-home-body h3 {
+  font: 700 16px / 1.25 var(--serif);
+  color: #0e2238;
+  margin: 0 0 8px;
+}
+
+.vision-home-body p {
+  margin: 0 0 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.vision-home-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #ebf0f6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.vision-home-foot span {
+  font-weight: 600;
+  color: #496078;
+}
+
+.vision-home-foot b {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #1458bb;
+  white-space: nowrap;
+}
+
+/* Eye Diagram Component */
+.eye-diagram-wrap {
+  position: relative;
+  background: #0b1c2e;
+  color: #ffffff;
+  padding: 16px;
+}
+
+.eye-diagram-wrap.is-compact {
+  padding: 12px;
+}
+
+.eye-diagram-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.eye-diag-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.eye-diag-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #a8c4dc;
+}
+
+.eye-video-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(124, 198, 255, 0.35);
+  background: rgba(14, 34, 56, 0.72);
+  color: #9cd6ff;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.eye-video-toggle:hover {
+  background: rgba(26, 104, 196, 0.42);
+  border-color: #7cc6ff;
+  color: #ffffff;
+}
+
+.eye-video-toggle.is-playing::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+  animation: eyeLiveBlink 1.5s ease-in-out infinite;
+}
+
+.eye-live-chip {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(8, 20, 36, 0.84);
+  border: 1px solid rgba(124, 198, 255, 0.26);
+  color: #bfe4ff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.eye-live-chip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 7px rgba(52, 211, 153, 0.85);
+  animation: eyeLiveBlink 1.5s ease-in-out infinite;
+}
+
+.eye-focus-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.eye-focus-badge.is-blur {
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.eye-focus-badge.is-sharp {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.48);
+  color: #a7f3d0;
+}
+
+.eye-diagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.eye-ray-stream {
+  stroke-dasharray: 16 20;
+  animation: eyeRayFlow 2.4s linear infinite;
+}
+
+.eye-ray-stream.is-dashed {
+  stroke-dasharray: 6 10;
+  animation: eyeRayFlowShort 1.4s linear infinite;
+}
+
+.eye-focal-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eyeFocalPulse 1.8s ease-in-out infinite;
+}
+
+.eye-diagram-wrap.is-paused .eye-ray-stream,
+.eye-diagram-wrap.is-paused .eye-focal-pulse {
+  animation-play-state: paused;
+}
+
+@keyframes eyeRayFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -72;
+  }
+}
+
+@keyframes eyeRayFlowShort {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes eyeFocalPulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.52;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.92;
+  }
+}
+
+@keyframes eyeLiveBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.78);
+  }
+}
+
+/* Vision Problems Dedicated Page Additions */
+.vision-stepper-rail {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.vision-spotlight-media-col {
+  background: #0b1c2e;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px;
+}
+
+.vision-mode-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.vision-mode-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #dce9f5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.vision-mode-bar button.is-active {
+  background: #1a68c4;
+  border-color: #7cc6ff;
+  color: #ffffff;
+}
+
+.vision-row-diagram {
+  position: relative;
+  background: #0b1c2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vision-row-diagram .eye-diagram-wrap {
+  width: 100%;
 }
