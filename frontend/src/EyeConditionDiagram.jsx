@@ -122,12 +122,12 @@ export default function EyeConditionDiagram({ conditionId, corrected = false, co
   const entryX = isPresby ? 38 : 16;
 
   const statusBadge = corrected
-    ? 'SHARP FOCUS ON RETINA'
+    ? 'SHARP FOCUS'
     : conditionId === 'myopia'
-      ? 'FOCUSES EARLY (IN FRONT)'
+      ? 'FOCUSES TOO EARLY'
       : conditionId === 'astigmatism'
-        ? 'TWO SEPARATED FOCAL PLANES'
-        : 'FOCUSES BEHIND RETINA';
+        ? 'TWO BLURRY SPOTS'
+        : 'FOCUSES TOO FAR BACK';
 
   const outerUpperY = isPresby ? 100 : 66;
   const outerLowerY = isPresby ? 100 : 134;
@@ -189,7 +189,7 @@ export default function EyeConditionDiagram({ conditionId, corrected = false, co
         <div className="eye-diagram-top">
           <div className="eye-diag-heading">
             <span className="eye-diag-kicker">
-              {corrected ? 'WITH CORRECTIVE LENS' : 'UNCORRECTED EYE ANATOMY'}
+              {corrected ? 'WITH GLASSES' : 'WITHOUT GLASSES'}
             </span>
             <button
               type="button"
@@ -413,7 +413,7 @@ export default function EyeConditionDiagram({ conditionId, corrected = false, co
               <circle cx={astigSteepFocusX} cy="100" r="4" fill="#60a5fa" />
               <circle cx={astigFlatFocusX} cy="100" r="8" fill="rgba(251, 191, 36, 0.25)" className="eye-focal-pulse" />
               <circle cx={astigFlatFocusX} cy="100" r="4" fill="#fbbf24" />
-              <text x="275" y="182" textAnchor="middle" fill="#93c5fd" fontSize="8" fontWeight="700">2 SPLIT FOCAL PLANES</text>
+              <text x="275" y="182" textAnchor="middle" fill="#93c5fd" fontSize="8" fontWeight="700">2 SPLIT FOCUS SPOTS</text>
             </>
           )
         ) : (
@@ -576,7 +576,7 @@ export default function EyeConditionDiagram({ conditionId, corrected = false, co
                 <line x1={retinaX} y1={projectAtRetina(corneaOuterU)} x2={retinaX} y2={projectAtRetina(corneaOuterL)} stroke="#fbbf24" strokeWidth="3.5" strokeLinecap="round" opacity="0.65" />
                 <circle cx={focusX} cy="100" r="9" fill="rgba(251, 191, 36, 0.25)" className="eye-focal-pulse" />
                 <circle cx={focusX} cy="100" r="4.5" fill="#fbbf24" />
-                <text x="328" y="180" textAnchor="middle" fill="#fbbf24" fontSize="8" fontWeight="700">FOCUS BEHIND RETINA</text>
+                <text x="328" y="180" textAnchor="middle" fill="#fbbf24" fontSize="8" fontWeight="700">AIMS BEHIND RETINA</text>
               </>
             )}
           </>
@@ -588,7 +588,7 @@ export default function EyeConditionDiagram({ conditionId, corrected = false, co
             <circle cx={retinaX} cy="100" r="10" fill="rgba(52, 211, 153, 0.26)" className="eye-focal-pulse" />
             <circle cx={retinaX} cy="100" r="5" fill="#34d399" />
             <text x={retinaX - 18} y="180" textAnchor="middle" fill="#34d399" fontSize="8.2" fontWeight="700">
-              SHARP RETINAL FOCUS
+              SHARP FOCUS ON RETINA
             </text>
           </>
         )}

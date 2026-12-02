@@ -97,18 +97,18 @@ function StepDetailModal({ step, slideDir = 'next', totalSteps, onClose, onPrev,
 
             <div className="modal-spec-strip mfg-modal-spec-strip">
               <div>
-                <span>Primary equipment</span>
+                <span>Main equipment</span>
                 <b>{step.equipment}</b>
               </div>
               <div>
-                <span>Target tolerance</span>
+                <span>Accuracy limit</span>
                 <b>{step.tolerance}</b>
               </div>
             </div>
 
             <div className="mfg-spec-box is-qc">
               <span>
-                <ShieldCheck size={14} /> Stage exit checkpoint
+                <ShieldCheck size={14} /> Check before moving on
               </span>
               <b>{step.checkpoint}</b>
             </div>
@@ -116,23 +116,23 @@ function StepDetailModal({ step, slideDir = 'next', totalSteps, onClose, onPrev,
 
           <div key={`body-${step.id}`} className="material-modal-body mfg-modal-body-anim">
             <div className="modal-section">
-              <h4>What happens at this stage</h4>
+              <h4>What happens here</h4>
               <p>{step.description}</p>
             </div>
 
             <div className="modal-section">
-              <h4>Technical breakdown &amp; optical impact</h4>
+              <h4>How it works &amp; why it matters</h4>
               <div className="lens-effects-list">
                 <div>
-                  <b>How the process works</b>
+                  <b>Step-by-step action</b>
                   <p>{step.mechanism}</p>
                 </div>
                 <div>
-                  <b>Effect on vision clarity &amp; lens accuracy</b>
+                  <b>Why it helps your sight</b>
                   <p>{step.opticalImpact}</p>
                 </div>
                 <div>
-                  <b>Lab controls &amp; defect prevention</b>
+                  <b>How errors are prevented</b>
                   <p>{step.processControl}</p>
                 </div>
               </div>
@@ -140,7 +140,7 @@ function StepDetailModal({ step, slideDir = 'next', totalSteps, onClose, onPrev,
 
             <div className="modal-fit-grid">
               <div>
-                <h5>Process inputs &amp; setup</h5>
+                <h5>Setup &amp; tools used</h5>
                 <ul>
                   {step.controls.map(item => (
                     <li key={item}>
@@ -151,7 +151,7 @@ function StepDetailModal({ step, slideDir = 'next', totalSteps, onClose, onPrev,
                 </ul>
               </div>
               <div>
-                <h5>Quality checks performed</h5>
+                <h5>Safety &amp; quality checks</h5>
                 <ul>
                   {step.checks.map(item => (
                     <li key={item}>
@@ -288,30 +288,30 @@ export default function ManufacturingPage({ initialStep = 0, onNavigateHome }) {
               <ArrowLeft size={16} /> Back to CLARYX Home
             </button>
             <span className="eyebrow light spectrum-eyebrow">
-              PRESCRIPTION LAB WORKFLOW<i className="spectrum-line" aria-hidden="true" />
+              HOW GLASSES ARE MADE<i className="spectrum-line" aria-hidden="true" />
             </span>
           </div>
 
           <div className="mfg-hero-grid">
             <div className="mfg-hero-copy">
               <h1>
-                How a precision<br /><em>lens is made.</em>
+                How your custom<br /><em>lens is made.</em>
               </h1>
               <p>
-                Follow the complete nine-step journey inside an optical prescription laboratory —
-                from raw semi-finished blank verification and CNC freeform surfacing through vacuum
-                anti-reflective deposition, focimetry checks, and custom frame glazing.
+                Follow the 9 clear steps inside an eyewear lab—from picking a clean round lens blank
+                and shaping your prescription with diamond tips to adding protective coats, checking
+                power, and fitting the lenses into your frame.
               </p>
               <div className="mfg-hero-actions">
                 <a className="button button-light" href="#mfg-all-steps">
-                  View all 9 step images <ArrowRight size={16} />
+                  See all 9 step photos <ArrowRight size={16} />
                 </a>
                 <button
                   type="button"
                   className="button button-ghost"
                   onClick={() => onNavigateHome('#materials')}
                 >
-                  Compare substrates <ArrowUpRight size={16} />
+                  Compare materials <ArrowUpRight size={16} />
                 </button>
               </div>
             </div>
@@ -319,23 +319,23 @@ export default function ManufacturingPage({ initialStep = 0, onNavigateHome }) {
             <div className="mfg-hero-metrics">
               <article>
                 <Cpu size={20} />
-                <b>9 Controlled Stages</b>
-                <small>End-to-end traceable digital Rx order to final eyewear dispatch</small>
+                <b>9 Clear Steps</b>
+                <small>Tracked from order check all the way to finished glasses</small>
               </article>
               <article>
                 <SlidersHorizontal size={20} />
-                <b>Micron Freeform Cut</b>
-                <small>Diamond-point CNC back-surface geometry paired with compliant soft polishing</small>
+                <b>Pinpoint Shaping</b>
+                <small>Diamond-tip machines carve the back curve and soft pads polish it clear</small>
               </article>
               <article>
                 <Layers3 size={20} />
-                <b>Multi-Layer Stack</b>
-                <small>Primer, hard coat, vacuum AR interference layers &amp; hydrophobic topcoat</small>
+                <b>Protective Layers</b>
+                <small>Scratch shield, anti-glare coats &amp; easy-wipe top finish</small>
               </article>
               <article>
                 <ShieldCheck size={20} />
-                <b>ISO-Aligned Checks</b>
-                <small>Automated focimetry, stress polariscopy &amp; matched-pair verification</small>
+                <b>Thoroughly Checked</b>
+                <small>Digital power tests and clean-room inspections on every pair</small>
               </article>
             </div>
           </div>
@@ -347,9 +347,9 @@ export default function ManufacturingPage({ initialStep = 0, onNavigateHome }) {
           <div className="mfg-section-head" data-mfg-reveal>
             <div>
               <span className="eyebrow spectrum-eyebrow">
-                INTERACTIVE WALKTHROUGH<i className="spectrum-line" aria-hidden="true" />
+                STEP-BY-STEP TOUR<i className="spectrum-line" aria-hidden="true" />
               </span>
-              <h2>Step-by-step lab stage viewer.</h2>
+              <h2>Interactive lens making viewer.</h2>
             </div>
             <div className="mfg-step-arrows" aria-label="Step controls">
               <button
@@ -412,16 +412,16 @@ export default function ManufacturingPage({ initialStep = 0, onNavigateHome }) {
 
                 <div className="mfg-tech-specs">
                   <div className="mfg-spec-box">
-                    <span>Primary equipment</span>
+                    <span>Main equipment</span>
                     <b>{activeStep.equipment}</b>
                   </div>
                   <div className="mfg-spec-box">
-                    <span>Key process parameters</span>
+                    <span>What goes in</span>
                     <b>{activeStep.inputs}</b>
                   </div>
                   <div className="mfg-spec-box is-qc">
                     <span>
-                      <Check size={14} /> Verification gate
+                      <Check size={14} /> Check passed
                     </span>
                     <b>{activeStep.checkpoint}</b>
                   </div>
@@ -456,10 +456,10 @@ export default function ManufacturingPage({ initialStep = 0, onNavigateHome }) {
               <span className="eyebrow spectrum-eyebrow">
                 COMPLETE STEP IMAGES<i className="spectrum-line" aria-hidden="true" />
               </span>
-              <h2>Every stage, documented visually.</h2>
+              <h2>Every step, shown clearly.</h2>
               <p className="mfg-subcopy">
-                Click any stage card to open a detailed step breakdown explaining machine action,
-                optical impact, and verification checks.
+                Click any card below for a closer look at the machines used, how it helps your
+                vision, and the checks performed.
               </p>
             </div>
             <div className="mfg-filter-bar" role="group" aria-label="Filter manufacturing stages">
@@ -550,15 +550,13 @@ export default function ManufacturingPage({ initialStep = 0, onNavigateHome }) {
           <div className="mfg-upstream-box" data-mfg-reveal>
             <div>
               <span className="eyebrow spectrum-eyebrow">
-                SUPPLY CHAIN TRANSPARENCY<i className="spectrum-line" aria-hidden="true" />
+                GOOD TO KNOW<i className="spectrum-line" aria-hidden="true" />
               </span>
-              <h2>Upstream blank casting vs. Rx lab surfacing.</h2>
+              <h2>Making raw lens discs vs. shaping yours.</h2>
               <p>
-                Polycarbonate substrates are typically injection-moulded by raw blank producers,
-                while CR-39, Trivex, and high-index thiourethane (MR-8 / 1.67 / 1.74) substrates are
-                cast-polymerised in precision glass moulds. Prescription optical laboratories receive
-                these blanks and execute the 9-stage custom surfacing, coating, and glazing sequence
-                shown above.
+                Raw plastic makers first mould polycarbonate or cast CR-39, Trivex, and slim
+                high-index lens discs in glass moulds. Then the prescription lab takes those discs
+                and runs the 9 shaping, coating, and fitting steps shown above.
               </p>
             </div>
             <div className="mfg-upstream-links">
@@ -568,7 +566,7 @@ export default function ManufacturingPage({ initialStep = 0, onNavigateHome }) {
                 onClick={() => onNavigateHome('#materials')}
               >
                 <span>01</span>
-                <b>Explore Lens Substrates</b>
+                <b>Compare Lens Materials</b>
                 <ArrowRight size={15} />
               </button>
               <button
@@ -577,7 +575,7 @@ export default function ManufacturingPage({ initialStep = 0, onNavigateHome }) {
                 onClick={() => onNavigateHome('#coatings')}
               >
                 <span>02</span>
-                <b>Inspect Coating Stack Layers</b>
+                <b>Explore Coating Layers</b>
                 <ArrowRight size={15} />
               </button>
               <button
@@ -586,7 +584,7 @@ export default function ManufacturingPage({ initialStep = 0, onNavigateHome }) {
                 onClick={() => onNavigateHome('#quality')}
               >
                 <span>03</span>
-                <b>Review Quality Standards</b>
+                <b>See Quality Checks</b>
                 <ArrowRight size={15} />
               </button>
             </div>

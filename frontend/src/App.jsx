@@ -39,59 +39,59 @@ const image = (id, w = 1200) =>
 const heroSlides = [
   {
     src: image('photo-1447968954315-3f0c44f7313c', 1800),
-    eyebrow: 'OPTICAL TECHNOLOGY, CONSIDERED',
+    eyebrow: 'CLEAR VISION, MADE SIMPLE',
     kicker: 'See beyond the surface.',
     title: 'Clarity is',
     em: 'engineered.',
-    copy: 'Advanced lens materials, prescription geometry, and precision coatings for clearer vision and everyday comfort.'
+    copy: 'Better lens materials, smart shaping, and protective coatings for clearer sight and all-day comfort.'
   },
   {
     src: image('photo-1483412468200-72182dbbc544', 1800),
-    eyebrow: '02 / MATERIAL SCIENCE',
+    eyebrow: '02 / LENS MATERIALS',
     kicker: 'Choose the right foundation.',
     title: 'Materials that',
     em: 'fit daily life.',
-    copy: 'Compare CR-39, polycarbonate, Trivex, and high-index optical substrates by refractive index, Abbe number, weight, and everyday suitability.'
+    copy: 'Compare CR-39, polycarbonate, Trivex, and slim high-index lenses by thickness, clarity, weight, and everyday durability.'
   },
   {
     src: image('photo-1743842768257-e897326cd11e', 1800),
-    eyebrow: '03 / OPTICAL DESIGN',
-    kicker: 'Geometry shaped for focus.',
+    eyebrow: '03 / LENS SHAPES',
+    kicker: 'Shaped around your eyes.',
     title: 'Designed around',
     em: 'your vision.',
-    copy: 'Understand how single vision, aspheric, occupational, and progressive lens geometries translate a prescription into comfortable viewing zones.'
+    copy: 'See how single vision, flatter curves, office lenses, and smooth no-line progressives keep your sight comfortable at every distance.'
   },
   {
     src: image('photo-1791334949879-3c7ff56edbe1', 1800),
-    eyebrow: '04 / SURFACE COATINGS',
+    eyebrow: '04 / LENS COATINGS',
     kicker: 'Protection in every layer.',
     title: 'Coated for',
     em: 'lasting care.',
-    copy: 'See how hard coats, anti-reflective multilayers, and hydrophobic/oleophobic topcoats work together to protect lens clarity and cleanability.'
+    copy: 'See how scratch shields, anti-glare layers, and easy-wipe topcoats protect your lenses and keep your view bright.'
   },
   {
     src: image('photo-1696346304047-18a3202f7b74', 1800),
-    eyebrow: '05 / PRESCRIPTION WORKFLOW',
-    kicker: 'From lens blank to frame.',
+    eyebrow: '05 / HOW LENSES ARE MADE',
+    kicker: 'From lens disc to finished frame.',
     title: 'Precision at',
     em: 'every step.',
-    copy: 'Follow how prescription review, blank selection, surfacing, polishing, coating, edging, and verification turn optical blanks into finished eyewear.'
+    copy: 'Follow how order checks, blank picking, diamond shaping, polishing, coating, and fitting turn raw lens discs into finished glasses.'
   },
   {
     src: image('photo-1470526446583-d0fe2363d8cb', 1800),
-    eyebrow: '06 / QUALITY VERIFIED',
-    kicker: 'Trust built into checks.',
+    eyebrow: '06 / QUALITY CHECKS',
+    kicker: 'Tested for trust.',
     title: 'Tested before',
     em: 'it reaches you.',
-    copy: 'Optical power, progressive markings, surface condition, coating adhesion, and batch traceability form the core of optical quality verification.'
+    copy: 'Power meters, clean surface checks, coating grip tests, and batch tracking ensure every pair works right.'
   },
   {
     src: image('photo-1534078477103-9f6a18b3a5e2', 1800),
-    eyebrow: '07 / RETAIL NETWORK',
+    eyebrow: '07 / OPTICAL STORES',
     kicker: 'Closer to every wearer.',
     title: 'Better sight,',
     em: 'within reach.',
-    copy: 'Designed to support optical retail partners and eye care professionals with transparent lens education and dependable everyday optics.'
+    copy: 'Built to help local optical shops and everyday wearers pick clear, reliable lenses with confidence.'
   }
 ];
 
@@ -416,7 +416,7 @@ function Footer({ currentPage = 'home', onNavigate }) {
             />
           </div>
           <p className="footer-copy">
-            Precision optics, made clearer. Educational reference for optical lens materials, designs, surface coatings, and verification practices.
+            Clear eyewear education. A simple guide to lens materials, shapes, surface coatings, and how glasses are checked.
           </p>
         </div>
         <div className="footer-links">
@@ -431,22 +431,22 @@ function Footer({ currentPage = 'home', onNavigate }) {
           <div>
             <b>Discover</b>
             <a href="/vision-guide" onClick={e => handleFooterLink(e, '/vision-guide')}>Eye conditions guide</a>
-            <a href="/manufacturing" onClick={e => handleFooterLink(e, '/manufacturing')}>Manufacturing process</a>
-            <a href="#retail-partners" onClick={e => handleFooterLink(e, '#retail-partners')}>Retail partners</a>
-            <a href="#knowledge" onClick={e => handleFooterLink(e, '#knowledge')}>Knowledge centre</a>
+            <a href="/manufacturing" onClick={e => handleFooterLink(e, '/manufacturing')}>How lenses are made</a>
+            <a href="#retail-partners" onClick={e => handleFooterLink(e, '#retail-partners')}>Optical partners</a>
+            <a href="#knowledge" onClick={e => handleFooterLink(e, '#knowledge')}>Learning centre</a>
             <a href="#about" onClick={e => handleFooterLink(e, '#about')}>About CLARYX</a>
           </div>
           <div>
-            <b>Enquiries &amp; Documentation</b>
-            <a href="#retail-partners" onClick={e => handleFooterLink(e, '#retail-partners')}>Partner network overview</a>
-            <a href="#knowledge" onClick={e => handleFooterLink(e, '#knowledge')}>Technical reference PDFs</a>
-            <small className="address-note">Verified business address, contact details, and product datasheets will be published once confirmed.</small>
+            <b>Guides &amp; Downloads</b>
+            <a href="#retail-partners" onClick={e => handleFooterLink(e, '#retail-partners')}>Partner store overview</a>
+            <a href="#knowledge" onClick={e => handleFooterLink(e, '#knowledge')}>Download lens guides (PDF)</a>
+            <small className="address-note">Official store details, contact info, and full lens spec sheets will be added once finalized.</small>
           </div>
         </div>
       </div>
       <div className="shell footer-bottom">
         <span>© {new Date().getFullYear()} CLARYX. See the world with us.</span>
-        <span>Technical figures shown are indicative material-category values unless verified in an approved product datasheet.</span>
+        <span>Numbers shown are typical examples for each lens group unless confirmed on a product spec sheet.</span>
         <a
           href={
             currentPage === 'manufacturing'
@@ -589,17 +589,17 @@ function LensSimulation({ material }) {
 
   const clarityLabel =
     material.numericAbbe >= 50
-      ? `Very low dispersion (${material.abbe})`
+      ? `Super crisp sight (${material.abbe})`
       : material.numericAbbe >= 39
-        ? `Balanced clarity (${material.abbe})`
-        : `Higher peripheral dispersion (${material.abbe})`;
+        ? `Clear everyday sight (${material.abbe})`
+        : `Slight side colour edge (${material.abbe})`;
 
   const thicknessLabel =
     slimPercent > 2
-      ? `~${slimPercent}% thinner profile vs 1.498`
+      ? `~${slimPercent}% thinner than CR-39`
       : slimPercent < -2
-        ? `Slightly thicker vs 1.50 baseline`
-        : `Standard baseline thickness`;
+        ? `Slightly thicker than standard CR-39`
+        : `Standard lens thickness`;
 
   const lensPath =
     rxType === 'minus'
@@ -938,18 +938,18 @@ function MaterialDetailModal({ material, onClose, isCompared, onToggleCompare, o
             </div>
 
             <div className="modal-section">
-              <h4>Material overview</h4>
+              <h4>Quick overview</h4>
               <p>{material.overview}</p>
             </div>
 
             <div className="modal-section">
-              <h4>How {material.name} affects lens working</h4>
+              <h4>How {material.name} feels &amp; works</h4>
               <div className="lens-effects-list">
                 <div><b>Thickness &amp; light bending</b><p>{material.lensEffects.thickness}</p></div>
-                <div><b>Optical clarity &amp; dispersion</b><p>{material.lensEffects.clarity}</p></div>
-                <div><b>Weight &amp; wearing comfort</b><p>{material.lensEffects.weight}</p></div>
-                <div><b>Impact &amp; frame compatibility</b><p>{material.lensEffects.impact}</p></div>
-                <div><b>UV &amp; coating behaviour</b><p>{material.lensEffects.treatments}</p></div>
+                <div><b>Visual sharpness</b><p>{material.lensEffects.clarity}</p></div>
+                <div><b>Weight &amp; all-day comfort</b><p>{material.lensEffects.weight}</p></div>
+                <div><b>Strength &amp; frame fit</b><p>{material.lensEffects.impact}</p></div>
+                <div><b>UV rays &amp; coatings</b><p>{material.lensEffects.treatments}</p></div>
               </div>
             </div>
 
@@ -961,7 +961,7 @@ function MaterialDetailModal({ material, onClose, isCompared, onToggleCompare, o
                 </ul>
               </div>
               <div>
-                <h5>Important considerations</h5>
+                <h5>Good to keep in mind</h5>
                 <ul>
                   {material.watchOuts.map(item => <li key={item}><Minus size={13} /><span>{item}</span></li>)}
                 </ul>
@@ -1076,9 +1076,9 @@ function MaterialExplorer() {
       <div className="compare-panel">
         <div className="compare-head">
           <div>
-            <span className="eyebrow spectrum-eyebrow">MATERIAL COMPARISON<i className="spectrum-line" aria-hidden="true" /></span>
-            <h3>Compare optical substrates</h3>
-            <p>Select up to three material families above to compare indicative physical and optical properties.</p>
+            <span className="eyebrow spectrum-eyebrow">SIDE-BY-SIDE COMPARE<i className="spectrum-line" aria-hidden="true" /></span>
+            <h3>Compare lens materials</h3>
+            <p>Pick up to three lens types above to compare thickness, clarity, weight, and strength.</p>
           </div>
           <span className="compare-badge">{compared.length} selected</span>
         </div>
@@ -1243,61 +1243,61 @@ function CoatingExplorer() {
   const [selectedIdx, setSelectedIdx] = useState(0);
 
   const layerStack = [
-    { label: 'Hydrophobic / oleophobic topcoat', position: 'Outer air interface' },
-    { label: 'AR multilayer', position: 'Interference optical stack' },
-    { label: 'Hard coat', position: 'Abrasion shield layer' },
-    { label: 'Primer / adhesion layer', position: 'Impact & bond bridge' },
-    { label: 'Optical lens substrate', position: 'Base refractive resin' }
+    { label: 'Water & oil shield topcoat', position: 'Outer easy-clean coat' },
+    { label: 'Anti-glare layers', position: 'Glare-cutting layers' },
+    { label: 'Scratch-resistant hard coat', position: 'Daily scuff shield' },
+    { label: 'Bonding & UV layer', position: 'Strength & UV bridge' },
+    { label: 'Main clear lens core', position: 'Base lens plastic' }
   ];
 
   const coatingCards = [
     {
       title: 'Anti-Reflective (AR)',
-      summary: 'Reduces surface reflections for clearer vision and cleaner appearance.',
+      summary: 'Cuts distracting glare so vision stays crisp and eyes stay clearly visible.',
       iconIdx: 0,
       layerIdx: 1,
-      detail: 'Sub-wavelength metal-oxide vapour deposition layers cancel incoming front and back glare through destructive light interference, lifting visible light transmission.',
-      note: 'Performance depends on the full multilayer stack and spectral reflectance verification data.'
+      detail: 'Paper-thin layers cancel out annoying front and back reflections so more useful light reaches your eyes—great for night driving and video calls.',
+      note: 'Actual glare reduction depends on the coating stack and lab test results.'
     },
     {
       title: 'Scratch-Resistant Hard Coat',
-      summary: 'Helps protect resin surfaces from everyday abrasion.',
+      summary: 'Shields plastic lenses against everyday scuffs and wiping marks.',
       iconIdx: 1,
       layerIdx: 2,
-      detail: 'An index-matched polysiloxane dip or spin-cured protective shell bonds directly above the primer or substrate to resist everyday micro-scratches from wiping and dust.',
-      note: 'Scratch-resistant, never scratch-proof; proper microfibre cleaning remains essential.'
+      detail: 'A clear protective shell baked onto the lens surface helps stop fine hairline scratches from dust and daily wiping.',
+      note: 'Helps resist scratches (no lens is 100% scratch-proof; always wipe with a soft microfibre cloth).'
     },
     {
-      title: 'Hydrophobic & Oleophobic',
-      summary: 'Repels water, smudges, and oils for easier lens cleaning.',
+      title: 'Water & Smudge Repellent',
+      summary: 'Makes raindrops, fingerprints, and skin oils wipe off with ease.',
       iconIdx: 2,
       layerIdx: 0,
-      detail: 'A fluorine-based ultra-thin outer sealing layer increases water contact angle and lowers surface energy so droplets, fingerprints, and skin oils bead away easily.',
-      note: 'Makes wiping faster and cleaner; does not make a lens self-cleaning.'
+      detail: 'An ultra-slick top finish makes water droplets bead up and roll off while stopping oily fingerprints from clinging stubbornly to the lens.',
+      note: 'Makes cleaning much faster and easier between washes.'
     },
     {
       title: 'UV Protection',
-      summary: 'Helps reduce ultraviolet transmission across specified wavelengths.',
-      iconIdx: 3,
+      summary: 'Helps block harmful invisible UV rays from sunlight.',
+      iconIdx: 4,
       layerIdx: 3,
-      detail: 'UV absorbers blended into the optical substrate matrix and primer interface combine with back-surface AR tuning to limit transmitted and reflected ultraviolet rays.',
-      note: 'Effective UV cut-off depends on both the base resin chemistry and product-specific spectral testing.'
+      detail: 'Built-in UV blockers inside the lens material and back-side glare layers help stop sun UV rays from reaching your eyes.',
+      note: 'Exact UV blocking depends on both the lens material and coating package.'
     },
     {
-      title: 'Blue-Violet Filtering',
-      summary: 'Selectively attenuates portions of visible blue-violet light.',
+      title: 'Blue-Light Filtering',
+      summary: 'Gently softens harsh high-energy blue glare from screens and LEDs.',
       iconIdx: 5,
       layerIdx: 1,
-      detail: 'Engineered using selective in-mass monomers or tuned optical interference layers to attenuate portions of short-wavelength visible light across digital and indoor lighting.',
-      note: 'Requires measured 380–780 nm spectral transmission curves rather than tint impression alone.'
+      detail: 'Special lens additives or tuned surface layers reduce a portion of bright short-wave blue light during long screen and indoor LED hours.',
+      note: 'Look for measured light-blocking charts rather than tint colour alone.'
     },
     {
-      title: 'Photochromic Overview',
-      summary: 'Adapts transmission smoothly when exposed to UV daylight.',
+      title: 'Sun-Darkening (Photochromic)',
+      summary: 'Stays clear indoors and smoothly tints dark outside in sunlight.',
       iconIdx: 6,
       layerIdx: 4,
-      detail: 'UV-responsive photochromic molecules dispersed near or imbibed into the front optical substrate transition rapidly between clear indoor states and darkened outdoor tint.',
-      note: 'Darkening speed and maximum tint depth vary with ambient UV intensity and temperature.'
+      detail: 'Light-sensitive dyes inside the lens react automatically to outdoor UV rays, darkening into sunglasses outdoors and clearing back up indoors.',
+      note: 'Tint speed and darkness vary slightly with bright UV levels and outdoor temperature.'
     }
   ];
 
@@ -1366,11 +1366,11 @@ function CoatingExplorer() {
 function FAQ() {
   const [active, setActive] = useState(0);
   const faqs = [
-    ['How do I choose a lens material?', 'Material choice depends on prescription power, frame style, lifestyle, fitting measurements, and verified supplier datasheets. An eye care professional can help weigh these factors.'],
-    ['Does a higher index always mean a better lens?', 'No. Higher refractive index can support a thinner profile for higher prescriptions, but optical clarity, Abbe dispersion, weight, design, and frame fit all matter.'],
-    ['Are all polycarbonate lenses the same?', 'No. Product specifications, UV cut-off, and compatible coating treatments vary by grade and supplier. Always check the technical datasheet for the exact finished product.'],
-    ['How should blue-violet filtering lenses be evaluated?', 'Evaluate measured spectral transmission across 380–780 nm, the stated attenuation band and percentage, visible light transmission, and residual reflection colour rather than relying on colour alone.'],
-    ['Can a lens be scratch-proof?', 'No lens coating makes a lens completely scratch-proof. Hard coatings improve everyday abrasion resistance compared with uncoated substrates; careful cleaning and storage remain essential.']
+    ['How do I pick the right lens material?', 'It depends on how strong your prescription is, your frame style, and daily habits. Your optician can match thickness, weight, and safety cleanly to your needs.'],
+    ['Is a higher index always better?', 'Not always. Higher-index lenses look thinner in strong prescriptions, while CR-39 or Trivex can feel lighter or sharper for mild powers.'],
+    ['Are all polycarbonate lenses the same?', 'No. Different makers use different hard coats, UV levels, and finishing steps—always check the exact lens details with your optician.'],
+    ['How do blue-light filtering lenses get tested?', 'Look for real lab light-blocking test charts across the visible light range rather than judging only by a yellow or blue tint.'],
+    ['Can any lens be completely scratch-proof?', 'No lens is 100% scratch-proof. A hard coat protects strongly against daily scuffs, but rinsing dust off and wiping with a soft cloth still keeps lenses clear longest.']
   ];
 
   return (
@@ -1565,52 +1565,52 @@ function App() {
 
   const techLayers = [
     {
-      step: '01 / FOUNDATION',
-      title: 'Base material',
-      desc: 'The substrate sets the foundation: refractive index, weight, Abbe dispersion, and impact behaviour.',
+      step: '01 / BASE LAYER',
+      title: 'Lens material',
+      desc: 'The base plastic or glass decides how thin, light, clear, and impact-safe your lenses feel.',
       action: 'Explore materials',
       href: '#materials',
       icon: <Layers3 size={20} />,
       img: '/images/mfg-step-02.jpg',
-      alt: 'Clear optical lens blanks in ascending edge thickness representing base lens materials'
+      alt: 'Clear optical lens blanks from thin to thick showing base lens materials'
     },
     {
-      step: '02 / VISION',
+      step: '02 / LENS SHAPE',
       title: 'Optical design',
-      desc: 'Prescription and viewing tasks shape lens power zones — from single vision to progressive geometries.',
-      action: 'Explore lens design',
+      desc: 'Shaped around what you look at most—whether distance, reading, office work, or all-in-one no-line views.',
+      action: 'Explore lens styles',
       href: '#designs',
       icon: <Eye size={20} />,
       img: '/images/mfg-step-01.jpg',
-      alt: 'Optical wireframe surface mapping monitor and prescription frame-tracing workstation'
+      alt: 'Frame-tracing workstation and prescription lens curve check'
     },
     {
-      step: '03 / PRECISION',
-      title: 'Lab surfacing & finishing',
-      desc: 'Prescription surfacing, polishing, and edging translate blank geometry to the wearer’s frame.',
-      action: 'See lab workflow',
+      step: '03 / PRECISION CUT',
+      title: 'Lab shaping & fitting',
+      desc: 'Diamond-tip shaping, smooth polishing, and edge cutting tailor each lens neatly into your frame.',
+      action: 'See how lenses are made',
       href: '#manufacturing',
       icon: <ScanLine size={20} />,
       img: '/images/mfg-step-04.jpg',
-      alt: 'CNC diamond-point surfacing spindle shaping precision optical back-surface curves'
+      alt: 'CNC diamond-tip cutter shaping smooth curves on a prescription lens'
     },
     {
       step: '04 / PROTECTION',
-      title: 'Surface treatment',
-      desc: 'Coating stacks add abrasion resistance, manage surface reflections, and make daily cleaning easier.',
+      title: 'Surface coatings',
+      desc: 'Protective layers cut glare, guard against daily scratches, and make water and smudges wipe off fast.',
       action: 'Explore coatings',
       href: '#coatings',
       icon: <ShieldCheck size={20} />,
       img: '/images/mat-174-2.jpg',
-      alt: 'Split lens reflection test comparing uncoated glass surface glare against multi-layer AR coating'
+      alt: 'Lens glare comparison showing bright reflections versus clear anti-glare coating'
     }
   ];
 
   const lensRangeCards = [
     {
-      title: 'BLUE-FILTER OPTICS',
+      title: 'BLUE-FILTER LENSES',
       accent: '#1a68c4',
-      desc: 'Spectral filtering overview for connected digital environments.',
+      desc: 'Softer screen glare for phones, laptops, and indoor lighting.',
       img: '/images/range-blue.jpg',
       alt: 'Woman smiling softly in warm natural light wearing clear prescription eyeglasses',
       href: '#designs'
@@ -1618,7 +1618,7 @@ function App() {
     {
       title: 'DIGITAL / OFFICE',
       accent: '#233b6e',
-      desc: 'Near and intermediate focused design for desk and screen tasks.',
+      desc: 'Tuned for wide, relaxed sight across desks and computer screens.',
       img: '/images/range-digital.jpg',
       alt: 'Man in office with blue screen light reflecting on clear prescription glasses',
       href: '#designs'
@@ -1626,7 +1626,7 @@ function App() {
     {
       title: 'PROGRESSIVE',
       accent: '#d96c1f',
-      desc: 'Gradual distance, corridor, and near focus without segment lines.',
+      desc: 'Smooth far, screen, and reading sight in one lens with no dividing line.',
       img: '/images/range-progressive.jpg',
       alt: 'Mature man wearing rectangular progressive eyeglasses',
       href: '#designs'
@@ -1634,7 +1634,7 @@ function App() {
     {
       title: 'PHOTOCHROMIC',
       accent: '#188868',
-      desc: 'Adaptive transmission in changing UV and daylight conditions.',
+      desc: 'Clear inside and smoothly darkens into sunglasses outdoors in sunlight.',
       img: '/images/range-photochromic.jpg',
       alt: 'Woman smiling outdoors in sunlight wearing dark photochromic sunglasses',
       href: '#designs'
@@ -1642,7 +1642,7 @@ function App() {
     {
       title: 'SINGLE VISION',
       accent: '#18344e',
-      desc: 'Focused prescription clarity for one primary viewing distance.',
+      desc: 'Simple, crisp focus for one main viewing range—far or reading.',
       img: '/images/range-single-vision.jpg',
       alt: 'Boy wearing classic round dark single-vision prescription eyeglasses',
       href: '#designs'
@@ -1763,41 +1763,41 @@ function App() {
         <section className="intro-section shell section-pad" id="about">
           <div className="intro-copy">
             <span className="eyebrow spectrum-eyebrow">ABOUT CLARYX<i className="spectrum-line" aria-hidden="true" /></span>
-            <h2>We make the science<br />of sight <em>feel clear.</em></h2>
+            <h2>We make lens<br />choices <em>feel clear.</em></h2>
             <p>
-              CLARYX brings together optical materials, prescription lens geometry, surface technology, and verification thinking for eye care professionals, retail partners, and lens wearers.
+              CLARYX explains lens materials, lens shapes, surface coatings, and quality testing in plain words—built for opticians, retail partners, and everyday glasses wearers.
             </p>
             <p>
-              We combine material research, optical design clarity, and verification transparency so wearers and partners can make confident lens choices.
+              We bring together honest product knowledge, clear comparisons, and careful quality checks so choosing the right pair feels simple.
             </p>
             <div className="intro-quick-links">
               <a href="#materials">Compare materials <ArrowUpRight size={14} /></a>
-              <a href="#designs">Review lens designs <ArrowUpRight size={14} /></a>
-              <a href="#coatings">Inspect coating layers <ArrowUpRight size={14} /></a>
-              <a href="#quality">See QC checkpoints <ArrowUpRight size={14} /></a>
+              <a href="#designs">See lens shapes <ArrowUpRight size={14} /></a>
+              <a href="#coatings">Explore coatings <ArrowUpRight size={14} /></a>
+              <a href="#quality">See quality checks <ArrowUpRight size={14} /></a>
             </div>
           </div>
 
           <div className="about-pillars-grid">
             <article className="about-pillar-card">
               <span className="pillar-icon blue"><Gem size={20} /></span>
-              <h3>Precision Engineered</h3>
-              <p>Designed around optical substrate physics and clear prescription geometry.</p>
+              <h3>Built With Care</h3>
+              <p>Shaped around clear optics, thin profiles, and your exact prescription.</p>
             </article>
             <article className="about-pillar-card">
               <span className="pillar-icon green"><Eye size={20} /></span>
               <h3>Everyday Comfort</h3>
-              <p>Visual solutions tailored for desk work, reading, driving, and outdoor light.</p>
+              <p>Lenses made for reading, desk screens, night driving, and sunny outdoors.</p>
             </article>
             <article className="about-pillar-card">
               <span className="pillar-icon amber"><ShieldCheck size={20} /></span>
-              <h3>Quality Verified</h3>
-              <p>Structured inspection checkpoints across power, coatings, and batch traceability.</p>
+              <h3>Tested &amp; Checked</h3>
+              <p>Checked step by step for exact power, clean coatings, and safe fitting.</p>
             </article>
             <article className="about-pillar-card">
               <span className="pillar-icon slate"><Users size={20} /></span>
-              <h3>Accessible Value</h3>
-              <p>Transparent optical education supporting partners and everyday wearers.</p>
+              <h3>Clear &amp; Honest</h3>
+              <p>Simple, honest guides supporting both optical stores and everyday wearers.</p>
             </article>
           </div>
         </section>
@@ -1806,9 +1806,9 @@ function App() {
           <div className="shell">
             <div className="mfg-home-head">
               <SectionIntro
-                eyebrow="EYE ANATOMY & VISION SCIENCE"
-                title={<>Why common eye<br /><em>conditions occur.</em></>}
-                copy="When light rays miss the retina—focusing early in front, behind, or split across two focal planes—vision blurs. Inspect each optical ray-tracing model below or open the full detailed guide."
+                eyebrow="HOW EYES FOCUS"
+                title={<>Why common eye<br /><em>problems happen.</em></>}
+                copy="Sight blurs when light misses the back of the eye—focusing too early, too far back, or split into two spots. Watch each live ray animation below or open the full guide."
               />
               <a
                 href="/vision-guide"
@@ -1854,9 +1854,9 @@ function App() {
           <div className="shell">
             <SectionIntro
               eyebrow="OUR LENS RANGE"
-              title={<>Solutions for Every Vision Need</>}
-              copy="Overview of optical lens categories and specialty treatments across everyday and active environments."
-              action="Explore Lens Designs"
+              title={<>Lenses for Every Daily Need</>}
+              copy="Quick look at everyday lens options for distance, work, screens, and outdoor sun."
+              action="See Lens Styles"
               href="#designs"
             />
             <div className="lens-range-grid">
@@ -1879,9 +1879,9 @@ function App() {
         <section className="tech-section section-pad" id="technology">
           <div className="shell">
             <SectionIntro
-              eyebrow="THE LENS, DECODED"
+              eyebrow="INSIDE EVERY LENS"
               title={<>Four layers.<br /><em>One clearer view.</em></>}
-              copy="A finished spectacle lens works as a complete system. Each layer shapes optical clarity, comfort, durability, and everyday care."
+              copy="Every finished lens combines four key parts. Together they control sharpness, comfort, durability, and easy cleaning."
             />
             <div className="tech-grid">
               {techLayers.map(layer => (
@@ -1912,9 +1912,9 @@ function App() {
         <section className="materials-section section-pad" id="materials">
           <div className="shell">
             <SectionIntro
-              eyebrow="LENS INDEX GUIDE"
-              title={<>Different Needs. Different Indexes.</>}
-              copy="Choose the right starting point from our optical substrate library. Click any card for full details, photos, and light-refraction simulation."
+              eyebrow="LENS THICKNESS & MATERIALS"
+              title={<>Different Needs. Different Thicknesses.</>}
+              copy="Pick a lens material from our guide below. Click any card for full photos, lens thickness sizing, and a live light-bending view."
             />
             <MaterialExplorer />
           </div>
@@ -1923,10 +1923,10 @@ function App() {
         <section className="design-section section-pad" id="designs">
           <div className="shell">
             <SectionIntro
-              eyebrow="DESIGNED AROUND VISION"
+              eyebrow="LENS SHAPES & ZONES"
               title={<>The right design<br /><em>changes everything.</em></>}
-              copy="Lens geometry translates a prescription into usable vision across distance, intermediate, and near tasks."
-              action="Explore design guidance"
+              copy="The shape of the lens matches how you use your eyes—far away, at a computer desk, or reading up close."
+              action="Read lens guide"
               href="#knowledge"
             />
             <div className="design-layout">
@@ -1935,8 +1935,8 @@ function App() {
                   src={image('photo-1574258495973-f010dfbb5371', 1200)}
                   alt="Eyewear frame and precision optical lenses in studio lighting"
                 />
-                <span className="image-tag">OPTICAL DESIGN / 02</span>
-                <div className="image-caption">A lens is more than its material.<br /><small>Design the view around the wearer.</small></div>
+                <span className="image-tag">LENS DESIGN / 02</span>
+                <div className="image-caption">A lens is more than its material.<br /><small>Match the focus zones to your day.</small></div>
               </div>
               <div className="design-list">
                 {designs.map(([n, name, desc, benefit]) => (
@@ -1946,19 +1946,19 @@ function App() {
                       <span><b>{name}</b><small>{desc}</small></span>
                       <Plus size={17} />
                     </summary>
-                    <p>{benefit} Exact power ranges, corridor options, and compatible materials depend on the selected lens product and supplier specification.</p>
+                    <p>{benefit} Exact power ranges and compatible materials depend on the chosen lens product and brand spec sheet.</p>
                   </details>
                 ))}
               </div>
             </div>
             <div className="progressive-row">
               <div>
-                <span className="eyebrow spectrum-eyebrow">A CLOSER LOOK / PROGRESSIVE<i className="spectrum-line" aria-hidden="true" /></span>
-                <h3>One lens, a gradual<br /><em>journey through focus.</em></h3>
+                <span className="eyebrow spectrum-eyebrow">HOW PROGRESSIVES WORK<i className="spectrum-line" aria-hidden="true" /></span>
+                <h3>One smooth lens,<br /><em>clear at every range.</em></h3>
                 <p>
-                  Power progresses from distance (top) through an intermediate corridor to near (bottom). Fitting cross placement, monocular PD, fitting height, and frame geometry are essential considerations; side peripheral zones inherently contain unwanted astigmatism that varies by design.
+                  Strength shifts smoothly from far sight at the top, screen distance in the middle, to reading at the bottom. Careful pupil measurements and frame fit keep the centre corridor wide and natural, with soft blur kept gently to the outer sides.
                 </p>
-                <a className="text-link" href="#knowledge">Read progressive lens guide <ArrowUpRight size={16} /></a>
+                <a className="text-link" href="#knowledge">Read progressive guide <ArrowUpRight size={16} /></a>
               </div>
               <LensDiagram />
             </div>
@@ -1970,7 +1970,7 @@ function App() {
             <SectionIntro
               eyebrow="COATINGS & TREATMENTS"
               title={<>Advanced Coatings for Clearer, Longer Lasting Vision</>}
-              copy="Each coating layer performs a specific role — from abrasion resistance to reflection management and easy cleaning. Select any coating card below to inspect its layer in the lens cross-section."
+              copy="Each thin surface layer has a job—from fighting scratches to cutting glare and repelling smudges. Click any card below to see where that layer sits on the lens."
               action="Learn More"
               href="#polycarbonate"
             />
@@ -1986,36 +1986,36 @@ function App() {
             />
           </div>
           <div className="feature-content">
-            <span className="eyebrow light spectrum-eyebrow">MATERIAL DEEP DIVE / 01<i className="spectrum-line" aria-hidden="true" /></span>
+            <span className="eyebrow light spectrum-eyebrow">SPOTLIGHT MATERIAL / 01<i className="spectrum-line" aria-hidden="true" /></span>
             <span className="feature-index">1.586</span>
-            <h2>Polycarbonate,<br /><em>in focus.</em></h2>
+            <h2>Polycarbonate,<br /><em>made simple.</em></h2>
             <p>
-              A lightweight thermoplastic lens material valued for high impact resistance and intrinsic UV absorption. In plain terms: it is thin, tough, and well-suited to rimless or active frames, though its lower Abbe number means verifying optical design and coatings carefully.
+              A thin, lightweight plastic famous for stopping cracks and blocking UV sun rays naturally. In short: it is tough enough for kids, sports, and active daily wear—just make sure it includes a scratch coat and anti-glare layer.
             </p>
             <div className="feature-specs">
-              <span><b>1.586</b><small>Indicative refractive index*</small></span>
-              <span><b>UV</b><small>Substrate characteristics vary</small></span>
-              <span><b>QC</b><small>Verify via datasheet</small></span>
+              <span><b>1.586</b><small>Typical lens index*</small></span>
+              <span><b>UV</b><small>Blocks UV naturally</small></span>
+              <span><b>QC</b><small>Check product sheet</small></span>
             </div>
             <a className="button button-light" href="#poly-detail">Explore polycarbonate guide <ArrowUpRight size={17} /></a>
-            <small className="source-note">*Indicative material-category value; verify exact grade specifications with supplier documentation.</small>
+            <small className="source-note">*Typical category number; check exact details with the lens maker’s product sheet.</small>
           </div>
         </section>
 
         <section className="poly-detail section-pad" id="poly-detail">
           <div className="shell">
             <SectionIntro
-              eyebrow="POLYCARBONATE / EDUCATIONAL GUIDE"
-              title={<>From blank to<br /><em>finished optics.</em></>}
-              copy="Upstream polymer and blank producers mould raw resin into finished or semi-finished blanks, which optical prescription laboratories then surface, coat, and inspect."
+              eyebrow="POLYCARBONATE / EASY GUIDE"
+              title={<>From raw disc to<br /><em>finished glasses.</em></>}
+              copy="Material makers mould clear round lens discs first, and optical labs then carve your prescription, add coatings, and fit them into your frame."
             />
             <div className="plain-summary-bar">
               <div>
-                <b>Plain-language summary</b>
-                <p>Most prescription labs work from pre-moulded finished or semi-finished blanks rather than raw resin pellets. The expandable notes below outline upstream polymer chemistry and spectral testing for professionals.</p>
+                <b>Simple summary</b>
+                <p>Most eyewear labs start from ready-moulded round lens discs rather than raw plastic beads. Open the notes below if you want to see how those discs are made and tested.</p>
               </div>
               <button type="button" className="toggle-tech-btn" onClick={() => setShowPolymerNotes(v => !v)} aria-expanded={showPolymerNotes}>
-                {showPolymerNotes ? 'Hide upstream polymer details' : 'Show upstream polymer & testing details'}
+                {showPolymerNotes ? 'Hide maker & test notes' : 'Show maker & light-test notes'}
                 {showPolymerNotes ? <Minus size={15} /> : <Plus size={15} />}
               </button>
             </div>
@@ -2023,15 +2023,15 @@ function App() {
             {showPolymerNotes && (
               <>
                 <div className="poly-flow">
-                  <div className="poly-flow-title"><b>Upstream blank moulding overview (supplier stage)</b><span>EDUCATIONAL REFERENCE</span></div>
+                  <div className="poly-flow-title"><b>How blank lens discs are moulded</b><span>EXTRA DETAILS</span></div>
                   <div className="poly-flow-steps">
                     {[
-                      ['01', 'Resin preparation', 'Optical-grade pellets are handled in clean conditions by the blank producer.'],
-                      ['02', 'Drying', 'Moisture control precedes melt processing according to resin supplier guidance.'],
-                      ['03', 'Plasticisation', 'Controlled heat softens the thermoplastic resin for moulding.'],
-                      ['04', 'Injection moulding', 'Precision tooling forms a finished or semi-finished lens blank.'],
-                      ['05', 'Cooling & demoulding', 'Blanks are released under controlled cooling to manage internal stress.'],
-                      ['06', 'Blank inspection', 'Homogeneity, surface quality, and lot traceability are screened before shipping to labs.']
+                      ['01', 'Clean pellets', 'Clear plastic beads are kept dust-free before melting.'],
+                      ['02', 'Warm drying', 'Moisture is gently removed so no tiny bubbles form.'],
+                      ['03', 'Gentle melting', 'Even heat softens the clear plastic for shaping.'],
+                      ['04', 'Press moulding', 'Clean metal moulds press out thick round lens discs.'],
+                      ['05', 'Slow cooling', 'Controlled cooling stops uneven stress inside the plastic.'],
+                      ['06', 'Disc inspection', 'Every batch is checked for crystal clarity before shipping to labs.']
                     ].map(([n, t, d]) => (
                       <article className="poly-flow-card" key={n}><span>{n}</span><b>{t}</b><p>{d}</p></article>
                     ))}
@@ -2039,19 +2039,19 @@ function App() {
                 </div>
                 <div className="polymer-routes">
                   <article>
-                    <span className="eyebrow spectrum-eyebrow">RESIN ORIGIN<i className="spectrum-line" aria-hidden="true" /></span>
-                    <h3>Upstream polymer<br /><em>production.</em></h3>
-                    <p>Optical-grade BPA polycarbonate is produced by chemical resin manufacturers via interfacial polymerisation or melt transesterification. This is an educational summary of upstream material origin, not an operating specification.</p>
+                    <span className="eyebrow spectrum-eyebrow">WHERE THE PLASTIC STARTS<i className="spectrum-line" aria-hidden="true" /></span>
+                    <h3>Making the raw<br /><em>lens plastic.</em></h3>
+                    <p>Chemical makers prepare clear optical-grade polycarbonate pellets before moulding. This note simply explains where the raw lens plastic begins.</p>
                   </article>
                   <article>
-                    <span className="eyebrow spectrum-eyebrow">BLUE-FILTER VALIDATION<i className="spectrum-line" aria-hidden="true" /></span>
-                    <h3>Ask for the curve,<br /><em>not just the colour.</em></h3>
-                    <p>For blue-violet filtering lenses, review measured spectral transmission across 380–780 nm, attenuation band percentage, visible light transmission, residual reflection hue, and durability across the full hard coat and AR stack.</p>
+                    <span className="eyebrow spectrum-eyebrow">CHECKING BLUE LIGHT FILTERS<i className="spectrum-line" aria-hidden="true" /></span>
+                    <h3>Check real test data,<br /><em>not just tint colour.</em></h3>
+                    <p>When comparing blue-light lenses, ask for measured light-blocking graphs showing both how much harsh blue glare is cut and how bright normal vision stays.</p>
                   </article>
                   <article>
                     <span className="eyebrow spectrum-eyebrow">PROGRESSIVE FITTING<i className="spectrum-line" aria-hidden="true" /></span>
-                    <h3>Design and coating<br /><em>are separate choices.</em></h3>
-                    <p>A progressive lens combines distance, corridor, and near zones. Freeform designs may require monocular PD, fitting height, vertex distance, pantoscopic tilt, and face-form wrap — confirmed independently of the coating package.</p>
+                    <h3>Lens shape &amp; coating<br /><em>are separate choices.</em></h3>
+                    <p>Progressive lenses combine distance, screen, and reading zones. Getting your eye spacing and frame fit measured accurately ensures smooth vision, whatever coating you pick.</p>
                   </article>
                 </div>
               </>
@@ -2060,38 +2060,38 @@ function App() {
             <div className="poly-panels">
               <article className="poly-panel">
                 <span className="eyebrow spectrum-eyebrow">TWO BLANK TYPES<i className="spectrum-line" aria-hidden="true" /></span>
-                <h3>Finished or<br /><em>semi-finished?</em></h3>
+                <h3>Ready-made or<br /><em>custom-shaped?</em></h3>
                 <div className="blank-compare">
-                  <div><div className="blank-shape finished" /><b>Finished blank</b><p>Both optical surfaces are pre-formed to standard spherical or aspheric powers for edging.</p></div>
-                  <div><div className="blank-shape semi" /><b>Semi-finished blank</b><p>Front base curve is prepared; the back surface is surfaced in the lab to the exact prescription.</p></div>
+                  <div><div className="blank-shape finished" /><b>Finished disc</b><p>Both sides are already shaped for common standard prescriptions—ready to cut into a frame.</p></div>
+                  <div><div className="blank-shape semi" /><b>Semi-finished disc</b><p>Only the front curve is finished; the back is custom-carved in the lab to match your exact eye test.</p></div>
                 </div>
-                <small>Illustrative cross-section; actual blank geometry varies by supplier.</small>
+                <small>Example side view; exact blank sizes vary by maker.</small>
               </article>
               <article className="poly-panel poly-coat-panel">
-                <span className="eyebrow spectrum-eyebrow">SURFACE ARCHITECTURE<i className="spectrum-line" aria-hidden="true" /></span>
-                <h3>Protection in<br /><em>purposeful layers.</em></h3>
+                <span className="eyebrow spectrum-eyebrow">SURFACE LAYERS<i className="spectrum-line" aria-hidden="true" /></span>
+                <h3>Protection built<br /><em>layer by layer.</em></h3>
                 <div className="mini-stack">
-                  {['Hydrophobic / oleophobic topcoat', 'Anti-reflective multilayer', 'Hard coat', 'Primer (where specified)', 'Polycarbonate substrate'].map((x, i) => (
+                  {['Water & oil repellent coat', 'Anti-glare layers', 'Scratch shield coat', 'Bonding layer (when needed)', 'Clear polycarbonate core'].map((x, i) => (
                     <div className={`mini-layer ml-${i}`} key={x}><span>{x}</span><i /></div>
                   ))}
                 </div>
-                <p className="poly-caption">Schematic stack only. Exact layer sequence and compatibility depend on the confirmed coating system.</p>
+                <p className="poly-caption">Example layer order—exact layers depend on the chosen lens coating package.</p>
               </article>
             </div>
 
             <div className="poly-lower">
               <div className="poly-checks">
-                <span className="eyebrow spectrum-eyebrow">VERIFICATION POINTS<i className="spectrum-line" aria-hidden="true" /></span>
-                <h3>Quality checks that<br />make performance <em>visible.</em></h3>
+                <span className="eyebrow spectrum-eyebrow">LAB QUALITY CHECKS<i className="spectrum-line" aria-hidden="true" /></span>
+                <h3>Checks that keep<br />every lens <em>dependable.</em></h3>
                 <div className="qc-pills">
-                  {['Lensometry / focimeter', 'Progressive layout', 'Spectral transmission', 'Reflectance', 'Coating adhesion', 'Abrasion resistance', 'Humidity exposure', 'Visual inspection', 'Stress / birefringence'].map(x => (
+                  {['Power meter check', 'Zone alignment', 'Light pass-through', 'Glare reduction', 'Coating grip', 'Scratch resistance', 'Heat & humidity test', 'Bright-light inspection', 'Stress check'].map(x => (
                     <span key={x}><Check size={13} />{x}</span>
                   ))}
                 </div>
               </div>
               <div className="poly-compare">
-                <span className="eyebrow spectrum-eyebrow">MATERIAL CONTEXT / INDICATIVE<i className="spectrum-line" aria-hidden="true" /></span>
-                <h3>CR-39, polycarbonate<br />&amp; Trivex</h3>
+                <span className="eyebrow spectrum-eyebrow">QUICK COMPARISON<i className="spectrum-line" aria-hidden="true" /></span>
+                <h3>CR-39, Polycarbonate<br />&amp; Trivex</h3>
                 <div className="table-scroll desktop-compare-table">
                   <table className="compare-table">
                     <thead>
@@ -2131,9 +2131,9 @@ function App() {
           <div className="shell">
             <div className="mfg-home-head">
               <SectionIntro
-                eyebrow="PRESCRIPTION LAB WORKFLOW"
-                title={<>How a prescription<br /><em>lens is made.</em></>}
-                copy="Prescription lenses are typically fabricated from pre-manufactured finished or semi-finished blanks through surfacing, polishing, coating, and edging — click any stage to inspect its full step-by-step guide and images."
+                eyebrow="HOW GLASSES ARE MADE"
+                title={<>How a custom<br /><em>lens is made.</em></>}
+                copy="Custom lenses start from clear round lens blanks and go through precision shaping, polishing, coating, and frame cutting—click any step below for the full photo walkthrough."
               />
               <a
                 href="/manufacturing"
@@ -2166,9 +2166,9 @@ function App() {
               ))}
             </div>
             <div className="manufacturing-notes">
-              <div><span className="eyebrow spectrum-eyebrow">TRANSPARENCY NOTE<i className="spectrum-line" aria-hidden="true" /></span><h3>Blank sourcing vs.<br />lab finishing.</h3></div>
+              <div><span className="eyebrow spectrum-eyebrow">HOW LABS WORK<i className="spectrum-line" aria-hidden="true" /></span><h3>Making raw discs vs.<br />shaping your pair.</h3></div>
               <p>
-                Polycarbonate blanks are typically injection-moulded by upstream blank producers, while conventional CR-39 and high-index blanks are cast-polymerised. Prescription laboratories then surface, coat, edge, and verify each order. Specific supplier capabilities and lab documentation are published per confirmed product.
+                Plastic makers first mould polycarbonate discs or cast CR-39 and high-index blanks. Eye labs then custom-carve, coat, trim, and double-check each pair for your exact eyes and frame.
               </p>
               <a
                 href="/manufacturing"
@@ -2178,7 +2178,7 @@ function App() {
                   navigate('manufacturing', 0);
                 }}
               >
-                Explore all 9 stages with images <ArrowUpRight size={16} />
+                See all 9 steps with photos <ArrowUpRight size={16} />
               </a>
             </div>
           </div>
@@ -2187,28 +2187,28 @@ function App() {
         <section className="quality-section section-pad" id="quality">
           <div className="shell quality-grid">
             <div className="quality-copy">
-              <span className="eyebrow light spectrum-eyebrow">QUALITY, MADE VISIBLE<i className="spectrum-line" aria-hidden="true" /></span>
-              <h2>Trust is built<br />into <em>the checks.</em></h2>
+              <span className="eyebrow light spectrum-eyebrow">QUALITY CHECKS<i className="spectrum-line" aria-hidden="true" /></span>
+              <h2>Trust is built<br />into <em>every check.</em></h2>
               <p>
-                Optical quality is evaluated across power accuracy, surface condition, coating durability, spectral transmission, and batch traceability. Relevant industry standards should be supported by valid test reports for each confirmed product.
+                Every lens is checked for exact prescription strength, clean smooth surfaces, durable coatings, UV light protection, and complete batch records.
               </p>
-              <a className="button button-light" href="#retail-partners">Partner &amp; quality enquiries <ArrowUpRight size={16} /></a>
+              <a className="button button-light" href="#retail-partners">Ask about quality &amp; partners <ArrowUpRight size={16} /></a>
             </div>
             <div className="quality-checks">
               {[
-                ['01', 'Optical power', 'Lensometry / focimeter'],
-                ['02', 'Lens layout', 'Progressive marking & verification'],
-                ['03', 'Surface & dimensions', 'Visual and dimensional inspection'],
-                ['04', 'Material integrity', 'Stress / birefringence inspection'],
-                ['05', 'Coating performance', 'Adhesion, abrasion & reflectance'],
-                ['06', 'Spectral behaviour', 'Transmission and UV verification'],
-                ['07', 'Batch traceability', 'Product and lot documentation']
+                ['01', 'Exact power', 'Digital power meter check'],
+                ['02', 'Zone placement', 'Progressive marks & layout check'],
+                ['03', 'Surface & size', 'Clear finish & thickness inspection'],
+                ['04', 'Hidden stress', 'Polarized internal stress test'],
+                ['05', 'Coating grip', 'Scratch, smudge & glare tests'],
+                ['06', 'Light protection', 'UV and blue-light test checks'],
+                ['07', 'Batch history', 'Full blank-to-frame lot tracking']
               ].map(([n, t, d]) => (
                 <div className="quality-check" key={n}><span>{n}</span><b>{t}</b><small>{d}</small><Check size={15} /></div>
               ))}
             </div>
             <p className="standards-note">
-              Reference standards commonly used in ophthalmic optics include ISO 8980, ISO 14889, and ISO 12312-1. Compliance applies only where backed by current, product-specific test documentation; certificates are not asserted on this page without published evidence.
+              Common eyewear testing rules include ISO 8980, ISO 14889, and ISO 12312-1. Compliance applies only where backed by official test reports for each confirmed product.
             </p>
           </div>
         </section>
@@ -2223,21 +2223,21 @@ function App() {
           <div className="pro-banner-shade" />
           <div className="shell pro-banner-grid">
             <div className="pro-banner-copy">
-              <span className="eyebrow light spectrum-eyebrow">FOR EYE CARE PROFESSIONALS<i className="spectrum-line" aria-hidden="true" /></span>
+              <span className="eyebrow light spectrum-eyebrow">FOR OPTICAL STORES &amp; OPTICIANS<i className="spectrum-line" aria-hidden="true" /></span>
               <h2>CLARYX lenses, closer to you.</h2>
               <p>
-                Partner with CLARYX for clear lens education, transparent substrate guidance, and consistent verification standards across every optical collection.
+                Work with CLARYX for easy-to-share lens guides, clear material comparisons, and steady quality checks across every frame style.
               </p>
             </div>
             <div className="pro-banner-actions">
               <a className="pro-action-col" href="#materials">
                 <Users size={24} />
-                <b>SUBSTRATE LIBRARY</b>
+                <b>LENS MATERIALS</b>
                 <ArrowRight size={15} />
               </a>
               <a className="pro-action-col" href="#knowledge">
                 <FileText size={24} />
-                <b>TECHNICAL MANUALS</b>
+                <b>PDF GUIDES</b>
                 <ArrowRight size={15} />
               </a>
               <a
@@ -2249,7 +2249,7 @@ function App() {
                 }}
               >
                 <Handshake size={24} />
-                <b>LAB WORKFLOW</b>
+                <b>HOW LENSES ARE MADE</b>
                 <ArrowRight size={15} />
               </a>
               <a className="pro-action-col" href="#quality">
@@ -2264,25 +2264,25 @@ function App() {
         <section className="knowledge-section section-pad" id="knowledge">
           <div className="shell">
             <SectionIntro
-              eyebrow="KNOWLEDGE, SHARED"
+              eyebrow="LEARNING CENTRE"
               title={<>Good questions lead<br />to <em>clearer choices.</em></>}
-              copy="A practical resource for optical materials, lens design terminology, and reference documentation."
+              copy="A friendly guide to lens words, materials, and downloadable reference booklets."
             />
             <div className="knowledge-grid">
               <div className="knowledge-feature">
                 <div className="knowledge-visual"><div className="knowledge-lens" /><span>OPTICAL<br />KNOWLEDGE</span><ArrowUpRight size={22} /></div>
                 <div className="knowledge-feature-copy">
-                  <span className="eyebrow spectrum-eyebrow">FIELD GUIDE / 01<i className="spectrum-line" aria-hidden="true" /></span>
-                  <h3>A practical guide<br />to lens materials.</h3>
-                  <p>Start with the factors behind material selection — refractive index, Abbe dispersion, weight, and frame fit.</p>
-                  <a href="#materials" className="text-link">Explore material library <ArrowRight size={16} /></a>
+                  <span className="eyebrow spectrum-eyebrow">QUICK GUIDE / 01<i className="spectrum-line" aria-hidden="true" /></span>
+                  <h3>A simple guide<br />to picking lenses.</h3>
+                  <p>Learn the four things that matter most—thickness, sharpness, lightness, and how strong a lens stays in your frame.</p>
+                  <a href="#materials" className="text-link">See lens materials <ArrowRight size={16} /></a>
                 </div>
               </div>
               <div className="glossary">
                 <div className="glossary-head">
                   <div>
-                    <span className="eyebrow spectrum-eyebrow">THE GLOSSARY<i className="spectrum-line" aria-hidden="true" /></span>
-                    <h3>Optics, in plain words.</h3>
+                    <span className="eyebrow spectrum-eyebrow">WORD GUIDE<i className="spectrum-line" aria-hidden="true" /></span>
+                    <h3>Lens terms, in plain words.</h3>
                   </div>
                   <label className="glossary-search">
                     <Search size={15} />
@@ -2319,8 +2319,8 @@ function App() {
           <div className="shell faq-grid">
             <div>
               <span className="eyebrow spectrum-eyebrow">GOOD TO KNOW<i className="spectrum-line" aria-hidden="true" /></span>
-              <h2>Clear answers.<br /><em>Better vision.</em></h2>
-              <p>Browse the materials, lens designs, and coatings sections for more optical guidance.</p>
+              <h2>Simple answers.<br /><em>Clearer vision.</em></h2>
+              <p>Browse our materials, lens styles, and coatings guides above to learn more.</p>
             </div>
             <FAQ />
           </div>

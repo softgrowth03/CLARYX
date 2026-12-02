@@ -9,31 +9,31 @@ export const materials = [
     numericIndex: 1.498,
     numericAbbe: 58,
     numericDensity: 1.32,
-    family: 'Thermoset polymer',
+    family: 'Standard hard plastic',
     abbe: '≈ 58',
     density: '≈ 1.32 g/cm³',
-    tag: 'Everyday clarity',
-    copy: 'A familiar optical resin with good clarity and relatively low chromatic dispersion.',
-    overview: 'CR-39 (allyl diglycol carbonate) is a classic thermoset optical resin formed by cast polymerisation. It has been the benchmark everyday ophthalmic lens substrate for decades due to its crisp optical purity and easy tintability.',
+    tag: 'Crisp everyday view',
+    copy: 'A classic clear plastic lens known for sharp sight and very little colour blur.',
+    overview: 'CR-39 is a trusted everyday plastic lens made by pouring liquid resin into clean glass moulds. It has been a favourite for decades because it gives very sharp, natural sight and takes sun tints smoothly.',
     lensEffects: {
-      thickness: 'With a 1.498 refractive index, light bends more gently than in high-index materials, producing noticeably thicker edges or centres on higher prescriptions (above ±3.00 D).',
-      clarity: 'An Abbe number around 58 keeps chromatic dispersion very low — meaning minimal colour fringing even toward the lens periphery.',
-      weight: 'Density (~1.32 g/cm³) is moderate; comfortable for mild-to-moderate prescriptions, though heavier than polycarbonate or Trivex in thick powers.',
-      impact: 'Suitable for everyday full-rim eyewear, but lower impact toughness than polycarbonate or Trivex; generally not preferred for rimless drill-mounts.',
-      treatments: 'Accepts hard coats, anti-reflective multilayers, and uniform or gradient tints well; standard CR-39 typically needs an added UV treatment for full 380–400 nm blocking.'
+      thickness: 'At 1.498 index, it bends light gently, so stronger prescriptions (above ±3.00 D) look noticeably thicker at the edges or centre.',
+      clarity: 'An Abbe score around 58 keeps sight very crisp, with almost no rainbow colour edges even near the sides of the lens.',
+      weight: 'Medium weight (~1.32 g/cm³). Feels comfortable in mild prescriptions, though heavier than polycarbonate or Trivex in high powers.',
+      impact: 'Strong enough for everyday full-rim frames, but less tough than polycarbonate or Trivex; not ideal for rimless frames.',
+      treatments: 'Takes scratch coats, anti-glare layers, and sun tints easily. Needs an added UV treatment for full sun-ray blocking.'
     },
-    bestFor: ['Low to mild prescriptions (±0.25 D to ±2.50 D)', 'Wearers sensitive to peripheral colour fringing', 'Full-rim frames and tinted sun lenses'],
-    watchOuts: ['Becomes thicker in higher prescriptions', 'Not recommended where high impact resistance or drill-mount rims are required'],
+    bestFor: ['Mild prescriptions (±0.25 D to ±2.50 D)', 'People who want very clean, sharp side vision', 'Full-rim glasses and tinted sunglasses'],
+    watchOuts: ['Looks thicker in stronger prescriptions', 'Not the best choice for rimless frames or sports safety'],
     dimensions: {
       blankDia: '65 / 70 / 75 mm',
       centerMin: '1.8 mm',
       edgeMinus4: '5.8 mm',
       edgePlus4: '4.9 mm',
-      slimNote: 'Baseline 1.498 reference'
+      slimNote: 'Standard 1.498 thickness'
     },
     images: [
-      { id: '/images/mat-cr39-1.jpg', alt: 'Classic round tortoiseshell optical eyeglasses with CR-39 resin lenses on natural linen', caption: 'Everyday single-vision clarity with minimal peripheral colour dispersion.' },
-      { id: '/images/mat-cr39-2.jpg', alt: 'Full-rim round black optical frames resting above an open reading book', caption: 'Full-rim frame pairing ideal for standard 1.498 CR-39 substrates.' }
+      { id: '/images/mat-cr39-1.jpg', alt: 'Classic round tortoiseshell glasses with clear CR-39 lenses on fabric', caption: 'Crisp everyday clarity with minimal colour blur at the edges.' },
+      { id: '/images/mat-cr39-2.jpg', alt: 'Full-rim round black glasses resting above an open book', caption: 'Full-rim frame style that pairs well with standard 1.498 CR-39 lenses.' }
     ],
     video: null
   },
@@ -44,31 +44,31 @@ export const materials = [
     numericIndex: 1.53,
     numericAbbe: 44,
     numericDensity: 1.11,
-    family: 'Urethane-based thermoset',
+    family: 'Light impact-safe plastic',
     abbe: '≈ 43–45',
     density: '≈ 1.11 g/cm³',
-    tag: 'Lightweight resilience',
-    copy: 'A lightweight material with good impact performance and a higher Abbe value than polycarbonate.',
-    overview: 'Trivex is a urethane-based pre-polymer cast as a thermoset resin. It combines high impact resistance and featherweight density (~1.11 g/cm³) with noticeably cleaner optics than standard polycarbonate.',
+    tag: 'Featherlight & tough',
+    copy: 'A very light, shatter-resistant lens that gives clearer sight than standard polycarbonate.',
+    overview: 'Trivex is a modern cast plastic built to be both super light (~1.11 g/cm³) and impact-tough, while still keeping vision clearer and sharper than polycarbonate.',
     lensEffects: {
-      thickness: 'At ~1.53 refractive index, lenses are slightly thinner than CR-39 and slightly thicker than polycarbonate at identical powers.',
-      clarity: 'Abbe number of 43–45 provides crisp central and peripheral clarity with substantially lower chromatic aberration than polycarbonate.',
-      weight: 'One of the lowest densities in ophthalmic optics (~1.11 g/cm³), making finished lenses feel remarkably light on the bridge.',
-      impact: 'Very high tensile strength and shatter resistance, holding drill holes cleanly without stress cracking in rimless and semi-rimless frames.',
-      treatments: 'Naturally blocks UV radiation and pairs well with hard coats, anti-reflective stacks, and photochromic treatments.'
+      thickness: 'At ~1.53 index, lenses sit slightly thinner than CR-39 and a touch thicker than polycarbonate for the same power.',
+      clarity: 'An Abbe score of 43–45 keeps both centre and side vision sharp, with far less colour fringing than polycarbonate.',
+      weight: 'One of the lightest lens materials made (~1.11 g/cm³), so frames feel gentle on your nose all day.',
+      impact: 'Very strong against hits and drops. Holds screw and drill holes cleanly without cracking in rimless frames.',
+      treatments: 'Blocks UV light naturally and works smoothly with scratch coats, anti-glare layers, and light-changing tints.'
     },
-    bestFor: ['Rimless drill-mount and semi-rimless frames', 'Active wearers, safety, and children’s eyewear', 'Mild to moderate prescriptions prioritising crisp optics and low weight'],
-    watchOuts: ['Noticeably thicker than 1.60/1.67 in strong prescriptions above ±4.00 D'],
+    bestFor: ['Rimless and half-rim frames', 'Kids, active lifestyles, and safety glasses', 'Mild-to-medium prescriptions needing low weight and crisp sight'],
+    watchOuts: ['Edges still get thicker than 1.60 or 1.67 in strong powers above ±4.00 D'],
     dimensions: {
       blankDia: '65 / 70 / 75 mm',
       centerMin: '1.3 mm',
       edgeMinus4: '5.2 mm',
       edgePlus4: '4.4 mm',
-      slimNote: '~10% thinner profile vs 1.498'
+      slimNote: '~10% thinner than CR-39'
     },
     images: [
-      { id: '/images/mat-trivex-1.jpg', alt: 'Featherweight titanium rimless drill-mounted Trivex eyewear floating over a clean white plinth', caption: 'Featherweight 1.11 g/cm³ density reduces pressure for all-day rimless wear.' },
-      { id: '/images/mat-trivex-2.jpg', alt: 'Rimless titanium glasses beside a stainless optical caliper on brushed anodized aluminium', caption: 'Balanced Abbe 43–45 clarity and high drill-hole tensile strength.' }
+      { id: '/images/mat-trivex-1.jpg', alt: 'Featherlight rimless Trivex glasses on a clean white stand', caption: 'Ultra-light 1.11 g/cm³ material reduces nose pressure in rimless frames.' },
+      { id: '/images/mat-trivex-2.jpg', alt: 'Rimless glasses beside a measuring gauge on brushed metal', caption: 'Crisp Abbe 43–45 clarity paired with strong drill-hole durability.' }
     ],
     video: null
   },
@@ -79,31 +79,31 @@ export const materials = [
     numericIndex: 1.56,
     numericAbbe: 38,
     numericDensity: 1.28,
-    family: 'Index category; chemistry varies',
-    abbe: 'Varies by formulation',
-    density: 'Varies by formulation',
-    tag: 'A balanced profile',
-    copy: 'An index category used for value-oriented options. Chemistry and performance vary by supplier.',
-    overview: 'Mid-index (≈ 1.56) is a broad commercial category covering cast thermoset formulations positioned between CR-39 (1.498) and 1.60 high-index resins. Because exact monomer chemistry varies by producer, verifying the supplier datasheet is essential.',
+    family: 'Value mid-thin plastic',
+    abbe: 'Varies by brand',
+    density: 'Varies by brand',
+    tag: 'Everyday slim step-up',
+    copy: 'A budget-friendly step thinner than CR-39. Exact quality varies by maker.',
+    overview: 'Mid-index (~1.56) lenses sit between basic CR-39 (1.498) and 1.60 high-index lenses. Because different factories use slightly different mixes, checking the brand’s spec sheet is always smart.',
     lensEffects: {
-      thickness: 'Bends light slightly stronger than CR-39, offering modest edge/centre slimming on mild-to-moderate prescriptions.',
-      clarity: 'Abbe value varies by formulation (commonly mid-30s to low-40s), offering a practical compromise between thickness and dispersion.',
-      weight: 'Density is similar to CR-39; slightly thinner profiles can modestly trim total lens mass.',
-      impact: 'Standard mid-index resins are generally less impact-resistant than polycarbonate or Trivex and suit full-rim frames best.',
-      treatments: 'Hard coating and AR treatments are recommended to protect surface durability and reduce reflections.'
+      thickness: 'Bends light a bit faster than CR-39, trimming mild edge or centre thickness without jumping up in cost.',
+      clarity: 'Abbe clarity is usually in the mid-30s to low-40s — a practical balance between slimness and clear vision.',
+      weight: 'Similar weight to CR-39, with a slightly slimmer shape.',
+      impact: 'Best suited for full-rim frames; less tough against impacts than polycarbonate or Trivex.',
+      treatments: 'Pairs best with a scratch-resistant hard coat and anti-glare coating for clearer daily wear.'
     },
-    bestFor: ['Everyday full-rim single vision or reading glasses', 'Low-to-moderate prescriptions seeking modest thinning over CR-39'],
-    watchOuts: ['Properties differ significantly across suppliers — check exact Abbe, UV cut-off, and tensile strength on the datasheet'],
+    bestFor: ['Everyday full-rim single-vision or reading glasses', 'Mild prescriptions wanting a small slimming upgrade over CR-39'],
+    watchOuts: ['Quality and UV blocking vary across makers — check exact spec sheet details'],
     dimensions: {
       blankDia: '65 / 70 / 72 mm',
       centerMin: '1.5 mm',
       edgeMinus4: '5.0 mm',
       edgePlus4: '4.3 mm',
-      slimNote: '~14% thinner profile vs 1.498'
+      slimNote: '~14% thinner than CR-39'
     },
     images: [
-      { id: '/images/mat-156-1.jpg', alt: 'Dark acetate rectangular mid-index prescription glasses beside an aluminum case on stone', caption: 'Mid-index options fit everyday full-rim optical collections cleanly.' },
-      { id: '/images/mat-156-2.jpg', alt: 'Translucent amber full-rim acetate optical glasses on crisp white studio ground', caption: 'Verify formulation-specific optical and UV properties per supplier datasheet.' }
+      { id: '/images/mat-156-1.jpg', alt: 'Dark rectangular mid-index glasses beside a slim case on stone', caption: 'Mid-index lenses suit everyday full-rim frames cleanly.' },
+      { id: '/images/mat-156-2.jpg', alt: 'Clear amber full-rim glasses on white studio background', caption: 'Check exact brand sheet for UV cut-off and clarity ratings.' }
     ],
     video: null
   },
@@ -114,31 +114,31 @@ export const materials = [
     numericIndex: 1.586,
     numericAbbe: 30,
     numericDensity: 1.21,
-    family: 'Thermoplastic polymer',
+    family: 'Impact-proof moulded plastic',
     abbe: '≈ 30–31',
     density: '≈ 1.20–1.22 g/cm³',
-    tag: 'Impact-ready design',
-    copy: 'A lightweight thermoplastic with high impact resistance and strong intrinsic UV absorption.',
-    overview: 'Optical-grade polycarbonate is an amorphous thermoplastic formed by precision injection moulding into finished or semi-finished blanks. It is widely used for impact-demanding, thin, and lightweight eyewear.',
+    tag: 'Built for impact',
+    copy: 'A thin, lightweight, shatter-resistant lens that blocks UV light naturally.',
+    overview: 'Polycarbonate is a tough, lightweight lens moulded under heat. It resists cracking under hard hits, making it a go-to choice for active wear, kids’ glasses, and slim everyday frames.',
     lensEffects: {
-      thickness: 'A 1.586 refractive index noticeably reduces lens edge and centre thickness compared to CR-39, keeping profiles sleek in moderate prescriptions.',
-      clarity: 'An Abbe number of 30–31 means higher chromatic dispersion — sensitive wearers with strong prescriptions may notice slight colour fringing off-axis.',
-      weight: 'Low density (1.20–1.22 g/cm³) combined with thinner geometry makes polycarbonate substantially lighter than CR-39.',
-      impact: 'Very high impact resistance; resists shattering under shock and is widely specified for active, paediatric, and protective eyewear.',
-      treatments: 'Intrinsically absorbs UV light; because bare polycarbonate is relatively soft, a factory-validated primer and hard coat are essential before AR coating.'
+      thickness: 'Its 1.586 index trims edge and centre thickness well compared to CR-39 in mild-to-medium prescriptions.',
+      clarity: 'Lower Abbe score (30–31) means strong prescriptions can show slight colour fringes when looking far off to the sides.',
+      weight: 'Light (~1.20–1.22 g/cm³) and thinner, feeling noticeably lighter than standard CR-39.',
+      impact: 'Very shatter-resistant; ideal for children, sports, and protective eyewear.',
+      treatments: 'Blocks UV naturally. Because bare polycarbonate is soft, it must have a factory hard coat to stop scratches.'
     },
-    bestFor: ['Children’s, sports, and protective eyewear', 'Moderate prescriptions needing thinner, lightweight lenses', 'Semi-rimless frames (with proper edge finishing)'],
-    watchOuts: ['Requires hard coat for scratch resistance', 'Lower Abbe number (30–31) can create peripheral dispersion in high powers'],
+    bestFor: ['Children, sports, and safety glasses', 'Moderate prescriptions wanting thin, light lenses', 'Half-rim frames with smooth edge finishing'],
+    watchOuts: ['Always needs a hard coat to prevent scratches', 'Lower Abbe score (30–31) may show slight side colour blur in high powers'],
     dimensions: {
       blankDia: '65 / 70 / 75 mm',
       centerMin: '1.3 mm',
       edgeMinus4: '4.7 mm',
       edgePlus4: '4.1 mm',
-      slimNote: '~19% thinner profile vs 1.498'
+      slimNote: '~19% thinner than CR-39'
     },
     images: [
-      { id: '/images/mat-poly-1.jpg', alt: 'Clear high-impact polycarbonate wrap optical eyewear on dark slate stone', caption: 'Sleek impact-ready lens profile combining 1.586 index with low density.' },
-      { id: '/images/mat-poly-2.jpg', alt: 'Interchangeable tinted and clear shatter-resistant polycarbonate shield lenses', caption: 'High shatter resistance requiring primer and hard coat for surface durability.' }
+      { id: '/images/mat-poly-1.jpg', alt: 'Clear shatter-resistant wrap glasses on dark stone', caption: 'Tough 1.586 index lens combining slim look with light weight.' },
+      { id: '/images/mat-poly-2.jpg', alt: 'Clear and tinted shatter-resistant shield lenses', caption: 'High impact protection finished with a hard scratch coat.' }
     ],
     video: null
   },
@@ -149,31 +149,31 @@ export const materials = [
     numericIndex: 1.60,
     numericAbbe: 41,
     numericDensity: 1.30,
-    family: 'Trade-grade resin',
+    family: 'High-index clear plastic',
     abbe: '≈ 41',
     density: '≈ 1.30 g/cm³',
-    tag: 'High-index polymer',
-    copy: 'A trade-grade high-index resin often chosen for a balance of thickness reduction and optical performance.',
-    overview: 'MR-8 (1.60 thiourethane-based thermoset resin) is an industry-respected high-index substrate engineered to pair meaningful lens thinning with higher Abbe clarity and strong tensile toughness.',
+    tag: 'Thin & crystal clear',
+    copy: 'A popular 1.60 lens chosen for giving both a slim look and sharp vision.',
+    overview: 'MR-8 is a high-grade 1.60 lens material built to give strong prescriptions a much slimmer edge while keeping clarity crisp and frames durable.',
     lensEffects: {
-      thickness: 'At 1.60 index, lenses become visibly slimmer than CR-39 and Trivex across moderate-to-high prescriptions.',
-      clarity: 'With an Abbe value near 41, MR-8 avoids the heavy colour dispersion common in 1.586 polycarbonate while maintaining a 1.60 slim profile.',
-      weight: 'Despite a 1.30 g/cm³ density, the reduced lens volume keeps finished frames balanced and comfortable.',
-      impact: 'High tensile strength supports grooved semi-rimless and drilled rimless frames reliably.',
-      treatments: 'Bonds cleanly with multi-layer AR, hydrophobic, and UV-blocking treatments; essential to apply AR to offset higher surface reflectance.'
+      thickness: 'At 1.60 index, lenses stay visibly thinner than CR-39 and Trivex across medium-to-strong prescriptions.',
+      clarity: 'A strong Abbe score (~41) gives much cleaner side vision than polycarbonate while staying slim.',
+      weight: 'Even at ~1.30 g/cm³, using less edge plastic keeps finished glasses balanced and light.',
+      impact: 'Strong and flexible enough to hold grooved half-rim and drilled rimless frames safely.',
+      treatments: 'Bonds cleanly with anti-glare, water-repelling, and UV layers. Anti-glare coating is important to reduce surface shine.'
     },
-    bestFor: ['Moderate to moderately high prescriptions (±3.00 D to ±6.00 D)', 'Rimless and semi-rimless designer frames', 'Wearers upgrading from polycarbonate for sharper peripheral optics'],
-    watchOuts: ['Higher surface reflection than CR-39 if left uncoated — always pair with a quality AR coating'],
+    bestFor: ['Medium-to-strong prescriptions (±3.00 D to ±6.00 D)', 'Rimless and half-rim frames', 'Upgrading from polycarbonate for sharper side sight'],
+    watchOuts: ['Reflects more surface glare if left uncoated — always add anti-glare coating'],
     dimensions: {
       blankDia: '65 / 70 / 75 mm',
       centerMin: '1.3 mm',
       edgeMinus4: '4.5 mm',
       edgePlus4: '3.9 mm',
-      slimNote: '~22% thinner profile vs 1.498'
+      slimNote: '~22% thinner than CR-39'
     },
     images: [
-      { id: '/images/mat-mr8-1.jpg', alt: 'Minimalist matte steel semi-rimless nylor eyeglasses with green-blue MR-8 AR reflection', caption: 'Balanced 1.60 thinning paired with clean ≈41 Abbe clarity.' },
-      { id: '/images/mat-mr8-2.jpg', alt: 'Rectangular metal optical frame casting crisp optical shadow refraction on warm surface', caption: 'Strong thiourethane tensile strength suited to sleek semi-rimless mounts.' }
+      { id: '/images/mat-mr8-1.jpg', alt: 'Minimalist metal half-rim glasses with soft blue-green anti-glare sheen', caption: 'Slim 1.60 profile paired with clear ≈41 Abbe vision.' },
+      { id: '/images/mat-mr8-2.jpg', alt: 'Rectangular metal glasses casting clean light refraction on warm background', caption: 'Durable strength made for slim half-rim and rimless mounts.' }
     ],
     video: null
   },
@@ -184,31 +184,31 @@ export const materials = [
     numericIndex: 1.67,
     numericAbbe: 31,
     numericDensity: 1.36,
-    family: 'MR-7 / MR-10 grade varies',
+    family: 'Slim high-index plastic',
     abbe: '≈ 30–32',
     density: '≈ 1.35–1.37 g/cm³',
-    tag: 'Thinner lens potential',
-    copy: 'A high-index category used to reduce lens thickness. Exact properties differ by grade.',
-    overview: '1.67 high-index resins (such as MR-7 and MR-10 thiourethane grades) are designed for stronger prescriptions where lens thickness, edge protrusion, and eye magnification/minification need meaningful reduction.',
+    tag: 'Much thinner edges',
+    copy: 'A high-index lens built to slim down thicker prescriptions. Feel varies by brand grade.',
+    overview: '1.67 high-index lenses bend light strongly so people with higher prescriptions avoid thick lens edges or oversized eye appearance in frames.',
     lensEffects: {
-      thickness: 'Substantially bends light at 1.67 index, creating dramatically flatter curves and thinner edges on high minus or plus powers.',
-      clarity: 'Abbe number sits around 30–32, so accurate optical centration (PD and fitting height) and proper frame sizing help keep peripheral vision sharp.',
-      weight: 'Higher density (~1.36 g/cm³) is offset by much smaller lens edge volume in high prescriptions.',
-      impact: 'Good tensile strength in MR-10/MR-7 grades when properly edged and polished; confirm drill-mount suitability by exact resin grade.',
-      treatments: 'Higher refractive index increases natural surface reflection (~6% per surface uncoated), making an anti-reflective coating strongly recommended.'
+      thickness: 'High 1.67 light bending creates flatter curves and much thinner edges on strong minus or plus powers.',
+      clarity: 'Abbe score around 30–32 means careful eye measurements and well-sized frames help keep side vision crisp.',
+      weight: 'Although slightly denser (~1.36 g/cm³), removing thick edges keeps high-power glasses light overall.',
+      impact: 'Good everyday toughness; confirm rimless compatibility by specific resin grade.',
+      treatments: 'Higher index reflects more surface light (~6% uncoated), so anti-glare coating is strongly recommended.'
     },
-    bestFor: ['High prescriptions (±4.00 D to ±8.00 D)', 'Reducing "coke-bottle" edge rings or magnification appearance', 'Sleek metal and acetate frames'],
-    watchOuts: ['Uncoated 1.67 lenses show noticeable reflections — AR coating is essential', 'Lower Abbe requires accurate fitting'],
+    bestFor: ['Strong prescriptions (±4.00 D to ±8.00 D)', 'Trimming thick outer lens rings or magnified eyes', 'Slim metal and acetate frames'],
+    watchOuts: ['Noticeable reflections without anti-glare coating', 'Needs accurate eye centring for crisp side vision'],
     dimensions: {
       blankDia: '65 / 70 / 75 mm',
       centerMin: '1.2 mm',
       edgeMinus4: '4.0 mm',
       edgePlus4: '3.6 mm',
-      slimNote: '~31% thinner profile vs 1.498'
+      slimNote: '~31% thinner than CR-39'
     },
     images: [
-      { id: '/images/mat-167-1.jpg', alt: 'Macro angle of ultra-thin 1.67 high-index lens bevels mounted in brushed metal rimless frames', caption: 'High 1.67 refractive bending reduces lens edge bulk in strong prescriptions.' },
-      { id: '/images/mat-167-2.jpg', alt: 'Slim metallic double-bridge optical eyewear resting flat over technical paperwork', caption: 'Pairs with anti-reflective multilayers to control higher-index reflectance.' }
+      { id: '/images/mat-167-1.jpg', alt: 'Close view of ultra-thin 1.67 lenses mounted in brushed metal rimless frames', caption: '1.67 light bending trims bulk in stronger prescriptions.' },
+      { id: '/images/mat-167-2.jpg', alt: 'Slim double-bridge metal glasses lying over technical sheet', caption: 'Works best with anti-glare layers to cut extra surface reflection.' }
     ],
     video: null
   },
@@ -219,31 +219,31 @@ export const materials = [
     numericIndex: 1.74,
     numericAbbe: 33,
     numericDensity: 1.47,
-    family: 'MR-174 trade grade',
+    family: 'Ultra-slim 1.74 plastic',
     abbe: '≈ 32–33',
     density: '≈ 1.47 g/cm³',
-    tag: 'High prescription focus',
-    copy: 'An ultra-high-index resin for thinner profiles; its higher density means it is not automatically lighter.',
-    overview: '1.74 ultra-high-index (MR-174) represents one of the highest-index organic optical resins commercially available, engineered specifically for very strong prescriptions where edge thickness is the primary aesthetic and ergonomic challenge.',
+    tag: 'Slimmest plastic option',
+    copy: 'Our thinnest plastic lens for very high prescriptions — note that higher density means it is not always lighter on mild powers.',
+    overview: '1.74 ultra-high-index is among the slimmest optical plastics available, made especially for very strong prescriptions where keeping edges thin matters most.',
     lensEffects: {
-      thickness: 'Maximum organic light-bending capability (1.74), producing the slimmest possible plastic lens profile for very strong myopia or hyperopia.',
-      clarity: 'Abbe number of 32–33; works best when paired with aspheric/atoric optical design and smaller, well-centred frames to minimise peripheral distortion.',
-      weight: 'Higher density (~1.47 g/cm³) means weight savings are only realised on genuinely high powers where edge thickness drops substantially.',
-      impact: 'More brittle than 1.60 or Trivex; best mounted in sturdy full-rim frames rather than drilled rimless frames.',
-      treatments: 'High natural reflectivity requires multi-layer AR coating and hard coat; tinting options are often more limited than CR-39.'
+      thickness: 'Bends light strongly at 1.74 index, delivering the thinnest plastic lens profile for very strong nearsighted or farsighted eyes.',
+      clarity: 'Abbe score of 32–33; works best with flatter aspheric shaping and smaller frames so side views stay clean.',
+      weight: 'Higher material density (~1.47 g/cm³) means weight savings mostly show up in genuinely strong prescriptions where edges shrink a lot.',
+      impact: 'Less flexible than 1.60 or Trivex; best fitted inside sturdy full-rim frames rather than drilled rimless frames.',
+      treatments: 'Reflects more light naturally, so a quality hard coat and multi-layer anti-glare coat are a must.'
     },
-    bestFor: ['Very strong prescriptions (above ±6.00 D)', 'Minimising thick edges in compact full-rim frames'],
-    watchOuts: ['Not lighter than 1.60 on mild prescriptions', 'Generally unsuitable for drill-mount rimless frames; AR coating is mandatory for clarity'],
+    bestFor: ['Very strong prescriptions (above ±6.00 D)', 'Keeping thick edges subtle in compact full-rim frames'],
+    watchOuts: ['Not lighter than 1.60 for mild prescriptions', 'Not suited to drilled rimless frames; anti-glare coating is required'],
     dimensions: {
       blankDia: '65 / 70 / 75 mm',
       centerMin: '1.1 mm',
       edgeMinus4: '3.6 mm',
       edgePlus4: '3.3 mm',
-      slimNote: '~38% thinner profile vs 1.498'
+      slimNote: '~38% thinner than CR-39'
     },
     images: [
-      { id: '/images/mat-174-1.jpg', alt: 'Compact wire-frame eyeglasses alongside an ultra-thin bare 1.74 lens disc showing AR sheen on dark slate', caption: '1.74 refractive bending delivers maximum slimming for compact full-rim frames.' },
-      { id: '/images/mat-174-2.jpg', alt: 'Split visual comparison showing untreated reflective glass beside clear multi-layer AR coated optics', caption: 'Anti-reflective coatings are essential on 1.74 substrates to maximise light transmission.' }
+      { id: '/images/mat-174-1.jpg', alt: 'Wire-frame glasses next to a thin 1.74 lens disc showing anti-glare sheen on dark slate', caption: '1.74 bending gives the slimmest plastic edge in small full-rim frames.' },
+      { id: '/images/mat-174-2.jpg', alt: 'Side-by-side glass glare comparison showing uncoated reflections versus clear anti-glare optics', caption: 'Multi-layer anti-glare coating keeps 1.74 lenses clear and bright.' }
     ],
     video: null
   },
@@ -254,31 +254,31 @@ export const materials = [
     numericIndex: 1.523,
     numericAbbe: 59,
     numericDensity: 2.54,
-    family: 'Inorganic glass',
+    family: 'Natural mineral glass',
     abbe: '≈ 59',
     density: '≈ 2.54 g/cm³',
-    tag: 'Classic optics',
-    copy: 'An inorganic optical material with high surface hardness and optical quality, balanced against greater weight and brittleness.',
-    overview: 'Ophthalmic crown glass (1.523) is an inorganic silica-based optical material. Though largely replaced by lighter polymers for everyday wear, it remains unmatched in natural surface hardness and optical Abbe clarity.',
+    tag: 'Classic sharp glass',
+    copy: 'Real optical glass with top scratch resistance and sharp clarity, though heavier and breakable.',
+    overview: 'Real crown glass (1.523) offers the hardest natural surface and sharpest colour clarity available, though lighter plastics have replaced it for most active everyday glasses.',
     lensEffects: {
-      thickness: 'Standard 1.523 crown glass produces profiles similar to CR-39 (high-index mineral glass variants exist separately for very high powers).',
-      clarity: 'Highest Abbe number (~59) among common ophthalmic substrates — virtually free of chromatic colour fringing.',
-      weight: 'Density of ~2.54 g/cm³ is nearly twice as heavy as CR-39 and more than double Trivex, creating noticeable nose-pad weight.',
-      impact: 'Rigid and brittle; can shatter on sharp impact unless chemically or thermally toughened, making it unsuitable for sports, kids, or rimless frames.',
-      treatments: 'Naturally scratch-resistant surface; accepts vacuum-deposited AR coatings and mineral photochromic formulations cleanly.'
+      thickness: 'Standard 1.523 glass is similar in thickness to CR-39.',
+      clarity: 'Highest Abbe clarity score (~59) among everyday lenses — crisp view with virtually zero colour fringes.',
+      weight: 'Noticeably heavy (~2.54 g/cm³) — nearly double CR-39 and over twice Trivex, which can press on the nose.',
+      impact: 'Hard and brittle; can break on strong impact, so avoid for sports, kids, or rimless glasses.',
+      treatments: 'Resists scratches naturally and pairs cleanly with anti-glare and sun-darkening glass treatments.'
     },
-    bestFor: ['Wearers prioritising maximum natural scratch resistance and Abbe clarity', 'High-heat or dusty environments where polymer surfaces wear rapidly'],
-    watchOuts: ['Significantly heavier on the face', 'Lower impact safety than organic resins — avoid for active wear or children'],
+    bestFor: ['Dusty or high-heat workplaces where plastic scratches fast', 'Wearers who want maximum natural scratch resistance and crisp sight'],
+    watchOuts: ['Heavy to wear all day', 'Less impact-safe than plastic lenses — not for kids or sports'],
     dimensions: {
       blankDia: '60 / 65 / 70 mm',
       centerMin: '2.0 mm',
       edgeMinus4: '5.7 mm',
       edgePlus4: '4.8 mm',
-      slimNote: '1.523 optical crown glass'
+      slimNote: '1.523 standard optical glass'
     },
     images: [
-      { id: '/images/mat-glass-1.jpg', alt: 'Heritage round tortoiseshell frames beside polished clear mineral crown glass lens blanks on travertine stone', caption: 'Classic optical clarity with ≈59 Abbe number and high natural hardness.' },
-      { id: '/images/mat-glass-2.jpg', alt: 'Precision optical crown glass prism splitting light rays cleanly across dark studio backdrop', caption: 'Exceptional refractive purity balanced against higher ≈2.54 g/cm³ glass mass.' }
+      { id: '/images/mat-glass-1.jpg', alt: 'Classic tortoiseshell glasses next to clear polished glass lens blanks on stone', caption: 'Pure clarity (Abbe ≈ 59) with naturally hard glass surface.' },
+      { id: '/images/mat-glass-2.jpg', alt: 'Clean optical glass prism splitting light rays across a dark background', caption: 'Crisp light clarity balanced against heavier ≈2.54 g/cm³ weight.' }
     ],
     video: null
   },
@@ -289,64 +289,64 @@ export const materials = [
     numericIndex: 1.49,
     numericAbbe: 56,
     numericDensity: 1.18,
-    family: 'Thermoplastic polymer',
+    family: 'Clear acrylic plastic',
     abbe: 'Varies',
     density: '≈ 1.18 g/cm³',
-    tag: 'Specialty applications',
-    copy: 'A transparent thermoplastic used in selected optical applications, not a universal substitute for ophthalmic lens materials.',
-    overview: 'PMMA (polymethyl methacrylate / acrylic) is a clear thermoplastic historically used in optical domes, loupes, magnifiers, and non-prescription demonstration lenses rather than modern custom-surfaced Rx eyewear.',
+    tag: 'Magnifiers & demos',
+    copy: 'A clear acrylic plastic used in magnifiers and display lenses rather than custom prescription glasses.',
+    overview: 'PMMA (acrylic) is a light, clear plastic commonly seen in magnifiers, optical demos, and non-prescription sample lenses inside frames rather than custom everyday glasses.',
     lensEffects: {
-      thickness: 'Refractive index around 1.49 gives optical bending comparable to CR-39.',
-      clarity: 'Good visible light transmission (~92% uncoated) and low dispersion, though precision ophthalmic surfacing usually favours thermoset resins.',
-      weight: 'Lightweight density (~1.18 g/cm³).',
-      impact: 'Lower fracture resistance than polycarbonate or Trivex and more prone to cracking under point loads.',
-      treatments: 'Softer thermoplastic surface scratches easily without a protective hard coat and has lower chemical/solvent resistance than CR-39.'
+      thickness: 'Index near 1.49 bends light similarly to CR-39.',
+      clarity: 'Lets ~92% of light through cleanly when uncoated.',
+      weight: 'Very light (~1.18 g/cm³).',
+      impact: 'Cracks more easily under pressure or drops than polycarbonate or Trivex.',
+      treatments: 'Scratches more easily unless coated and reacts poorly to harsh alcohol or acetone cleaners.'
     },
-    bestFor: ['Optical loupes, magnifiers, and specialty plano shields', 'Frame display demo lenses (non-prescription)'],
-    watchOuts: ['Not a standard substitute for custom prescription ophthalmic eyewear', 'Sensitive to alcohol/acetone cleaners unless hard-coated'],
+    bestFor: ['Reading magnifiers and optical inspection tools', 'Non-prescription sample lenses in frame displays'],
+    watchOuts: ['Not made to replace modern custom prescription glasses', 'Avoid alcohol or harsh cleaners'],
     dimensions: {
       blankDia: '50 / 65 / 75 mm',
       centerMin: '2.0 mm',
       edgeMinus4: '6.0 mm',
       edgePlus4: '5.1 mm',
-      slimNote: 'Specialty non-Rx benchmark'
+      slimNote: 'Non-prescription reference'
     },
     images: [
-      { id: '/images/mat-pmma-1.jpg', alt: 'Crystal-clear cast PMMA acrylic magnifier lens alongside transparent sample blocks in cyan light', caption: 'High visible transmission suited to magnifiers, shields, and display optics.' },
-      { id: '/images/mat-pmma-2.jpg', alt: 'Precision compact optical triplet inspection loupe resting on matte studio bench', caption: 'Commonly used for optical demos, magnifiers, and specialty non-Rx optics.' }
+      { id: '/images/mat-pmma-1.jpg', alt: 'Clear acrylic magnifier lens beside clear optical blocks in cool blue light', caption: 'High light clarity suited to magnifiers and display demos.' },
+      { id: '/images/mat-pmma-2.jpg', alt: 'Compact optical magnifier loupe on a matte bench', caption: 'Often used for magnifiers and specialty non-Rx tools.' }
     ],
     video: null
   }
 ];
 
 export const designs = [
-  ['01','Single vision','One corrective power across the lens, tailored for a specific viewing distance.','A focused solution for distance, near or intermediate vision.'],
-  ['02','Bifocal','Two distinct optical zones separated by a visible segment boundary.','Clear distance and near zones in one lens.'],
-  ['03','Progressive','A gradual power change from distance through an intermediate corridor to near.','Multifocal vision without a visible segment line.'],
-  ['04','Aspheric','A surface profile that changes gradually to manage lens form and magnification.','Can support a flatter, more refined lens appearance.'],
-  ['05','Atoric','A design that considers different surface geometry across meridians.','A more tailored approach for prescriptions with astigmatism.'],
-  ['06','Occupational','A near and intermediate focused design for defined work distances.','Designed around desk, screen and task viewing needs.'],
-  ['07','Digital freeform','Precision surfacing places a prescribed optical design onto a lens surface.','Enables design customisation; it describes surfacing, not a coating.']
+  ['01','Single vision','One steady power across the whole lens for one main viewing range.','Great for clear far sight, reading, or computer distance alone.'],
+  ['02','Bifocal','Two clear zones—far on top and reading below—separated by a visible line.','Easy switching between far sight and close reading in one frame.'],
+  ['03','Progressive','Smooth power shift from far at the top, screen use in the middle, to reading at the bottom—no line.','All-distance sight in one smooth lens without any visible dividing line.'],
+  ['04','Aspheric','A flatter, smoother front curve that cuts bulging and eye magnification.','Gives strong prescriptions a slimmer, more natural look on your face.'],
+  ['05','Atoric','Shaped smoothly across both directions of the lens to match astigmatism.','Gives wider, sharper vision for eyes with astigmatism.'],
+  ['06','Occupational','Tuned specifically for desk, laptop, and near room distance.','Keeps long hours at screens and paperwork relaxed and comfortable.'],
+  ['07','Digital freeform','Computer-guided cutting shapes the exact prescription smoothly onto the back surface.','Tailors focus zones to your exact eyes and frame—it is a shaping method, not a coating.']
 ];
 
 export const coatings = [
-  ['Hard coat','Adds a more abrasion-resistant surface layer to protect the lens in everyday use.','Scratch-resistant, never scratch-proof.'],
-  ['Anti-reflective','A multilayer treatment reduces reflections from lens surfaces.','Performance depends on the coating stack and verification data.'],
-  ['Hydrophobic','A top layer helps water bead and release from the surface.','Does not make a lens self-cleaning.'],
-  ['Oleophobic','A surface treatment helps reduce adhesion of oils and fingerprints.','Cleaning is still required.'],
-  ['Anti-static','A coating layer can help reduce static attraction of dust.','Availability varies by coating system.'],
-  ['UV filtering','UV performance depends on the substrate and applied treatment.','Product-specific spectral verification is required.'],
-  ['Blue filtering','A spectral treatment selectively attenuates portions of visible blue-violet light.','Claims require measured spectral transmission data.']
+  ['Hard coat','Adds a tough outer shield to protect plastic lenses from daily scuffs.','Makes lenses scratch-resistant (not scratch-proof).'],
+  ['Anti-reflective','Ultra-thin layers cut annoying glare and reflections on both sides of the lens.','Performance depends on layer count and quality testing.'],
+  ['Hydrophobic','Water-repelling top layer makes raindrops bead and roll right off.','Makes wiping quicker; still needs gentle cloth care.'],
+  ['Oleophobic','Oil-repelling layer keeps fingerprints and smudges from sticking easily.','Light wipes keep lenses clean with less effort.'],
+  ['Anti-static','Helps keep dust and lint from clinging to the lens surface.','Available on selected multi-layer coating packages.'],
+  ['UV filtering','Blocks harmful invisible UV sun rays depending on lens material and finish.','Always confirm full UV rating on the lens sheet.'],
+  ['Blue filtering','Reduces a set band of high-energy blue light from screens and indoor LEDs.','Best checked using measured light-curve charts.']
 ];
 
 export const glossary = [
-  ['Abbe number','A measure associated with how strongly a material disperses light.'],
-  ['Birefringence','A difference in refractive behaviour by direction, which can affect perceived optical quality.'],
-  ['Focimeter','An instrument used to measure the optical power of a lens.'],
-  ['Freeform','A digitally controlled surfacing method for producing a customised lens surface.'],
-  ['Refractive index','A measure of how light propagates through a material; higher index can enable thinner designs.'],
-  ['Semi-finished blank','A lens blank with one optical surface prepared, intended for prescription surfacing.'],
-  ['Transmission','The proportion of light passing through a lens across a wavelength range.']
+  ['Abbe number','A clarity score (higher is cleaner) showing how little rainbow colour blur a lens adds at the edges.'],
+  ['Birefringence','Hidden internal stress in a lens that can slightly bend light unevenly.'],
+  ['Focimeter','An eye-lab meter used to check the exact prescription power of a finished lens.'],
+  ['Freeform','Computer-guided precision cutting that carves custom vision zones on the back of a lens.'],
+  ['Refractive index','How strongly a lens bends light—higher numbers allow thinner lenses for the same prescription.'],
+  ['Semi-finished blank','A lens disc with its front curve ready and extra back thickness waiting to be shaped to your prescription.'],
+  ['Transmission','How much helpful light passes cleanly through the lens to your eye.']
 ];
 
 export const manufacturingSteps = [
@@ -354,297 +354,297 @@ export const manufacturingSteps = [
     num: '01',
     id: 'rx-review',
     stage: 'prep',
-    stageLabel: 'Order & Blank Prep',
-    title: 'Order & Rx Verification',
-    shortTitle: 'Order & Rx review',
-    shortDesc: 'Verify prescription, design, index, coating, frame & fitting data',
+    stageLabel: 'Order & Lens Prep',
+    title: 'Order & Prescription Check',
+    shortTitle: 'Order & Rx check',
+    shortDesc: 'Check prescription numbers, lens style, frame shape & eye measurements',
     description:
-      'Every order starts with digital prescription validation, frame-shape tracing, pupillary distance (PD), fitting height, vertex distance, pantoscopic tilt, and wrap angle verification before blank calculation begins.',
+      'Every pair starts with checking your prescription details, scanning the exact shape of your chosen frame, and confirming eye spacing (PD) and pupil height before selecting a lens blank.',
     img: '/images/mfg-step-01.jpg',
-    alt: 'Optical verification workstation with traced eyeglass frame, precision caliper, trial lenses, and wireframe surface mapping',
-    equipment: '3D Frame Tracer & LMS Software',
-    inputs: 'Sphere, cylinder, axis, add power, monocular PD & box dimensions',
-    checkpoint: 'Confirmed Rx feasibility, minimum edge/centre thickness & decentration map',
-    tolerance: '±0.5 mm decentration & PD alignment',
+    alt: 'Eyeglass checking station with frame scanner, measuring gauge, trial lenses, and lens curve map',
+    equipment: '3D Frame Scanner & Lab Software',
+    inputs: 'Lens power, cylinder, axis, reading add, eye spacing (PD) & frame size',
+    checkpoint: 'Confirmed fit, safe edge thickness, and exact eye alignment',
+    tolerance: 'Within ±0.5 mm eye alignment',
     mechanism:
-      'Lab Management Software (LMS) translates the practitioner’s prescription and optical tracer coordinates (A-box, B-box, DBL, and effective diameter) into a mathematical 3D target lens profile.',
+      'Lab software turns your eye doctor’s prescription and the scanned shape of your frame into an exact 3D map of how thick and curved the lens should be.',
     opticalImpact:
-      'Prevents induced horizontal or vertical prism errors, ensures the progressive corridor aligns cleanly with the wearer’s pupil, and optimizes blank diameter so lenses remain as thin as possible.',
+      'Makes sure your pupil looks through the exact clear sweet spot of the lens—preventing eyestrain and keeping lens edges as thin as possible.',
     processControl:
-      'Automated rule checks flag incompatible base curves, insufficient minimum edge thickness on rimless/grooved mounts, or missing monocular fitting parameters before machining is authorized.',
+      'Automatic checks catch missing measurements or frames that are too shallow for progressive lenses before any cutting starts.',
     controls: [
-      '3D mechanical or optical groove tracing of the chosen eyewear frame',
-      'Position-of-wear compensation (vertex distance, pantoscopic tilt, wrap)',
-      'Minimum centre and edge thickness simulation per substrate index'
+      '3D scan of the inside groove of your chosen frame',
+      'Adjusting for how close and angled the frame sits on your face',
+      'Checking safe centre and edge thickness for your chosen material'
     ],
     checks: [
-      'Verified R/L meridian transposition and cylinder axis convention',
-      'Confirmed progressive corridor height fits inside frame B-measurement',
-      'Assigned unique job tray barcode & blank SKU allocation'
+      'Double-checked left/right eye powers and astigmatism angle',
+      'Confirmed reading and distance zones fit comfortably inside the frame height',
+      'Assigned a tracking barcode so your pair stays matched from start to finish'
     ]
   },
   {
     num: '02',
     id: 'blank-selection',
     stage: 'prep',
-    stageLabel: 'Order & Blank Prep',
-    title: 'Optical Blank Selection',
+    stageLabel: 'Order & Lens Prep',
+    title: 'Choosing the Lens Blank',
     shortTitle: 'Blank selection',
-    shortDesc: 'Select finished or semi-finished blank matching curve & diameter',
+    shortDesc: 'Pick a clear round blank matching the right material, curve & size',
     description:
-      'Finished stock blanks come with both optical surfaces pre-formed, while custom Rx orders pull a semi-finished blank matching the required substrate index (CR-39, Trivex, 1.59 Polycarbonate, MR-8, 1.67, or 1.74), front base curve, and effective diameter.',
+      'Stock powers may use pre-made ready lenses, while custom orders pull a thick clear round lens blank matching your material (CR-39, Trivex, Polycarbonate, MR-8, 1.67, or 1.74), front curve, and frame width.',
     img: '/images/mfg-step-02.jpg',
-    alt: 'Crystal-clear circular optical lens blanks arranged in ascending edge thickness on an anodized laboratory tray',
-    equipment: 'Automated Blank Inventory & Base-Curve Selector',
-    inputs: 'Material index, front base curve, blank diameter & lot batch code',
-    checkpoint: 'Verified substrate clarity, zero internal bubbles, and clean lot traceability',
-    tolerance: 'Base curve matched within ±0.12 D',
+    alt: 'Clear round optical lens blanks lined up from thin to thick on a clean lab tray',
+    equipment: 'Smart Blank Stock & Curve Selector',
+    inputs: 'Material index, front curve, blank width & batch code',
+    checkpoint: 'Crystal-clear material checked for zero bubbles and full batch records',
+    tolerance: 'Front curve matched within ±0.12 D',
     mechanism:
-      'Semi-finished blanks already feature an optically smooth, pre-moulded or cast front convex curve (base curve) paired with excess back thickness waiting to be sculpted to the exact prescription.',
+      'A semi-finished blank already has a smooth curved front face, with extra thickness on the back waiting to be carved to your exact eyesight.',
     opticalImpact:
-      'Selecting the optimal front base curve keeps oblique astigmatism low across off-axis gaze angles, minimizes distracting magnification or minification, and balances lens thickness with frame wrap.',
+      'Picking the right front curve reduces side-view distortion and keeps lenses from bulging outward or looking bulky.',
     processControl:
-      'Barcode verification links every lens puck back to its upstream polymer casting or injection-moulding batch, verifying refractive index grade, photochromic catalyst dye lot, and UV additive integrity.',
+      'Scanning the blank barcode links every lens back to its original factory batch, material grade, and UV rating.',
     controls: [
-      'Ocular base curve chart matching Rx sphere-plus-cylinder sum',
-      'Crib diameter calculation with safety margin for nasal decentration',
-      'Substrate lot verification before pulling from climate-controlled racks'
+      'Curve chart matching front curve to your prescription power',
+      'Choosing a wide enough disc so the frame cuts out cleanly without short edges',
+      'Keeping blanks stored in clean, temperature-controlled racks'
     ],
     checks: [
-      'Zero internal inclusions, bubbles, striae, or edge delamination',
-      'Verified front surface radius against LMS calculation ticket',
-      'Full raw-material batch number logged to wearer order ID'
+      'Inspected for zero tiny bubbles, streaks, or edge chips',
+      'Front curve verified against the lab work ticket',
+      'Batch number saved with your order for full traceability'
     ]
   },
   {
     num: '03',
     id: 'blocking',
     stage: 'prep',
-    stageLabel: 'Order & Blank Prep',
-    title: 'Precision Optical Blocking',
-    shortTitle: 'Blocking',
-    shortDesc: 'Secure the blank for accurate optical alignment and surfacing',
+    stageLabel: 'Order & Lens Prep',
+    title: 'Holding & Aligning the Lens',
+    shortTitle: 'Lens blocking',
+    shortDesc: 'Lock the blank straight so cutting machines carve at the exact angle',
     description:
-      'A removable protective tape shields the finished front convex surface while a calibrated alloy or UV-curable block is bonded accurately onto the front geometry, referencing optical centre and prism orientation for CNC clamping.',
+      'A blue protective film guards the smooth front face while a removable metal holder is gently attached to the front, locking the lens dead-straight for precision cutting.',
     img: '/images/mfg-step-03.jpg',
-    alt: 'Clear lens blank secured inside an anodized optical blocking chuck with protective blue surface film and alloy centre block',
-    equipment: 'Automated Optical Blocker & Protective Taping Unit',
-    inputs: 'Prism reference axis, optical centre coordinates & chuck taper torque',
-    checkpoint: 'Coaxial front-curve alignment checked before generator transfer',
-    tolerance: 'Runout < 10 µm · Axis registration ±0.5°',
+    alt: 'Clear lens blank mounted in a holding chuck with blue protective film and centre mount',
+    equipment: 'Optical Blocker & Film Taping Unit',
+    inputs: 'Optical centre spot, cylinder angle & chuck grip pressure',
+    checkpoint: 'Straightness verified before moving to the cutting machine',
+    tolerance: 'Wobble under 10 µm · Angle within ±0.5°',
     mechanism:
-      'After applying uniform electrostatic blue surface film to guard against tool scratches, the blocker injects low-melting metal alloy (or UV wax) into a precision ring adapter anchored concentrically to the front curve.',
+      'After laying down smooth blue tape to guard the front face from scratches, the blocker attaches a temporary grip block centred over your exact eye alignment mark.',
     opticalImpact:
-      'Even a slight tilt or decentering during blocking translates directly into unwanted prismatic error or wrong cylinder axis during CNC cutting—precise blocking locks front and back optical axes together.',
+      'Even a tiny tilt here would shift your vision off-centre or twist an astigmatism angle—locking the lens straight keeps front and back perfectly aligned.',
     processControl:
-      'Temperature-monitored alloy or UV curing prevents thermal stress/warpage on thin or thermoplastic polycarbonate blanks while guaranteeing zero slip under high-torque CNC turning forces.',
+      'Gentle low-heat metal or UV gel holds the lens tightly without squeezing or warping thin plastics like polycarbonate.',
     controls: [
-      'Bubble-free protective adhesive film applied over front convex curve',
-      'Optical alignment camera locking block centre to prism reference point',
-      'Controlled alloy/wax cooling dwell prior to machine chucking'
+      'Smooth protective tape laid over the front curve without air bubbles',
+      'Alignment camera locking the holder straight to the lens centre',
+      'Even cooling check before placing into the cutting machine'
     ],
     checks: [
-      'Firm mechanical bond passing automated wobble and coaxiality test',
-      'Clean tape edge integrity with zero particulate trapped underneath',
-      'Laser chuck orientation notch verified before loading into generator'
+      'Spin test confirms zero wobble on the mount',
+      'No dust or wrinkles trapped under the protective front film',
+      'Alignment notch checked so the axis never rotates during cutting'
     ]
   },
   {
     num: '04',
     id: 'surfacing',
     stage: 'surfacing',
-    stageLabel: 'Surfacing & Polish',
-    title: 'Freeform CNC Surfacing',
-    shortTitle: 'Surfacing / freeform',
-    shortDesc: 'Generate required back-surface prescription geometry',
+    stageLabel: 'Shaping & Polishing',
+    title: 'Precision Back-Side Shaping',
+    shortTitle: 'CNC shaping',
+    shortDesc: 'Carve your exact prescription curve onto the back of the lens',
     description:
-      'Multi-axis CNC diamond-point generators mill and turn the back surface to micron tolerances—sculpting sphere, cylinder, progressive corridor, aspheric, or atoric point-cloud geometry directly onto the blocked blank.',
+      'Computer-guided machines use ultra-fine diamond tips to carve your exact prescription—single vision, astigmatism, or smooth progressive zones—onto the back of the lens down to tiny fractions of a millimetre.',
     img: '/images/mfg-step-04.jpg',
-    alt: 'Inside a CNC freeform optical generator with a diamond-point spindle machining concentric lens surfaces under fine coolant mist',
-    equipment: '3-Axis CNC Freeform Diamond-Point Generator',
-    inputs: 'Digital back-surface SDF point cloud & cribbed blank diameter',
-    checkpoint: 'Back-surface sagitta geometry and centre thickness verified within tolerance',
-    tolerance: 'Surface accuracy ±1–2 µm (1–2 nanometres Ra target post-polish)',
+    alt: 'Precision CNC diamond cutting machine carving smooth concentric curves on a lens under cooling spray',
+    equipment: '3-Axis CNC Diamond Lens Generator',
+    inputs: 'Digital 3D prescription map & cut blank diameter',
+    checkpoint: 'Back curve accuracy and safe centre thickness checked right after cutting',
+    tolerance: 'Shape accurate to ±1–2 µm',
     mechanism:
-      'First a carbide/PCD milling cutter cribs the blank diameter and removes bulk stock; then a single-crystal natural or synthetic diamond fast-tool servo oscillates thousands of times per minute synchronized with spindle rotation.',
+      'First a rough cutter trims away extra plastic; then a fast-moving natural diamond tip shaves thousands of ultra-fine passes per second across the spinning lens.',
     opticalImpact:
-      'Places complex, asymmetric progressive or atoric power gradients right on the back surface closest to the eye—widening the corridor field of view and reducing peripheral swim distortion.',
+      'Carving custom curves onto the back surface closest to your eye widens clear side vision and reduces the gentle "swim" feeling in progressive lenses.',
     processControl:
-      'Continuous closed-loop coolant temperature control prevents heat buildup that would smear soft polymers (like Polycarbonate) or micro-fracture brittle high-index resins during diamond turning.',
+      'Chilled coolant spray runs continuously so heat never builds up to smear soft plastics or stress ultra-thin high-index lenses.',
     controls: [
-      'High-density SDF point cloud calculated to 0.01 D back-vertex increment',
-      'Precision diamond-tip wear tracking with automated cutter compensation',
-      'Closed-loop filtered coolant temperature & swarf evacuation spray'
+      'Fine 3D surface grid calculated down to 0.01 D precision',
+      'Live tracking of diamond tip sharpness for clean cuts',
+      'Filtered cooling spray keeping lens temperature steady'
     ],
     checks: [
-      'Automated tactile probe checks actual centre thickness post-cut',
-      'Smooth spiral turning toolpaths without chatter steps or tears',
-      'Immediate digital surface profile match against Rx ticket'
+      'Automated probe checks exact centre thickness after cutting',
+      'Smooth spiral cut surface without ridges or chatter lines',
+      'Surface profile checked against your order file'
     ]
   },
   {
     num: '05',
     id: 'polishing',
     stage: 'surfacing',
-    stageLabel: 'Surfacing & Polish',
-    title: 'Wet Fining & Optical Polishing',
+    stageLabel: 'Shaping & Polishing',
+    title: 'Wet Fining & Polishing',
     shortTitle: 'Fining & polishing',
-    shortDesc: 'Refine surfaced optics to clear optical finish',
+    shortDesc: 'Buff the carved lens surface until it is crystal clear',
     description:
-      'Compliant soft-lap polishing heads paired with temperature-controlled optical polishing slurry remove microscopic machining marks from the freeform surface, restoring crystalline transmission without altering prescription power.',
+      'Soft, flexible foam pads and cooled polishing liquid gently smooth out microscopic cutter marks, leaving the lens glass-clear without changing its prescription curve.',
     img: '/images/mfg-step-05.jpg',
-    alt: 'Articulated soft polishing pads applying milky optical polishing slurry onto a wet transparent lens inside a stainless lab station',
-    equipment: 'CNC Soft-Lap Orbiter & Slurry Circulation System',
-    inputs: 'Pad compliance, slurry Baume concentration, dwell pressure & cycle time',
-    checkpoint: 'Defect-free specular polish free of haze, orange peel, or swirl marks',
-    tolerance: 'Sub-2 nm RMS micro-roughness · Zero optical power drift',
+    alt: 'Soft polishing pads applying white optical polish onto a wet clear lens inside a stainless machine',
+    equipment: 'Flexible-Pad Lens Polisher',
+    inputs: 'Pad softness, polish fluid mix, light pressure & polish time',
+    checkpoint: 'Mirror-clear finish with zero haze, waves, or swirl marks',
+    tolerance: 'Micro-smooth under 2 nm · Power stays unchanged',
     mechanism:
-      'Unlike rigid cast-iron laps used in older conventional Rx labs, freeform polishers use pneumatically cushioned flexible foam/polyurethane petals engineered to conform dynamically to non-spherical progressive contours.',
+      'Unlike old rigid metal tools, flexible foam petals bend smoothly to hug every curve of modern progressive and aspheric lenses.',
     opticalImpact:
-      'Transforms the finely matte diamond-turned surface into mirror-clear optical transmission; uniform material removal preserves subtle corridor micro-curves and eliminates scatter glare at night.',
+      'Turns the frosted cut lens completely transparent while preserving delicate focus zones and stopping hazy night glare.',
     processControl:
-      'Slurry specific gravity (Baume), pH, chilled temperature, and pad replacement intervals are strictly regulated—along with substrate-tailored pressure curves for Polycarbonate vs. thermoset CR-39 and MR-8.',
+      'Fluid strength, chilled temperature, and pad pressure are tuned differently for soft polycarbonate versus harder CR-39 and 1.60 plastics.',
     controls: [
-      'Dual-stage compliant pad geometry matched to concave radius curvature',
-      'Recirculated temperature-chilled alumina or colloidal silica slurry',
-      'Pressure modulation profile across optical centre vs. thin periphery'
+      'Two-stage soft foam pads shaped to follow concave curves',
+      'Temperature-cooled polishing liquid circulating evenly',
+      'Balanced pressure across the centre and thin edges'
     ],
     checks: [
-      'Bright-light oblique reflection check for complete machining mark removal',
-      'De-blocking followed by protective film peel with zero thermal stress rings',
-      'Thickness re-measurement confirming exact micron stock removal'
+      'Bright-light angled inspection to spot any leftover cutter lines',
+      'Holder block removed and blue tape peeled off cleanly',
+      'Thickness re-checked after polishing to confirm accuracy'
     ]
   },
   {
     num: '06',
     id: 'coating',
     stage: 'finishing',
-    stageLabel: 'Coating & Quality QC',
-    title: 'Cleaning & Multi-Layer Coating',
+    stageLabel: 'Coating & Quality Checks',
+    title: 'Deep Cleaning & Protective Layers',
     shortTitle: 'Cleaning & coating',
-    shortDesc: 'Apply compatible hard coat, AR & topcoat layers',
+    shortDesc: 'Add scratch shield, anti-glare layers, and easy-clean topcoat',
     description:
-      'Surfaced lenses undergo multi-bath ultrasonic deionized cleaning and thermal curing before dip/spin abrasion-resistant hard coating and high-vacuum thin-film PVD deposition of anti-reflective, UV, and hydrophobic/oleophobic topcoats.',
+      'Polished lenses go through warm pure-water cleaning baths before receiving a tough scratch coat and ultra-thin vacuum layers for anti-glare clarity, UV care, and easy wipe-clean protection.',
     img: '/images/mfg-step-06.jpg',
-    alt: 'Cleanroom vacuum thin-film coating deposition chambers used for optical anti-reflective multilayer stacks',
-    equipment: 'Ultrasonic Line, Dip Hard-Coater & High-Vacuum PVD Chamber',
-    inputs: 'Substrate primer compatibility, curing profile & nanometre layer stack thickness',
-    checkpoint: 'Cross-hatch adhesion, Bayer abrasion & residual reflection spectrum verified',
-    tolerance: 'Thin-film layer uniformity ±1–2 nm across lens dome',
+    alt: 'Cleanroom vacuum chambers used to apply ultra-thin anti-glare layers onto optical lenses',
+    equipment: 'Ultrasonic Baths, Hard Coater & Vacuum Coating Chamber',
+    inputs: 'Bonding primer, oven baking cycle & layer thickness control',
+    checkpoint: 'Scratch resistance, layer grip & reflection levels checked',
+    tolerance: 'Layer thickness even within ±1–2 nm',
     mechanism:
-      'First an index-matched polysiloxane hard coat (with flexibility primer where required on Polycarbonate) protects against scratches. Inside high-vacuum chambers, alternating low/high refractive metal oxides evaporate onto rotating domes to cancel glare via destructive interference.',
+      'First a clear hard coat (plus primer when needed) seals the lens against scuffs. Then inside a clean vacuum chamber, paper-thin anti-glare layers cancel reflections so almost all light passes straight through.',
     opticalImpact:
-      'Elevates visible light transmission from ~90–92% up toward 99%, removes distracting ghost reflections during night driving, and creates a slick surface energy barrier against water and oil smudges.',
+      'Raises light passing through from ~90–92% up toward 99%, removes distracting headlight reflections at night, and makes water and fingerprints wipe away cleanly.',
     processControl:
-      'Strict cleanroom filtration, ion-beam plasma surface activation before PVD cycles, and substrate-tuned UV/thermal ovens prevent coating craze lines caused by CTE mismatch.',
+      'Dust-free air filtration and closely controlled curing ovens stop coatings from cracking, peeling, or yellowing over time.',
     controls: [
-      'Multi-tank ultrasonic surfactant & deionized rinse sequence with zero water spotting',
-      'Index-matched thermal/UV curable hard coat with cleanroom laminar flow',
-      'Quartz-crystal thickness monitoring during electron-beam PVD deposition'
+      'Multi-step purified water wash leaving zero drying spots',
+      'Scratch-shield dipping and baking inside a cleanroom booth',
+      'Automated crystal sensors measuring each ultra-thin layer'
     ],
     checks: [
-      'Spectrophotometer verification of residual AR hue and UV cutoff curves',
-      'Standardized Bayer abrasion & cross-hatch tape adhesion witness testing',
-      'Contact-angle goniometry confirming hydrophobic and oleophobic beading'
+      'Light-meter check verifying low glare and UV cut-off',
+      'Standard scratch and tape-pull grip tests on sample lenses',
+      'Water-drop test confirming droplets bead up smoothly'
     ]
   },
   {
     num: '07',
     id: 'verification',
     stage: 'finishing',
-    stageLabel: 'Coating & Quality QC',
-    title: 'Laser Marking & Focimetry Check',
+    stageLabel: 'Coating & Quality Checks',
+    title: 'Laser Marking & Power Check',
     shortTitle: 'Marking & verification',
-    shortDesc: 'Check power, cylinder/axis, layout & cosmetic quality',
+    shortDesc: 'Verify exact lens power, axis angle & surface quality',
     description:
-      'Coated uncut lenses are inspected under automated lensometers (focimeters) and dark-field illumination to confirm vertex power, cylinder axis, progressive fitting cross, subtle laser micro-engravings, and zero surface blemishes.',
+      'Coated lenses are measured on digital meters under bright inspection lights to confirm the exact prescription, astigmatism angle, progressive markings, and clean spotless surfaces.',
     img: '/images/mfg-step-07.jpg',
-    alt: 'Precision optical focimeter instrument used to verify sphere, cylinder, axis, and optical alignment on finished lenses',
-    equipment: 'Automated Mapper / Focimeter & Polariscope',
-    inputs: 'ISO 8980 vertex power tolerance, axis tolerance & fitting cross position',
-    checkpoint: 'Verified optical power & layout ink-marked accurately for frame glazing',
-    tolerance: 'ISO 8980-1 / 8980-2 (±0.12 D power · ±2°–7° axis)',
+    alt: 'Digital lens power meter inspecting prescription strength and alignment marks on a finished lens',
+    equipment: 'Digital Lens Meter (Focimeter) & Stress Viewer',
+    inputs: 'ISO prescription accuracy limits & alignment cross position',
+    checkpoint: 'Verified power stamped cleanly so framing cuts stay straight',
+    tolerance: 'Within ISO limits (±0.12 D power · ±2°–7° angle)',
     mechanism:
-      'Multi-beam automated wavefront mappers sample dozens of grid points across distance, intermediate, and near zones simultaneously—while cold-laser etching places permanent semi-visible alignment engravings (17 mm left/right of prism reference).',
+      'Automated optical sensors scan across distance, middle, and reading areas at once, while tiny barely visible laser marks record alignment points for progressive lenses.',
     opticalImpact:
-      'Guarantees that the prescription reaching the wearer matches the doctor’s refraction and locks optical centration stamps cleanly so edging machines never twist a cylinder axis.',
+      'Proves the finished lens matches your eye test and guides cutting machines so your astigmatism angle never twists off axis.',
     processControl:
-      'Any lens showing micro-pits, coating orange peel, internal birefringence stress patterns, or out-of-spec add power is quarantined before costly precision edging takes place.',
+      'Any lens with a tiny pit, hazy coating spot, uneven internal stress, or wrong power is stopped here before cutting to your frame.',
     controls: [
-      'High-intensity halogen & dark-field booth cosmetic inspection',
-      'Automated focimetry across Distance Reference Point (DRP) & Near zone',
-      'Pad-printed progressive fitting cross aligned to micro-engraved axes'
+      'Dark-booth spotlight check for surface cleanliness',
+      'Automated power checks across distance and reading zones',
+      'Clean ink alignment stamps guiding exact frame mounting'
     ],
     checks: [
-      'Sphere, cylinder, axis, add power, and prism inside ISO 8980 pass windows',
-      'Sharp micro-engraving legibility showing corridor length & index code',
-      'Crossed-polarizer check confirming balanced internal stress distribution'
+      'Power, cylinder, axis, and reading add within strict ISO limits',
+      'Clear micro-marks confirming corridor height and lens index',
+      'Polarized light test showing balanced, stress-free plastic'
     ]
   },
   {
     num: '08',
     id: 'edging',
     stage: 'finishing',
-    stageLabel: 'Coating & Quality QC',
-    title: 'Precision Edging & Glazing',
+    stageLabel: 'Coating & Quality Checks',
+    title: 'Shaping to Frame & Mounting',
     shortTitle: 'Edging & fitting',
-    shortDesc: 'Trace and edge lens to frame shape, bevel/groove & mount',
+    shortDesc: 'Cut the round lens to your exact frame outline and fit it securely',
     description:
-      'Using the 3D frame trace, multi-wheel diamond optical edgers profile the lens contour and mill the custom V-bevel, step-bevel, or nylor groove required before opticians glaze and tighten the lenses safely into the frame.',
+      'Using the saved 3D scan of your frame, water-cooled diamond wheels trim the round lens into your frame’s exact outline, shape a smooth edge bevel or groove, and fit it carefully into the frame.',
     img: '/images/mfg-step-08.jpg',
-    alt: 'Optical technician beside a water-cooled lens edger inspecting newly beveled eyeglasses during frame glazing',
-    equipment: 'CNC Multi-Wheel Patternless Edger & Glazing Bench',
-    inputs: 'Frame 3D groove trace, base-curve bevel placement & edge polish mode',
-    checkpoint: 'Balanced tensionless fit inside full-rim, semi-rimless, or rimless chassis',
-    tolerance: 'Contour accuracy ±0.05 mm · Pin bevel smooth chamfer',
+    alt: 'Lab technician by a water-cooled lens cutter checking newly fitted glasses',
+    equipment: 'CNC Patternless Lens Edger & Mounting Bench',
+    inputs: 'Saved 3D frame trace, edge shape type & rim polish setting',
+    checkpoint: 'Snug, tension-free fit in full-rim, half-rim, or rimless frames',
+    tolerance: 'Frame outline fit within ±0.05 mm',
     mechanism:
-      'A sticky hydrophobic-safe edging chuck holds the coated lens without twisting slick AR layers; diamond roughing, finishing, V-bevel/grooving, and buffing wheels profile the exact frame outline with continuous coolant flushing.',
+      'Special non-slip pads hold slick coated lenses securely while rough and fine diamond wheels cut the shape, carve a V-bevel or cord groove, and polish the edges under water spray.',
     opticalImpact:
-      'Preserves cylinder axis alignment down to the degree while positioning the frame bevel forward or back along thicker edges so aesthetics stay sleek and lenses never distort frame bridge geometry.',
+      'Keeps astigmatism angles straight and positions thicker edges cleanly inside the frame rim so finished glasses look neat and balanced.',
     processControl:
-      'Specially formulated anti-slip edging pads prevent axis rotation on slippery oleophobic topcoats, while substrate-matched grinding feeds eliminate edge chipping on high-index or delicate rimless drill mounts.',
+      'Gentle anti-slip pads prevent twisting slick anti-smudge coatings, while gentle grinding speeds protect brittle high-index or rimless drill holes.',
     controls: [
-      'Hydrophobic grip chuck pad preventing AR twisting torque marks',
-      'Base-curve / front-edge-guided bevel profile optimization',
-      'Micro-safety bevel chamfering & controlled semi-rimless nylor grooving'
+      'Non-slip grip pads safe for slick anti-smudge coatings',
+      'Smart bevel positioning to hide edge thickness gracefully',
+      'Smooth safety rounding along back edges and cord grooves'
     ],
     checks: [
-      'Zero frame eyewire stress or warping when screws/nylor line sit flush',
-      'Crisp, chip-free rim polish & snug corner seating in acetate or metal',
-      'Final mounted pupil heights verified against alignment grid chart'
+      'Lenses sit snugly without twisting or straining the frame rim',
+      'Smooth, chip-free lens edges with crisp corner fit',
+      'Mounted glasses checked against pupil-height alignment chart'
     ]
   },
   {
     num: '09',
     id: 'dispatch',
     stage: 'finishing',
-    stageLabel: 'Coating & Quality QC',
-    title: 'Final Inspection & Dispatch',
-    shortTitle: 'Final inspection & dispatch',
-    shortDesc: 'Verify matched pair, lot traceability & packaging',
+    stageLabel: 'Coating & Quality Checks',
+    title: 'Final Check & Packing',
+    shortTitle: 'Final inspection & pack',
+    shortDesc: 'Confirm finished pair balance, cleaning & safe protective packing',
     description:
-      'Finished eyewear pairs undergo cleanroom final alignment, hinge/nose-pad symmetry verification, stress polariscopy check, matched-pair focimetry confirmation, and barcode batch traceability sealing prior to safe dispatch.',
+      'Finished glasses undergo a final bench check for straight hinges, comfortable nose pads, matched left-and-right prescription power, spotless wiping, and barcode-tracked safe packing.',
     img: '/images/mfg-step-09.jpg',
-    alt: 'Cleanroom optical quality engineers performing final inspection of finished precision optics before dispatch',
-    equipment: 'Inspections Booth, Ultrasonic Finisher & Batch Barcode System',
-    inputs: 'Matched R/L prescription validation, four-point frame bench alignment & lot ID',
-    checkpoint: 'Final release sign-off with full lot & order traceability record',
-    tolerance: 'Zero cosmetic defects at 40 cm inspection distance',
+    alt: 'Quality team inspecting finished pairs of clear eyeglasses in a clean lab before packing',
+    equipment: 'Final Inspection Bench & Barcode Packing Desk',
+    inputs: 'Matched left/right power check, level frame sitting & batch ID',
+    checkpoint: 'Approved final sign-off with complete order history saved',
+    tolerance: 'Zero visible dust, smudges, or scratches at reading distance',
     mechanism:
-      'Trained opticians remove fitting alignment stamps cleanly, balance temple symmetry on a four-point bench plate, re-check final vertex Rx inside the mounted frame, and archive optical batch lot logs.',
+      'Opticians gently wipe away alignment ink marks, sit the frame flat to align temples and nose pads, verify final powers inside the frame, and seal your order record.',
     opticalImpact:
-      'Confirms the entire optical system—lens power, axis stability, hinge tilt, nosepad splay, and coating clarity—delivers effortless comfortable vision straight out of the protective pouch.',
+      'Confirms the whole pair—lens power, frame fit, and clear coatings—works together smoothly for comfortable sight right out of the case.',
     processControl:
-      'Clean lint-free microfiber wrapping, rigid protective sleeves, and serialized order packets protect coated optics from thermal swings and abrasion throughout shipping.',
+      'Soft lint-free wraps, sturdy cases, and sealed order sleeves shield coated lenses from heat and rubbing during delivery.',
     controls: [
-      'Final mounted focimetry check of Right and Left lenses in frame',
-      'Four-point table bench alignment of frame front, temples, and bridge',
-      'Serialized batch traceability label linking raw blank through coating run'
+      'Final power meter check of both mounted lenses together',
+      'Four-point bench balance check so temples rest level',
+      'Batch barcode label keeping full material and coating records'
     ],
     checks: [
-      'Spotless hydrophobic surface free of residues or assembly micro-scratches',
-      'Correct accessory kit, coating authenticity card & digital Rx verification report',
-      'Approved sign-off before protective sealed packaging dispatch'
+      'Spotless surface free of assembly fingerprints or tiny marks',
+      'Right cleaning cloth, lens notes, and verification details packed',
+      'Final approval stamp before protective shipping dispatch'
     ]
   }
 ];
@@ -655,107 +655,107 @@ export const visionConditions = [
     id: 'myopia',
     title: 'Myopia (Nearsightedness)',
     shortTitle: 'Myopia',
-    tag: 'Distant focus blur',
-    focalStatus: 'Light focuses IN FRONT of the retina',
-    rxSign: 'Concave (− D) diverging lens',
-    shortDesc: 'Close objects appear clear while distant signs, faces, and boards blur out.',
+    tag: 'Far objects look blurry',
+    focalStatus: 'Light focuses TOO EARLY (in front of retina)',
+    rxSign: 'Concave (−) lens · Thinner centre',
+    shortDesc: 'Close things look sharp, while street signs, faces, and boards far away look blurry.',
     whyItOccurs:
-      'Myopia happens when the eyeball grows slightly longer front-to-back than ideal, or when the cornea and crystalline lens bend incoming light rays too steeply. As a result, parallel rays from distant objects converge to a focal point inside the vitreous cavity before reaching the retina.',
+      'Myopia happens when the eyeball is slightly longer front-to-back than normal, or the front of the eye bends light too strongly. Because of this, light rays meet and cross too early inside the eye before ever reaching the retina at the back.',
     visualCause:
-      'Elongated axial eyeball length or excessive corneal refractive power converges distant rays early, projecting a wide blur circle onto the fovea instead of a crisp point.',
+      'A slightly longer eyeball or steeper front curve makes faraway light focus early in front of the retina, leaving a blurry circle on the back wall instead of a sharp point.',
     howLensHelps:
-      'A concave (minus-dioptre, thinner centre / thicker edge) ophthalmic lens gently diverges parallel incoming light before it enters the cornea, shifting the focal plane backward onto the retina.',
+      'A concave (minus-power) lens—thinner in the middle and thicker at the edge—spreads incoming light slightly apart before it enters your eye, pushing the focus back so it lands cleanly on the retina.',
     symptoms: [
-      'Blurry road signs, cinema screens, or classroom boards at distance',
-      'Squinting frequently to sharpen faraway details',
-      'Clear near reading vision without strain at close desk distance'
+      'Blurry road signs, TV subtitles, or classroom boards from a distance',
+      'Squinting often to see faraway details better',
+      'Comfortable, sharp vision when reading a book or phone up close'
     ],
     opticalNotes: [
-      'Higher minus prescriptions benefit strongly from 1.60 MR-8, 1.67, or 1.74 high-index substrates to keep lens edges thin.',
-      'Aspheric geometry flattens the front surface and reduces the inward "minified eye" appearance behind thick minus frames.',
-      'Multi-layer anti-reflective (AR) coatings help prevent bright night headlight halos and stray surface glare.'
+      'Stronger minus prescriptions look much slimmer with 1.60 MR-8, 1.67, or 1.74 high-index lenses.',
+      'Flatter aspheric lens shaping helps keep eyes looking natural instead of smaller behind glasses.',
+      'Anti-glare coatings cut halos around bright car headlights at night.'
     ],
-    recommendedOptions: ['Single vision (−)', 'Aspheric design', '1.60 / 1.67 / 1.74 High-index']
+    recommendedOptions: ['Single vision (−)', 'Slanted-curve Aspheric', '1.60 / 1.67 / 1.74 Slim']
   },
   {
     num: '02',
     id: 'hypermetropia',
     title: 'Hypermetropia / Hyperopia (Farsightedness)',
     shortTitle: 'Hypermetropia',
-    tag: 'Near effort & strain',
-    focalStatus: 'Light aims BEHIND the retina',
-    rxSign: 'Convex (+ D) converging lens',
-    shortDesc: 'Near reading or screen work causes rapid fatigue and blur, especially over long sessions.',
+    tag: 'Near work feels tiring',
+    focalStatus: 'Light aims TOO FAR BACK (behind retina)',
+    rxSign: 'Convex (+) lens · Fuller centre',
+    shortDesc: 'Reading or screen work tires your eyes quickly and makes close text look blurry.',
     whyItOccurs:
-      'Hypermetropia occurs when the eyeball is slightly shorter front-to-back or when the cornea has a flatter curvature than average. Incoming light rays do not bend enough by the time they reach the back wall of the eye, placing their natural focal point behind the retina.',
+      'Hypermetropia happens when the eyeball is slightly shorter front-to-back than normal, or the front of the eye curves too flatly. Light rays hit the back of the eye before they finish coming together, leaving their sharp spot behind the retina.',
     visualCause:
-      'Short axial eye geometry or weaker corneal focusing power causes rays to strike the retina while still converging toward a theoretical focal point behind the sclera.',
+      'A slightly shorter eyeball or flatter front curve does not bend light strongly enough, so rays hit the retina early while still aiming behind it.',
     howLensHelps:
-      'A convex (plus-dioptre, fuller centre / thinner edge) lens begins converging incoming light before it reaches the cornea, pulling the focal point forward cleanly onto the retina without exhausting the eye’s ciliary muscles.',
+      'A convex (plus-power) lens—slightly fuller in the centre and thinner at the edge—starts focusing light before it reaches your eye, pulling the focus forward onto the retina so your eye muscles can relax.',
     symptoms: [
-      'Tired eyes, frontal headaches, or aching temples after reading or laptop work',
-      'Near text slipping in and out of sharp focus by evening',
-      'Constant unconscious focusing effort even at intermediate distances'
+      'Tired eyes or mild headaches after reading or computer work',
+      'Close text slipping in and out of sharp focus by late afternoon',
+      'Constant background eye effort even at arm’s length'
     ],
     opticalNotes: [
-      'Aspheric and atoric convex designs reduce outward peripheral magnification ("bug-eye" effect) on higher plus powers.',
-      'Lightweight mid- and high-index materials keep centre thickness sleek and trim bridge weight.',
-      'Balanced frame selection with accurate optical centration limits thick upper/inner nasal rims.'
+      'Flatter aspheric designs prevent eyes from looking overly magnified behind stronger plus lenses.',
+      'Light materials like Trivex or 1.60 MR-8 trim centre thickness and keep frames light on your nose.',
+      'Well-centred frame fit keeps top and inner edges neat and balanced.'
     ],
-    recommendedOptions: ['Single vision (+)', 'Aspheric profile', 'Trivex / 1.60 MR-8']
+    recommendedOptions: ['Single vision (+)', 'Aspheric design', 'Trivex / 1.60 MR-8']
   },
   {
     num: '03',
     id: 'astigmatism',
-    title: 'Astigmatism (Meridian Asymmetry)',
+    title: 'Astigmatism (Uneven Eye Curve)',
     shortTitle: 'Astigmatism',
-    tag: 'Dual-plane distortion',
-    focalStatus: 'Light splits into TWO focal planes',
-    rxSign: 'Toric / Atoric Cylinder (Cyl × Axis)',
-    shortDesc: 'Vertical and horizontal details stretch, ghost, or streak at both near and distance.',
+    tag: 'Stretched or doubled sight',
+    focalStatus: 'Light splits into TWO blurry spots',
+    rxSign: 'Toric / Atoric Cylinder lens',
+    shortDesc: 'Vertical and horizontal lines look stretched, smeared, or slightly shadowed at all distances.',
     whyItOccurs:
-      'Instead of curving uniformly like a sphere, the cornea (or internal lens) in an astigmatic eye is slightly steeper along one meridian and flatter along the perpendicular 90° meridian—similar to the side curve of a rugby ball. Because each direction bends light differently, no single focal point forms on the retina.',
+      'Instead of being evenly round like a basketball, the front window of the eye (or inner lens) curves slightly like an oval football—steeper one way and flatter the other. Light bends unevenly between the two angles, creating two separate focus points instead of one sharp image.',
     visualCause:
-      'Unequal refractive power across perpendicular corneal meridians forces vertical rays and horizontal rays to converge at two separated depths rather than meeting at one point.',
+      'Different curves across up-and-down versus side-to-side angles force incoming light rays to cross at two different depths instead of meeting together on the retina.',
     howLensHelps:
-      'A toric or digital atoric lens pairs cylindrical corrective power with a custom optical axis orientation—compensating differently along each meridian so both light planes merge onto a single sharp retinal image.',
+      'A custom cylinder (toric or digital atoric) lens adds a different bending strength at a set angle—lining both light paths back up so they meet at one sharp spot on the retina.',
     symptoms: [
-      'Halos, starburst streaks, or doubled outlines around traffic lights at night',
-      'Letters appearing vertically or horizontally smeared on high-contrast screens',
-      'Eye fatigue or tilting the head slightly to clarify fine lines'
+      'Streaks, halos, or light flares around streetlamps and headlights at night',
+      'Letters on dark screens looking vertically stretched or slightly shadowed',
+      'Frequent eye tiredness or slightly tilting your head to see sharp lines'
     ],
     opticalNotes: [
-      'Digital freeform atoric surfacing tailors curvature across every oblique angle rather than just two axes.',
-      'Mid-to-high Abbe number substrates (CR-39, Trivex, 1.60 MR-8) minimize peripheral colour fringing in high-cylinder orders.',
-      'Exact axis registration during blocking and edging (within ±1–2°) is vital for distortion-free wear.'
+      'Digital atoric shaping smooths vision across the entire lens, not just the very centre.',
+      'Clean-clarity materials like CR-39, Trivex, or 1.60 MR-8 keep side edges sharp for astigmatism.',
+      'Precise angle alignment during lens cutting (within 1–2°) keeps sight crisp and distortion-free.'
     ],
-    recommendedOptions: ['Atoric toric Rx', 'High-Abbe optics', 'Freeform AR coated']
+    recommendedOptions: ['Atoric / Toric Rx', 'High-clarity optics', 'Freeform AR coated']
   },
   {
     num: '04',
     id: 'presbyopia',
-    title: 'Presbyopia (Loss of Near Accommodation)',
+    title: 'Presbyopia (Age-Related Near Focus)',
     shortTitle: 'Presbyopia',
-    tag: 'Age-related near focus shift',
-    focalStatus: 'Near rays focus BEHIND the retina',
-    rxSign: 'Progressive (+ Add) / Multifocal lens',
-    shortDesc: 'Reading small text requires holding phones or menus farther away, typically after age 40.',
+    tag: 'Close focus fades after 40',
+    focalStatus: 'Near light lands BEHIND retina',
+    rxSign: 'Progressive (+ Add) / Reading',
+    shortDesc: 'Small print on phones or menus gets blurry up close, usually starting after age 40.',
     whyItOccurs:
-      'Presbyopia is a natural biological shift rather than an eyeball shape irregularity. Starting in the early-to-mid 40s, proteins inside the internal crystalline lens gradually stiffen and lose elasticity, limiting how much the lens can bulge when focusing on diverging light rays from close objects.',
+      'Presbyopia is a normal part of growing older—not an eyeball shape problem. Starting around age 40, the clear focusing lens inside the eye slowly becomes firmer and less flexible, so it can no longer thicken easily to bring close objects into focus.',
     visualCause:
-      'Reduced flexibility of the ageing internal crystalline lens weakens close-range accommodation amplitude, leaving divergent rays from 35–40 cm objects focused behind the retinal plane.',
+      'Because the firmer inner lens cannot flex enough for close objects (~40 cm away), spreading rays from near text pass the retina before coming into sharp focus.',
     howLensHelps:
-      'Adding calibrated plus power (+ Add) in the lower viewing zone of a progressive, office/occupational, or bifocal lens provides the extra bending power the crystalline lens can no longer supply—yielding smooth focus from far to desk to near.',
+      'Progressive, office, or reading lenses gently add extra plus power (+ Add) in the lower viewing area—giving close rays the extra bend they need so far, computer, and reading views all feel effortless.',
     symptoms: [
-      'Holding menus, watches, or phone screens at arm’s length to read small print',
-      'Needing noticeably brighter lamps to see fine craftwork or book text',
-      'Blurred transition when glancing from a computer monitor up toward the room'
+      'Holding menus, phone messages, or medicine labels at arm’s length to read them',
+      'Needing a brighter lamp than before for reading or close handiwork',
+      'Momentary blur when looking up from a laptop toward the far side of a room'
     ],
     opticalNotes: [
-      'Freeform digital progressives eliminate visible bifocal lines and customize distance, intermediate corridor, and near width.',
-      'Occupational/office designs widen the mid-range monitor and desk zones for extended studio or office hours.',
-      'Precise monocular PD, fitting height, pantoscopic tilt, and vertex distance measurements optimize adaptation comfort.'
+      'Digital progressive lenses smooth away visible bifocal lines and let you see clearly from far to near.',
+      'Office / computer designs give extra-wide screen and desk comfort for people who work at desks all day.',
+      'Careful pupil-height and frame-tilt measurements make getting used to new progressives quick and easy.'
     ],
-    recommendedOptions: ['Freeform Progressive', 'Digital / Office', 'Photochromic AR']
+    recommendedOptions: ['Digital Progressive', 'Desk / Office', 'Photochromic AR']
   }
 ];

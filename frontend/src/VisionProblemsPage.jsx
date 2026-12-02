@@ -104,11 +104,11 @@ function ConditionDetailModal({
 
             <div className="modal-spec-strip mfg-modal-spec-strip">
               <div>
-                <span>Retinal focal state</span>
+                <span>Where light lands</span>
                 <b>{condition.focalStatus}</b>
               </div>
               <div>
-                <span>Optical lens solution</span>
+                <span>Helpful lens type</span>
                 <b>{condition.rxSign}</b>
               </div>
             </div>
@@ -116,19 +116,19 @@ function ConditionDetailModal({
 
           <div key={`cbody-${condition.id}`} className="material-modal-body mfg-modal-body-anim">
             <div className="modal-section">
-              <h4>Why {condition.shortTitle} occurs</h4>
+              <h4>Why {condition.shortTitle} happens</h4>
               <p>{condition.whyItOccurs}</p>
             </div>
 
             <div className="modal-section">
-              <h4>Optical mechanism &amp; lens correction</h4>
+              <h4>How glasses fix it</h4>
               <div className="lens-effects-list">
                 <div>
-                  <b>Anatomical focus shift</b>
+                  <b>Why vision blurs</b>
                   <p>{condition.visualCause}</p>
                 </div>
                 <div>
-                  <b>How corrective eyewear helps</b>
+                  <b>How the right lens helps</b>
                   <p>{condition.howLensHelps}</p>
                 </div>
               </div>
@@ -136,7 +136,7 @@ function ConditionDetailModal({
 
             <div className="modal-fit-grid">
               <div>
-                <h5>Common signs &amp; symptoms</h5>
+                <h5>Common signs</h5>
                 <ul>
                   {condition.symptoms.map(item => (
                     <li key={item}>
@@ -147,7 +147,7 @@ function ConditionDetailModal({
                 </ul>
               </div>
               <div>
-                <h5>CLARYX optical guidance</h5>
+                <h5>Helpful lens tips</h5>
                 <ul>
                   {condition.opticalNotes.map(item => (
                     <li key={item}>
@@ -268,31 +268,31 @@ export default function VisionProblemsPage({ initialCondition = 0, onNavigateHom
               <ArrowLeft size={16} /> Back to CLARYX Home
             </button>
             <span className="eyebrow light spectrum-eyebrow">
-              EYE ANATOMY &amp; REFRACTIVE ERRORS<i className="spectrum-line" aria-hidden="true" />
+              HOW EYES WORK &amp; COMMON ISSUES<i className="spectrum-line" aria-hidden="true" />
             </span>
           </div>
 
           <div className="mfg-hero-grid">
             <div className="mfg-hero-copy">
               <h1>
-                Why eye conditions occur —<br /><em>explained visually.</em>
+                Why vision blurs —<br /><em>shown clearly.</em>
               </h1>
               <p>
-                Clear vision depends on incoming light rays converging precisely onto the retina.
-                Explore how axial eyeball shape, corneal meridian curves, and natural lens
-                ageing cause Myopia, Hypermetropia, Astigmatism, and Presbyopia—and how bespoke
-                optical lenses restore crisp retinal focus.
+                Sharp sight happens when incoming light focuses right on the back of your eye
+                (the retina). See how eye shape or natural lens changes cause Myopia,
+                Hypermetropia, Astigmatism, and Presbyopia—and how the right glasses bring light
+                back into sharp focus.
               </p>
               <div className="mfg-hero-actions">
                 <a className="button button-light" href="#vision-all-conditions">
-                  Explore all 4 conditions <ArrowRight size={16} />
+                  See all 4 eye conditions <ArrowRight size={16} />
                 </a>
                 <button
                   type="button"
                   className="button button-ghost"
                   onClick={() => onNavigateHome('#designs')}
                 >
-                  Browse corrective lens designs <ArrowUpRight size={16} />
+                  See lens designs <ArrowUpRight size={16} />
                 </button>
               </div>
             </div>
@@ -300,23 +300,23 @@ export default function VisionProblemsPage({ initialCondition = 0, onNavigateHom
             <div className="mfg-hero-metrics">
               <article>
                 <Eye size={20} />
-                <b>Retinal Focal Alignment</b>
-                <small>See exact ray paths focusing in front of, behind, or split across the retina</small>
+                <b>Where Light Focuses</b>
+                <small>Watch light rays focus too early, too far back, or split in two</small>
               </article>
               <article>
                 <Focus size={20} />
-                <b>Live Correction Toggle</b>
-                <small>Compare the uncorrected eye directly against concave, convex, toric &amp; progressive optics</small>
+                <b>Before &amp; After Toggle</b>
+                <small>Switch instantly between an unaided eye and clear vision with glasses</small>
               </article>
               <article>
                 <Layers3 size={20} />
-                <b>Substrate &amp; Index Fit</b>
-                <small>Understand why 1.60, 1.67, and 1.74 high-index designs slim stronger prescriptions</small>
+                <b>Thinner Lens Choices</b>
+                <small>See why 1.60, 1.67, and 1.74 lenses keep strong glasses sleek and light</small>
               </article>
               <article>
                 <ShieldCheck size={20} />
-                <b>Optometric Clarity</b>
-                <small>Concise clinical education supporting wearers, optometrists, and optical partners</small>
+                <b>Easy-to-Read Guide</b>
+                <small>Simple explanations built for everyday wearers and optical staff</small>
               </article>
             </div>
           </div>
@@ -328,9 +328,9 @@ export default function VisionProblemsPage({ initialCondition = 0, onNavigateHom
           <div className="mfg-section-head" data-mfg-reveal>
             <div>
               <span className="eyebrow spectrum-eyebrow">
-                INTERACTIVE EYE RAY-TRACING<i className="spectrum-line" aria-hidden="true" />
+                LIVE LIGHT-RAY VIEWER<i className="spectrum-line" aria-hidden="true" />
               </span>
-              <h2>Compare uncorrected blur vs. sharp lens focus.</h2>
+              <h2>Compare blurry sight vs. clear lens focus.</h2>
             </div>
             <div className="mfg-step-arrows" aria-label="Condition controls">
               <button
@@ -384,14 +384,14 @@ export default function VisionProblemsPage({ initialCondition = 0, onNavigateHom
                   className={!showCorrection ? 'is-active' : ''}
                   onClick={() => setShowCorrection(false)}
                 >
-                  <Eye size={14} /> Uncorrected Eye
+                  <Eye size={14} /> Without Glasses
                 </button>
                 <button
                   type="button"
                   className={showCorrection ? 'is-active' : ''}
                   onClick={() => setShowCorrection(true)}
                 >
-                  <Glasses size={14} /> With Lens Correction
+                  <Glasses size={14} /> With Glasses
                 </button>
               </div>
               <div key={`vis-media-${activeCond.id}`} className="mfg-spot-media-anim">
@@ -407,11 +407,11 @@ export default function VisionProblemsPage({ initialCondition = 0, onNavigateHom
 
                 <div className="mfg-tech-specs">
                   <div className="mfg-spec-box">
-                    <span>Anatomical focal cause</span>
+                    <span>Why vision blurs</span>
                     <b>{activeCond.visualCause}</b>
                   </div>
                   <div className="mfg-spec-box is-qc">
-                    <span>How corrective lenses fix focus</span>
+                    <span>How glasses help</span>
                     <b>{activeCond.howLensHelps}</b>
                   </div>
                 </div>
@@ -443,12 +443,12 @@ export default function VisionProblemsPage({ initialCondition = 0, onNavigateHom
           <div className="mfg-section-head" data-mfg-reveal>
             <div>
               <span className="eyebrow spectrum-eyebrow">
-                COMPLETE CONDITION PROFILES<i className="spectrum-line" aria-hidden="true" />
+                ALL 4 VISION CONDITIONS<i className="spectrum-line" aria-hidden="true" />
               </span>
-              <h2>All eye conditions, documented in full.</h2>
+              <h2>All eye conditions, explained simply.</h2>
               <p className="mfg-subcopy">
-                Click any condition card below to open its full anatomical deep-dive frame with
-                symptoms, lens geometry recommendations, and live correction toggle.
+                Click any card below for full details on symptoms, lens choices, and live light-ray
+                animations before and after glasses.
               </p>
             </div>
           </div>
@@ -516,13 +516,13 @@ export default function VisionProblemsPage({ initialCondition = 0, onNavigateHom
           <div className="mfg-upstream-box" data-mfg-reveal>
             <div>
               <span className="eyebrow spectrum-eyebrow">
-                MATCHING SOLUTIONS<i className="spectrum-line" aria-hidden="true" />
+                NEXT STEPS<i className="spectrum-line" aria-hidden="true" />
               </span>
-              <h2>Pair your prescription with the right lens geometry and material.</h2>
+              <h2>Match your eyes with the right lens style and material.</h2>
               <p>
-                Understanding why retinal blur occurs helps opticians and wearers select ideal
-                lens designs (single vision, aspheric, atoric, occupational, or freeform
-                progressive) and high-index materials engineered for lighter, thinner eyewear.
+                Once you know why blur happens, it is much easier to pick a comfortable lens style
+                (single vision, flatter curves, or no-line progressives) and a thin, light material
+                for your frame.
               </p>
             </div>
             <div className="mfg-upstream-links">
@@ -532,7 +532,7 @@ export default function VisionProblemsPage({ initialCondition = 0, onNavigateHom
                 onClick={() => onNavigateHome('#designs')}
               >
                 <span>01</span>
-                <b>Explore Lens Designs</b>
+                <b>See Lens Styles &amp; Designs</b>
                 <ArrowRight size={15} />
               </button>
               <button
@@ -541,7 +541,7 @@ export default function VisionProblemsPage({ initialCondition = 0, onNavigateHom
                 onClick={() => onNavigateHome('#materials')}
               >
                 <span>02</span>
-                <b>Compare Lens Index Materials</b>
+                <b>Compare Lens Thicknesses</b>
                 <ArrowRight size={15} />
               </button>
               <button
@@ -550,7 +550,7 @@ export default function VisionProblemsPage({ initialCondition = 0, onNavigateHom
                 onClick={() => onNavigateHome('#coatings')}
               >
                 <span>03</span>
-                <b>Inspect Anti-Reflective Coatings</b>
+                <b>Explore Anti-Glare Coatings</b>
                 <ArrowRight size={15} />
               </button>
             </div>
